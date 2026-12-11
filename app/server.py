@@ -13,9 +13,10 @@ from pathlib import Path
 import numpy as np
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from coach import tts
 from coach.audio import load_audio
 from coach.phonemes import parse_script
 from coach.phrases import SOUNDS, catalog, personalize, recommend
@@ -34,6 +35,7 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 async def warm_up() -> None:
     await asyncio.to_thread(get_recognizer)  # load the model once, before the first request
     await asyncio.to_thread(parse_script, "warm up")
+    await asyncio.to_thread(tts.warm_up)  # natural voice ready before the first word
 
 
 # "/" serves the v2 screens (Juan's pick, 11 Dec). The first version stays at /static/index.html.
@@ -48,6 +50,32 @@ def index() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "model": get_recognizer().model_id}
+
+
+@app.get("/api/tts")
+async def say_it_right(text: str, slow: bool = False, voice: str | None = None) -> Response:
+    """The word (or sentence) said right, as WAV, by a local natural voice (Kokoro-82M).
+
+    ?text=think            -> teaching pace
+    ?text=think&slow=1     -> slower
+    Header X-TTS-Engine: kokoro | say (fallback). 503 if no local voice: use speechSynthesis.
+    """
+    try:
+        wav, engine = await asyncio.to_thread(tts.synthesize, text, slow, None, voice)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+    except Exception as exc:
+        raise HTTPException(503, f"No local voice available: {exc}")
+    return Response(
+        wav,
+        media_type="audio/wav",
+        headers={"X-TTS-Engine": engine, "Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.get("/api/tts/status")
+def tts_status() -> dict:
+    return tts.status()
 
 
 @app.get("/api/benchmark")

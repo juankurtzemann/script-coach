@@ -11,3 +11,5 @@ uvicorn[standard]>=0.29
 python-multipart>=0.0.9
 pyarrow>=15
 pytest>=8
+onnxruntime>=1.20
+kokoro-onnx>=0.4

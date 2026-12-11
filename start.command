@@ -13,6 +13,12 @@ if [ ! -x .venv/bin/python ]; then
   fi
 fi
 
+# natural "hear it said right" voice (Kokoro-82M, ~340 MB, downloaded once; then fully offline).
+# If it can't be fetched, the app falls back to the macOS voice.
+[ -f "$HOME/.cache/script-coach/kokoro/kokoro-v1.0.onnx" ] \
+  || .venv/bin/python -m coach.tts --download \
+  || echo "natural voice not downloaded: using the macOS voice"
+
 # open the browser once the model is loaded and the server answers
 ( for _ in $(seq 1 180); do
     curl -s -o /dev/null "http://localhost:${PORT}/api/health" && break
