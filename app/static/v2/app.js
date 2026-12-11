@@ -118,6 +118,13 @@ async function toWav16k(buffer) {
   return new Blob([view], { type: "audio/wav" });
 }
 
+// privacy copy must match where the page runs: on-device locally, a server on the public link
+if (!["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname)) {
+  $("#privacy-pill").textContent = "private";
+  $("#privacy-title").textContent = "never saved";
+  $("#privacy-text").textContent = "your voice goes to our server, is checked in memory, and is never stored.";
+}
+
 // the browser only opens the mic on https or localhost
 function micProblem() {
   return window.isSecureContext && navigator.mediaDevices ? "allow the microphone to practice" : "the mic needs https · open the secure link";

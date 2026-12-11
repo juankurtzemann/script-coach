@@ -27,7 +27,7 @@
       <button class="icon-btn hidden" id="back" aria-label="back"><svg class="sc-icon"><use href="#i-back"/></svg></button>
       <button class="sc-wordmark" id="home">script coach</button>
     </div>
-    <button class="sc-pill" id="open-trust"><svg class="sc-icon"><use href="#i-lock"/></svg>on-device</button>
+    <button class="sc-pill" id="open-trust"><svg class="sc-icon"><use href="#i-lock"/></svg><span id="privacy-pill">on-device</span></button>
   </header>
 
   <main>
@@ -130,8 +130,8 @@
   <div class="sc-scrim hidden" id="trust">
     <div class="sc-sheet" role="dialog" aria-label="privacy and accuracy">
       <button class="icon-btn close" id="close-trust" aria-label="close"><svg class="sc-icon"><use href="#i-x"/></svg></button>
-      <h3>stays on your laptop</h3>
-      <p class="sc-hint">your voice is checked on this computer, in memory. nothing is saved or sent.</p>
+      <h3 id="privacy-title">stays on your laptop</h3>
+      <p class="sc-hint" id="privacy-text">your voice is checked on this computer, in memory. nothing is saved or sent.</p>
       <div class="divider"></div>
       <h3>checked against 5 human experts</h3>
       <div class="stats" id="stats"></div>
