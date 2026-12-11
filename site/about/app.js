@@ -195,6 +195,7 @@ async function exists(url) {
   if (video) {
     const v = $("#launch-video");
     v.src = "/about/ScriptCoach_launch.mp4";
+    v.poster = "/about/video_poster.jpg";
     v.classList.remove("hidden");
   }
   if (deck) $("#deck-link").classList.remove("hidden");
