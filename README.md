@@ -232,6 +232,9 @@ start.command     one-click launcher (macOS)
 
 ## Credits and licenses
 
+Script Coach's own code is MIT-licensed (see `LICENSE`). The models and data it uses keep
+their own licenses:
+
 - **speechocean762**: Zhang et al., 2021, Apache-2.0 (`mispeech/speechocean762` on Hugging Face).
   Used only to measure and calibrate; no audio from it is in this repo (the eval scripts download it).
 - **CMU Pronouncing Dictionary**: BSD-style license, via the `cmudict` package.

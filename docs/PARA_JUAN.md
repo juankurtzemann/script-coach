@@ -57,7 +57,7 @@ Cómo se eligió el modelo: probamos 2. Ganó uno entrenado con **hablantes no n
 - **Solo probado contra hablantes de chino** (la base de expertos es casi toda de China, con chicos). No medimos todavía hablantes de español.
 - **No mide entonación ni acento de la palabra** (qué sílaba va fuerte).
 - **Ruido:** con mucho ruido de fondo empeora.
-- **Licencia:** el modelo que usamos es Apache-2.0 (se puede usar comercialmente). Falta elegir la licencia del repo.
+- **Licencia:** el modelo que usamos es Apache-2.0 (se puede usar comercialmente). El repo quedó con licencia MIT (la más abierta y común; se cambia en 1 minuto si preferís otra).
 
 ## Preguntas probables del jurado (con respuesta corta en inglés)
 
