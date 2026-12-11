@@ -68,6 +68,9 @@ main { max-width: var(--sc-page); margin: 0 auto; padding: 0 28px 140px; }
 .p-what { margin-bottom: 6px; min-height: 1.4em; }
 .p-what .sc-ipa { font-weight: 500; }
 .p-tip { max-width: 460px; margin-bottom: 36px; min-height: 1.5em; }
+.how { margin: -26px 0 30px; }
+.ipa.tappable .sc-ph { cursor: pointer; }
+.ipa.tappable .sc-ph:hover { outline: 2px solid var(--sc-line); }
 .tries { display: flex; gap: 6px; min-height: 10px; margin-top: 22px; }
 .tries .sc-dot { animation: pop .35s var(--sc-ease); }
 @keyframes pop { from { transform: scale(0); } }

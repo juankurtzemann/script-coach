@@ -368,10 +368,27 @@ function renderPhones(item, attempt) {
     if (attempt?.passed) c = "is-clear";
     else if (fs.has(i)) c = { ok: "is-clear", accent: "is-polish" }[fs.get(i).status] || "is-fix";
     else if (focus.has(i)) c = "is-fix";
-    return `<span class="sc-ph ${c}">${esc(ph.ipa)}</span>`;
+    return `<span class="sc-ph ${c}" data-k="${i}">${esc(ph.ipa)}</span>`;
   }).join("");
   $("#p-ipa").innerHTML = html;
+  // "how to say it" mouth + tongue panel (app/static/articulation/), only if that component is loaded
+  const canExplain = !!window.ScriptCoachArticulation;
+  $("#p-ipa").classList.toggle("tappable", canExplain);
+  $("#how").classList.toggle("hidden", !canExplain || attempt?.passed);
 }
+
+function openArticulation(k) {
+  const A = window.ScriptCoachArticulation;
+  const item = current();
+  const ph = item && state.result.words[item.word_index]?.phones?.[k];
+  if (!A || !ph) return;
+  try { A.open({ arpabet: ph.phone, word: item.text }); } catch (err) { console.warn("articulation panel:", err); }
+}
+$("#p-ipa").addEventListener("click", (e) => {
+  const el = e.target.closest(".sc-ph[data-k]");
+  if (el && window.ScriptCoachArticulation) openArticulation(+el.dataset.k);
+});
+$("#how").addEventListener("click", () => { const f = current()?.focus || []; openArticulation(f.length ? f[0] : 0); });
 
 function problemLine(p) {
   const s = (x) => `<span class="sc-ipa">/${esc(x)}/</span>`;
