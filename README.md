@@ -173,6 +173,16 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 ([`eval/results_wav2vec2-base-timit-phoneme-arpa-39.json`](eval/results_wav2vec2-base-timit-phoneme-arpa-39.json))
 <!-- RESULTS:END -->
 
+**Word level**, which is what the drill works on (`eval/word_level.py`, same 300 test
+sentences, 1,994 words). A word goes to practice when any of its sounds is red or the app heard an
+extra sound inside it. It catches **97%** of the words where all 5 experts scored a sound 0
+(85 of 88) and **91%** of the words with any sound the experts call wrong (155 of 171). The
+cost: 33% of words go to practice, and about 1 in 4 of those (23%) has an expert-confirmed
+error. ([`eval/word_level_results.json`](eval/word_level_results.json))
+
+We also tried detector variants, tuned on train and measured once on test
+([`eval/experiments.py`](eval/experiments.py)). None beat the one the app uses, so the app is unchanged.
+
 **Reproduce** (downloads the dataset, ~640 MB, the first time; about 30 s each on an M-series Mac):
 
 ```bash
