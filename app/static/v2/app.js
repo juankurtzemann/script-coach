@@ -132,8 +132,29 @@ async function post(url, fields) {
 }
 
 // ---------- playback ----------
+// natural voice from the server (GET /api/tts?text= → audio); the browser voice is the fallback
+let ttsOK = true;
+let ttsAudio = null;
 function speak(text, rate = 0.8) {
   speechSynthesis.cancel();
+  ttsAudio?.pause();
+  if (!ttsOK) return speakBrowser(text, rate);
+  const a = new Audio(`/api/tts?text=${encodeURIComponent(text)}`);
+  ttsAudio = a;
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || ttsAudio !== a) return;
+    fellBack = true;
+    ttsOK = false; // don't retry on every tap; a reload checks again
+    speakBrowser(text, rate);
+  };
+  a.preservesPitch = true;
+  a.playbackRate = Math.min(1, rate + 0.15); // words a bit slower, same pitch
+  a.addEventListener("error", fallback);
+  a.play().catch(fallback);
+}
+
+function speakBrowser(text, rate) {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";
   u.rate = rate;
@@ -514,6 +535,7 @@ function stopEverything() {
   if (readState === "rec") { main.cancel(); resetRead(); }
   if (tryState === "rec") { drill.cancel(); resetTry(); }
   speechSynthesis.cancel();
+  ttsAudio?.pause();
 }
 
 $("#home").addEventListener("click", () => go("write"));
