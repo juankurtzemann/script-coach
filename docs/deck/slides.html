@@ -85,6 +85,15 @@
   .dots i { width: 24px; height: 24px; border-radius: 50%; }
   .dots i.g { background: var(--sc-soft-2); }
   .dots i.y { background: var(--sc-orb); box-shadow: var(--sc-glow); }
+  .live { margin-top: auto; display: flex; align-items: center; gap: 22px; }
+  .live > .hint { flex: 1; }
+  .qr-text { text-align: right; }
+  .qr-text .v { font-size: 30px; font-weight: 700; letter-spacing: -.025em; }
+  .qr-text .url { font-size: 19px; font-weight: 600; color: var(--sc-ink); margin-top: 4px; }
+  .qr { width: 236px; height: 236px; display: block; border-radius: 12px; margin: -30px -12px -22px 0; }
+  .slide.s8 { padding-bottom: 28px; }
+  .slide.s8 .stp { padding: 20px 22px 18px; }
+  .slide.s8 .stp .d { font-size: 18px; margin-top: 10px; }
 </style>
 </head>
 <body class="sc-body">
@@ -200,10 +209,10 @@
 </section>
 
 <!-- 8 · adaption -->
-<section class="slide">
+<section class="slide s8">
   <div class="top"><span class="sc-wordmark">script coach</span><span class="num">built with adaption</span></div>
-  <h1>how we used adaption.</h1>
-  <div class="steps" style="margin-top:10px">
+  <h1 style="margin-bottom:14px">how we used adaption.</h1>
+  <div class="steps" style="margin-top:0">
     <div class="stp">
       <div class="k">1 · generate</div>
       <div class="v">2,000 tutor examples</div>
@@ -223,7 +232,11 @@
       <div class="status"><span id="st3">next</span></div>
     </div>
   </div>
-  <div class="foot"><span>script-coach-app.vercel.app</span><span>github.com/juankurtzemann/script-coach</span></div>
+  <div class="live">
+    <div class="hint" style="align-self:flex-end">github.com/juankurtzemann/script-coach</div>
+    <div class="qr-text"><div class="v">try it live</div><div class="hint">scan to open the demo</div><div class="url">script-coach-app.vercel.app</div></div>
+    <img class="qr" src="img2/qr_demo.png" alt="qr code to script-coach-app.vercel.app">
+  </div>
 </section>
 
 </body>
