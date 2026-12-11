@@ -118,6 +118,11 @@ async function toWav16k(buffer) {
   return new Blob([view], { type: "audio/wav" });
 }
 
+// the browser only opens the mic on https or localhost
+function micProblem() {
+  return window.isSecureContext && navigator.mediaDevices ? "allow the microphone to practice" : "the mic needs https · open the secure link";
+}
+
 async function post(url, fields) {
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) {
@@ -236,7 +241,7 @@ async function toggleRead() {
   if (readState === "busy") return;
   if (readState === "idle") {
     speechSynthesis.cancel();
-    try { await main.start(setLevel); } catch { return toast("allow the microphone to practice"); }
+    try { await main.start(setLevel); } catch { return toast(micProblem()); }
     readState = "rec";
     $("#orb").classList.add("is-live");
     $("#rec").classList.add("is-on");
@@ -408,7 +413,7 @@ async function tryWord() {
   if (tryState === "idle") {
     hideFeedback();
     speechSynthesis.cancel();
-    try { await drill.start(); } catch { return toast("allow the microphone to practice"); }
+    try { await drill.start(); } catch { return toast(micProblem()); }
     tryState = "rec";
     btn.classList.add("is-on");
     btn.innerHTML = icon("stop");
