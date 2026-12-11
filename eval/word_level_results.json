@@ -1,0 +1,107 @@
+{
+  "flag_noins": {
+    "word_any_sound_mean_below_1": {
+      "precision": 0.254,
+      "recall": 0.895,
+      "f1": 0.396,
+      "tp": 153,
+      "fp": 449,
+      "fn": 18,
+      "base_rate": 0.086,
+      "flag_rate": 0.302
+    },
+    "word_any_sound_all5_said_0": {
+      "precision": 0.141,
+      "recall": 0.966,
+      "f1": 0.246,
+      "tp": 85,
+      "fp": 517,
+      "fn": 3,
+      "base_rate": 0.044,
+      "flag_rate": 0.302
+    },
+    "word_score_below_5_of_10": {
+      "precision": 0.198,
+      "recall": 0.902,
+      "f1": 0.324,
+      "tp": 119,
+      "fp": 483,
+      "fn": 13,
+      "base_rate": 0.066,
+      "flag_rate": 0.302
+    },
+    "word_score_below_7_of_10": {
+      "precision": 0.279,
+      "recall": 0.857,
+      "f1": 0.421,
+      "tp": 168,
+      "fp": 434,
+      "fn": 28,
+      "base_rate": 0.098,
+      "flag_rate": 0.302
+    },
+    "word_score_le_2_of_10": {
+      "precision": 0.028,
+      "recall": 1.0,
+      "f1": 0.055,
+      "tp": 17,
+      "fp": 585,
+      "fn": 0,
+      "base_rate": 0.009,
+      "flag_rate": 0.302
+    }
+  },
+  "flag": {
+    "word_any_sound_mean_below_1": {
+      "precision": 0.234,
+      "recall": 0.906,
+      "f1": 0.373,
+      "tp": 155,
+      "fp": 506,
+      "fn": 16,
+      "base_rate": 0.086,
+      "flag_rate": 0.331
+    },
+    "word_any_sound_all5_said_0": {
+      "precision": 0.129,
+      "recall": 0.966,
+      "f1": 0.227,
+      "tp": 85,
+      "fp": 576,
+      "fn": 3,
+      "base_rate": 0.044,
+      "flag_rate": 0.331
+    },
+    "word_score_below_5_of_10": {
+      "precision": 0.18,
+      "recall": 0.902,
+      "f1": 0.3,
+      "tp": 119,
+      "fp": 542,
+      "fn": 13,
+      "base_rate": 0.066,
+      "flag_rate": 0.331
+    },
+    "word_score_below_7_of_10": {
+      "precision": 0.262,
+      "recall": 0.883,
+      "f1": 0.404,
+      "tp": 173,
+      "fp": 488,
+      "fn": 23,
+      "base_rate": 0.098,
+      "flag_rate": 0.331
+    },
+    "word_score_le_2_of_10": {
+      "precision": 0.026,
+      "recall": 1.0,
+      "f1": 0.05,
+      "tp": 17,
+      "fp": 644,
+      "fn": 0,
+      "base_rate": 0.009,
+      "flag_rate": 0.331
+    }
+  },
+  "words": 1994
+}
