@@ -174,6 +174,6 @@ def test_practice_queue_only_red_words_in_order():
     q = practice_queue(words)
     assert [x["text"] for x in q] == ["think", "students"]
     assert q[0]["focus"] == [0] and q[0]["ipa"] == "/θɪŋk/"
-    assert q[0]["problems"][0]["text"] == "Your /θ/ sounded like /t/."
+    assert q[0]["problems"][0]["text"] == "you said /t/, not /θ/"
     assert q[1]["focus"] == [] and q[1]["extra"] is True
     assert q[1]["problems"][0]["status"] == "extra"

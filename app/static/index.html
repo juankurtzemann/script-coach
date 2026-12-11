@@ -3,54 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Script Coach · fix every sound of your own script</title>
+  <title>script coach</title>
+  <link rel="icon" href="/static/brand/mark.svg">
+  <link rel="stylesheet" href="/static/brand/brand.css">
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-  <header>
-    <div class="brand"><span class="dot"></span> Script Coach</div>
-    <p class="tagline">Paste what you will actually say. Read it out loud. Fix every sound.
-      <span class="local">🔒 Runs on your laptop. Your voice never leaves it.</span></p>
+<body class="sc-body">
+  <header class="sc-topbar">
+    <span class="sc-wordmark">script coach</span>
+    <button class="sc-pill" id="privacy-pill">
+      <svg class="sc-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>on-device
+    </button>
   </header>
 
-  <main>
-    <section class="card" id="script-card">
-      <div class="row">
-        <label for="script">Your script</label>
-        <div class="presets">
-          <button class="chip" data-text="I think this app can help three thousand students speak with confidence.">Pitch</button>
-          <button class="chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">Interview</button>
-          <button class="chip" data-text="Today I will walk you through the three main findings of our research.">Class presentation</button>
-        </div>
-      </div>
-      <textarea id="script" rows="3" spellcheck="false">I think this app can help three thousand students speak with confidence.</textarea>
-      <div class="record-row">
-        <button id="record" class="record"><span class="mic">🎙</span><span id="record-label">Record</span></button>
-        <span id="timer" class="muted"></span>
-        <span id="status" class="muted"></span>
-      </div>
-    </section>
-
-    <section class="card hidden" id="result-card">
-      <div class="result-head">
-        <div class="score" id="score"><span id="score-num">0</span><small>/100</small></div>
-        <div>
-          <div class="result-title" id="result-title"></div>
-          <div class="muted small">Tap a word to hear it, compare with yours and practice it.</div>
-        </div>
-      </div>
-      <div id="sentence" class="sentence"></div>
-      <div id="detail" class="detail hidden"></div>
-      <div id="accent" class="accent-card hidden"></div>
-    </section>
-
-    <section class="card bench" id="bench"></section>
+  <!-- 1 · write: what will you say? -->
+  <main class="sc-screen sc-enter" id="s-write">
+    <p class="sc-status">step 1 of 3 · your script</p>
+    <h1 class="sc-h1">what will you say?</h1>
+    <div class="presets">
+      <button class="sc-chip is-on" data-text="I think this app can help three thousand students speak with confidence.">pitch</button>
+      <button class="sc-chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">interview</button>
+      <button class="sc-chip" data-text="Today I will walk you through the three main findings of our research.">class</button>
+    </div>
+    <div class="sc-field wide">
+      <textarea id="script" rows="3" spellcheck="false" placeholder="paste the words you'll say">I think this app can help three thousand students speak with confidence.</textarea>
+    </div>
+    <div class="actions"><button class="sc-btn" id="to-read">i'm ready</button></div>
   </main>
 
-  <footer class="muted small">
-    Phoneme recognizer: wav2vec2 (CTC, ARPAbet) · expected sounds: CMU Pronouncing Dictionary ·
-    scored against human experts on speechocean762.
-  </footer>
+  <!-- 2 · read: the orb listens -->
+  <main class="sc-screen hidden" id="s-read">
+    <p class="sc-status" id="read-status">step 2 of 3 · your turn</p>
+    <p class="sc-read" id="read-text"></p>
+    <button class="sc-orb orb-gap" id="orb" aria-label="record"></button>
+    <p class="sc-hint" id="read-hint">tap the circle, then read it out loud</p>
+    <div class="actions"><button class="sc-btn sc-ghost" id="edit">edit script</button></div>
+  </main>
+
+  <!-- 3 · score -->
+  <main class="sc-screen hidden" id="s-score">
+    <p class="sc-status">step 3 of 3 · your score</p>
+    <div class="sc-score" id="score">0</div>
+    <p class="sc-read sentence" id="sentence"></p>
+    <p class="sc-lead" id="score-lead"></p>
+    <div class="actions">
+      <button class="sc-btn" id="start-drill">fix them</button>
+      <button class="sc-btn sc-ghost" id="read-again">read again</button>
+    </div>
+  </main>
+
+  <!-- 4 · fix one word at a time -->
+  <main class="sc-screen hidden" id="s-drill">
+    <p class="sc-status" id="drill-status"></p>
+    <div class="sc-hero" id="drill-word"></div>
+    <div class="phones" id="drill-phones"></div>
+    <p class="sc-lead" id="drill-lead"></p>
+    <p class="sc-hint" id="drill-tip"></p>
+    <div class="ctl-row">
+      <span class="sc-ctl-label"><button class="sc-ctl" id="hear" aria-label="hear it">
+        <svg class="sc-icon" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>hear it</span>
+      <span class="sc-ctl-label"><button class="sc-ctl sc-main" id="try" aria-label="try it"></button><span id="try-label">try it</span></span>
+      <span class="sc-ctl-label"><button class="sc-ctl" id="yours" aria-label="yours">
+        <svg class="sc-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>yours</span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="actions">
+      <button class="sc-btn hidden" id="next-word">next word</button>
+      <button class="sc-btn sc-ghost hidden" id="skip">skip</button>
+    </div>
+  </main>
+
+  <!-- 5 · done -->
+  <main class="sc-screen hidden" id="s-done">
+    <p class="sc-status">all done</p>
+    <div class="sc-orb is-clear orb-gap" aria-hidden="true"></div>
+    <h1 class="sc-h1" id="done-title">all fixed</h1>
+    <p class="sc-hint" id="done-hint"></p>
+    <div class="actions">
+      <button class="sc-btn" id="read-final">read it again</button>
+      <button class="sc-btn sc-ghost" id="new-script">new script</button>
+    </div>
+  </main>
+
+  <div class="toast-wrap"><span class="sc-toast hidden" id="toast"></span></div>
+
+  <div class="sc-scrim hidden" id="sheet">
+    <div class="sc-sheet">
+      <h2 class="sc-h2">stays on your laptop</h2>
+      <p class="sc-hint sheet-p">your voice is checked on this computer and never saved or sent.</p>
+      <div id="bench"></div>
+      <div class="actions"><button class="sc-btn sc-ghost" id="close-sheet">close</button></div>
+    </div>
+  </div>
+
   <script src="/static/app.js"></script>
 </body>
 </html>

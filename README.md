@@ -9,7 +9,7 @@ understandable, **green** = clear. Tap a word to hear it said right, hear your o
 it, and drill it until it turns green. It also shows your **accent fingerprint**: the patterns
 behind your errors ("'th' said as t/d, common in Spanish, Portuguese, Hindi…").
 
-![Script Coach result: every sound of the sentence in green, amber or red](docs/screenshot.jpg)
+![Script Coach: fixing one word, one sound at a time](docs/screenshot.jpg)
 
 Built solo for **NY HACKS | TETR** (11 Dec 2026), theme: *make students' lives easier*.
 
@@ -197,7 +197,8 @@ coach/
   calibration.json  per model: threshold + accent pairs learned on the train split
 app/
   server.py       FastAPI: /api/assess, /api/practice, /api/benchmark, /api/health
-  static/         single-page UI (recording, WAV encoding, drill mode)
+  static/         5 screens: script → read (the orb listens) → score → fix each word → done
+  static/brand/   brand v1: tokens and components (see docs/BRAND.md)
 eval/
   calibrate.py          tune threshold + learn accent pairs on speechocean762 train
   eval_speechocean.py   precision / recall / AUC / correlation on test

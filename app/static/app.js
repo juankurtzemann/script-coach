@@ -1,14 +1,49 @@
-// Script Coach front end: record -> 16 kHz WAV in the browser -> /api/assess -> colour every sound.
+// script coach · front end
+// 1 write your script → 2 read it (the orb listens) → 3 your score → 4 fix each red word on its own → 5 done.
+// Audio is recorded in the browser, encoded as 16 kHz WAV and sent only to this laptop's server.
 "use strict";
 
 const $ = (sel) => document.querySelector(sel);
-const state = { audioBuffer: null, result: null, selected: null };
+const MIC = '<svg class="sc-icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const STOP = '<svg class="sc-icon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></svg>';
+const MAX_TRIES_BEFORE_SKIP = 3;
+
+const state = {
+  script: "",
+  sentenceAudio: null, // AudioBuffer of the full read
+  result: null, // /api/assess response
+  queue: [], // result.practice
+  pos: 0, // index in queue
+  tries: 0,
+  lastTry: null, // AudioBuffer of the last single-word attempt
+  fixed: 0,
+  skipped: 0,
+};
+
 let audioCtx = null;
 const ctx = () => (audioCtx ||= new AudioContext());
 
-// ---------- recording ----------
+// ---------------------------------------------------------------- screens
+function show(id) {
+  document.querySelectorAll("main.sc-screen").forEach((m) => m.classList.add("hidden"));
+  const el = $(id);
+  el.classList.remove("hidden", "sc-enter");
+  void el.offsetWidth; // restart the entrance animation
+  el.classList.add("sc-enter");
+}
+
+let toastTimer = null;
+function toast(text) {
+  const t = $("#toast");
+  t.textContent = text;
+  t.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+}
+
+// ---------------------------------------------------------------- recording
 class Recorder {
-  async start() {
+  async start(onLevel) {
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
     });
@@ -16,7 +51,25 @@ class Recorder {
     this.rec = new MediaRecorder(this.stream);
     this.rec.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
     this.rec.start();
-    this.t0 = Date.now();
+    if (onLevel) this.meter(onLevel);
+  }
+  meter(onLevel) {
+    const src = ctx().createMediaStreamSource(this.stream);
+    const an = ctx().createAnalyser();
+    an.fftSize = 1024;
+    src.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    const tick = () => {
+      if (!this.rec || this.rec.state !== "recording") return onLevel(0);
+      an.getFloatTimeDomainData(buf);
+      const rms = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
+      onLevel(Math.min(1, rms * 6));
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  get recording() {
+    return !!this.rec && this.rec.state === "recording";
   }
   async stop() {
     const done = new Promise((res) => (this.rec.onstop = res));
@@ -25,8 +78,7 @@ class Recorder {
     this.stream.getTracks().forEach((t) => t.stop());
     const blob = new Blob(this.chunks, { type: this.rec.mimeType });
     const decoded = await ctx().decodeAudioData(await blob.arrayBuffer());
-    const wav = await toWav16k(decoded);
-    return { wav, decoded };
+    return { wav: await toWav16k(decoded), decoded };
   }
 }
 
@@ -48,17 +100,19 @@ async function toWav16k(buffer) {
   return new Blob([view], { type: "audio/wav" });
 }
 
-async function assess(text, wav) {
+async function post(url, fields) {
   const form = new FormData();
-  form.append("text", text);
-  form.append("audio", wav, "take.wav");
-  const r = await fetch("/api/assess", { method: "POST", body: form });
+  for (const [k, v] of Object.entries(fields)) {
+    if (v instanceof Blob) form.append(k, v, "take.wav");
+    else form.append(k, v);
+  }
+  const r = await fetch(url, { method: "POST", body: form });
   const body = await r.json();
-  if (!r.ok) throw new Error(body.detail || "Something went wrong");
+  if (!r.ok) throw new Error(String(body.detail || "something went wrong").toLowerCase());
   return body;
 }
 
-// ---------- audio playback ----------
+// ---------------------------------------------------------------- playback
 function speak(text) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -69,208 +123,261 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-function playSegment(buffer, start, end) {
+function play(buffer, start = 0, end = null) {
   if (!buffer) return;
   const src = ctx().createBufferSource();
   src.buffer = buffer;
   src.connect(ctx().destination);
   const s = Math.max(0, start - 0.12);
-  src.start(0, s, Math.max(0.25, end - s + 0.15));
+  const dur = end == null ? buffer.duration - s : Math.max(0.3, end - s + 0.15);
+  src.start(0, s, dur);
 }
 
-// ---------- main record button ----------
-const recorder = new Recorder();
-let recording = false;
-let timer = null;
-
-$("#record").addEventListener("click", async () => {
-  const btn = $("#record");
-  if (!recording) {
-    try {
-      await recorder.start();
-    } catch {
-      $("#status").textContent = "Allow microphone access to practice.";
-      return;
-    }
-    recording = true;
-    btn.classList.add("on");
-    $("#record-label").textContent = "Stop";
-    $("#status").textContent = "Read your script out loud…";
-    timer = setInterval(() => {
-      $("#timer").textContent = ((Date.now() - recorder.t0) / 1000).toFixed(1) + "s";
-    }, 100);
-    return;
-  }
-  recording = false;
-  clearInterval(timer);
-  btn.classList.remove("on");
-  btn.disabled = true;
-  $("#record-label").textContent = "Checking every sound…";
-  $("#status").textContent = "";
-  try {
-    const { wav, decoded } = await recorder.stop();
-    state.audioBuffer = decoded;
-    state.result = await assess($("#script").value, wav);
-    render();
-  } catch (e) {
-    $("#status").textContent = e.message;
-  } finally {
-    btn.disabled = false;
-    $("#record-label").textContent = "Record again";
-  }
-});
-
-document.querySelectorAll(".chip").forEach((c) =>
-  c.addEventListener("click", () => ($("#script").value = c.dataset.text))
+// ---------------------------------------------------------------- 1 · write
+document.querySelectorAll(".sc-chip").forEach((chip) =>
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".sc-chip").forEach((c) => c.classList.remove("is-on"));
+    chip.classList.add("is-on");
+    $("#script").value = chip.dataset.text;
+  })
 );
 
-// ---------- rendering ----------
-function phonesHtml(word) {
-  const extra = word.extra.map((x) => `<span class="ph extra" title="extra sound">+${x}</span>`).join("");
-  return extra + word.phones.map((p) => `<span class="ph ${p.status}">${p.ipa}</span>`).join("");
+$("#to-read").addEventListener("click", () => {
+  const text = $("#script").value.trim();
+  if (!/[a-z]/i.test(text)) return toast("type what you'll say first");
+  state.script = text;
+  goRead();
+});
+
+// ---------------------------------------------------------------- 2 · read
+function goRead() {
+  $("#read-text").textContent = state.script;
+  $("#read-status").textContent = "step 2 of 3 · your turn";
+  $("#read-hint").textContent = "tap the circle, then read it out loud";
+  $("#orb").className = "sc-orb orb-gap";
+  show("#s-read");
 }
 
-function render() {
-  const r = state.result;
-  $("#result-card").classList.remove("hidden");
-  $("#score-num").textContent = r.score;
-  $("#score").className = "score " + (r.score >= 92 ? "" : r.score >= 70 ? "mid" : "low");
-  const bad = r.words.filter((w) => !w.ok);
-  const red = r.words.filter((w) => w.level === "error");
-  $("#result-title").textContent = !bad.length
-    ? "Every sound was clear. 🎉"
-    : red.length
-      ? `${red.length} word${red.length > 1 ? "s" : ""} to fix: ${red.map((w) => w.text).join(", ")}`
-      : `Clear! ${bad.length} sound${bad.length > 1 ? "s" : ""} to polish.`;
-  const cls = { ok: "ok", accent: "accent", error: "bad" };
-  $("#sentence").innerHTML = `<div class="legend" style="width:100%"><span><i style="background:var(--bad)"></i>wrong sound</span>
-      <span><i style="background:#ffc14d"></i>accent, still understandable</span><span><i style="background:var(--ok)"></i>clear</span></div>` +
-    r.words
-    .map((w, i) => `<div class="word ${cls[w.level] || "bad"}" data-i="${i}">
-        <div class="w">${w.text}</div><div class="phones">${phonesHtml(w)}</div></div>`)
-    .join("");
-  document.querySelectorAll(".word").forEach((el) =>
-    el.addEventListener("click", () => showDetail(+el.dataset.i))
-  );
-  $("#detail").classList.add("hidden");
-  renderAccent(r.accent || []);
-  if (bad.length) showDetail(r.words.indexOf(red[0] || bad[0]));
-}
+const sentenceRec = new Recorder();
+const orb = $("#orb");
+let busy = false;
 
-function renderAccent(patterns) {
-  const el = $("#accent");
-  el.classList.toggle("hidden", !patterns.length);
-  el.innerHTML = `<h4>Your accent fingerprint</h4>
-    <div class="muted small">Patterns in your errors, and who usually has them. Fix the top one first.</div>` +
-    patterns.map((p) => `<div class="pattern"><div><b>${p.count}×</b> ${p.pattern}
-      <span class="muted">· e.g. “${p.example}”</span></div><div class="c">common in ${p.common_in}</div></div>`).join("");
-}
-
-function issuesHtml(word) {
-  const items = [];
-  if (word.extra.length)
-    items.push(`<div class="issue">You added an extra sound <b class="ipa">${word.extra.join(" ")}</b>.
-      <div class="tip">Start the word directly on its first sound, no vowel before it.</div></div>`);
-  for (const p of word.phones) {
-    if (p.status === "ok") continue;
-    const target = `<b class="ipa">/${p.ipa}/</b>`;
-    const what = {
-      missing: `The ${target} sound (as in “${p.example}”) was missing.`,
-      unclear: `The ${target} sound (as in “${p.example}”) was not clear.`,
-      wrong: `You said <b class="ipa">/${p.heard_ipa}/</b> instead of ${target} (as in “${p.example}”).`,
-      accent: `Accent: <b class="ipa">/${p.heard_ipa || "–"}/</b> instead of ${target} (as in “${p.example}”). Understandable, but polishing it makes you sound clearer.`,
-    }[p.status];
-    items.push(`<div class="issue ${p.status === "accent" ? "amber" : ""}">${what}<div class="tip">${p.tip}</div></div>`);
-  }
-  return items.join("") || `<div class="muted">This word sounded right.</div>`;
-}
-
-function showDetail(i) {
-  const w = state.result.words[i];
-  state.selected = i;
-  document.querySelectorAll(".word").forEach((el) => el.classList.toggle("sel", +el.dataset.i === i));
-  const d = $("#detail");
-  d.classList.remove("hidden");
-  d.innerHTML = `
-    <h3>${w.text} <span class="muted">/${w.phones.map((p) => p.ipa).join("")}/</span></h3>
-    ${issuesHtml(w)}
-    <div class="actions">
-      <button class="btn" id="hear">🔊 Hear it right</button>
-      ${w.start != null ? `<button class="btn" id="mine">▶ Hear my version</button>` : ""}
-      <button class="btn primary" id="drill">🎙 Practice this word</button>
-    </div>
-    <div class="muted small" style="margin-top:10px">Practice says: “<b>${drillPhrase(i).text}</b>”, judged on “${w.text}”.</div>
-    <div class="attempts" id="attempts"></div>
-    <div id="drill-out"></div>`;
-  $("#hear").onclick = () => speak(w.text);
-  if ($("#mine")) $("#mine").onclick = () => playSegment(state.audioBuffer, w.start, w.end);
-  $("#drill").onclick = () => drill(w);
-}
-
-// ---------- single-word drill: repeat until it turns green ----------
-const drillRec = new Recorder();
-let drilling = false;
-
-function drillPhrase(i) {
-  const words = state.result.words;
-  const from = Math.max(0, i - 1);
-  const to = Math.min(words.length, i + 2);
-  return { text: words.slice(from, to).map((w) => w.text).join(" "), target: i - from };
-}
-
-async function drill(word) {
-  const btn = $("#drill");
-  if (!drilling) {
-    try { await drillRec.start(); } catch { return; }
-    drilling = true;
-    btn.classList.add("on");
-    btn.textContent = "■ Stop";
+orb.addEventListener("click", async () => {
+  if (busy) return;
+  if (!sentenceRec.recording) {
+    try {
+      await sentenceRec.start((lvl) => orb.style.setProperty("--lvl", lvl.toFixed(3)));
+    } catch {
+      return toast("allow the microphone to practice");
+    }
+    orb.classList.add("is-live");
+    $("#read-status").textContent = "step 2 of 3 · listening";
+    $("#read-hint").textContent = "tap again when you finish";
     return;
   }
-  drilling = false;
-  btn.classList.remove("on");
-  btn.textContent = "Checking…";
-  btn.disabled = true;
+  busy = true;
+  orb.classList.replace("is-live", "is-thinking");
+  orb.style.setProperty("--lvl", 0);
+  $("#read-status").textContent = "step 2 of 3 · checking";
+  $("#read-hint").textContent = "checking each sound";
   try {
-    const { wav } = await drillRec.stop();
-    // Judge the word inside its short phrase: the recognizer needs a little context.
-    const ctxWords = drillPhrase(state.selected);
-    const r = await assess(ctxWords.text, wav);
-    const w = r.words[ctxWords.target];
-    const chip = document.createElement("span");
-    chip.className = "attempt " + (w.ok ? "ok" : "bad");  // the drill only ends on green
-    chip.innerHTML = w.ok ? "✓ clear" : "✗ " + w.phones.filter((p) => p.status !== "ok").map((p) => "/" + p.ipa + "/").join(" ");
-    $("#attempts").appendChild(chip);
-    if (w.ok) {
-      $("#drill-out").innerHTML = `<div class="win">✅ Nailed it. “${word.text}” is green.</div>`;
-      const el = document.querySelector(`.word[data-i="${state.selected}"]`);
-      el.classList.remove("bad", "accent");
-      el.classList.add("ok");
-      el.querySelectorAll(".ph").forEach((p) => p.classList.remove("wrong", "missing", "unclear", "extra", "accent"));
-    } else {
-      $("#drill-out").innerHTML = `<div class="issue">${issuesHtml(w)}</div>`;
-    }
+    const { wav, decoded } = await sentenceRec.stop();
+    state.sentenceAudio = decoded;
+    state.result = await post("/api/assess", { text: state.script, audio: wav });
+    goScore();
   } catch (e) {
-    $("#drill-out").textContent = e.message;
+    toast(e.message);
+    goRead();
   } finally {
-    btn.disabled = false;
-    btn.textContent = "🎙 Try again";
+    busy = false;
   }
+});
+
+$("#edit").addEventListener("click", () => show("#s-write"));
+
+// ---------------------------------------------------------------- 3 · score
+function goScore() {
+  const r = state.result;
+  state.queue = r.practice || [];
+  state.pos = 0;
+  state.fixed = 0;
+  state.skipped = 0;
+
+  const score = $("#score");
+  score.textContent = r.score;
+  score.classList.toggle("is-clear", r.score >= 92 && !state.queue.length);
+
+  // the user's sentence: fine words stay plain ink, only words with something to do get a pill
+  const sentence = $("#sentence");
+  sentence.innerHTML = "";
+  let cursor = 0;
+  r.words.forEach((w) => {
+    sentence.append(state.script.slice(cursor, w.char_start));
+    const span = document.createElement("span");
+    span.className = "sc-word" + (w.level === "error" ? " is-fix" : w.level === "accent" ? " is-polish" : "");
+    span.textContent = state.script.slice(w.char_start, w.char_end);
+    if (w.start != null) span.addEventListener("click", () => play(state.sentenceAudio, w.start, w.end));
+    sentence.append(span);
+    cursor = w.char_end;
+  });
+  sentence.append(state.script.slice(cursor));
+
+  const n = state.queue.length;
+  $("#score-lead").textContent = n ? `${n} word${n > 1 ? "s" : ""} to fix` : "every sound was clear";
+  $("#start-drill").classList.toggle("hidden", !n);
+  $("#read-again").classList.toggle("sc-ghost", !!n);
+  show("#s-score");
 }
 
-// ---------- benchmark card ----------
-fetch("/api/benchmark").then((r) => r.json()).then((b) => {
-  if (!b.available) return $("#bench").classList.add("hidden");
-  const d = b.red_flags_vs_experts_wrong;
-  const pct = (x) => Math.round(x * 100) + "%";
-  $("#bench").innerHTML = `
-    <h4>Checked against human experts</h4>
-    <div class="muted small">${b.sentences} sentences (${b.phonemes.toLocaleString()} sounds) from speechocean762,
-      each sound scored by 5 pronunciation experts.</div>
-    <div class="stats" style="margin-top:12px">
-      <div class="stat"><div class="n">${pct(d.recall)}</div><div class="l">of the sounds experts marked wrong, we flag red</div></div>
-      <div class="stat"><div class="n">${pct(d.precision)}</div><div class="l">of our red flags, experts agree (${(d.precision / d.base_rate).toFixed(1)}× chance)</div></div>
-      <div class="stat"><div class="n">${b.auc_mean_below_1.toFixed(2)}</div><div class="l">AUC ranking wrong vs right sounds</div></div>
-      <div class="stat"><div class="n">${b.pearson_sentence_score.toFixed(2)}</div><div class="l">correlation with experts' sentence score</div></div>
-    </div>`;
+$("#start-drill").addEventListener("click", () => goDrill());
+$("#read-again").addEventListener("click", () => goRead());
+
+// ---------------------------------------------------------------- 4 · fix one word
+const wordRec = new Recorder();
+
+function current() {
+  return state.queue[state.pos];
+}
+
+function phoneChips(item, wordResult, passedFocus) {
+  const word = state.result.words[item.word_index];
+  const phones = (wordResult || word).phones;
+  return phones
+    .map((p, k) => {
+      let cls = "";
+      if (item.focus.includes(k)) {
+        if (passedFocus) cls = p.status === "ok" ? " is-clear" : " is-polish";
+        else cls = wordResult && p.status === "ok" ? " is-clear" : " is-fix";
+      }
+      return `<span class="sc-ph${cls}">${p.ipa}</span>`;
+    })
+    .join("");
+}
+
+function goDrill() {
+  const item = current();
+  if (!item) return goDone();
+  state.tries = 0;
+  state.lastTry = null;
+  $("#drill-status").textContent = `word ${state.pos + 1} of ${state.queue.length} · fix it`;
+  $("#drill-word").textContent = item.text.toLowerCase();
+  $("#drill-phones").innerHTML = phoneChips(item);
+  const first = item.problems[0];
+  $("#drill-lead").innerHTML = ipaHtml(first.text);
+  $("#drill-tip").textContent = first.tip;
+  $("#dots").innerHTML = "";
+  $("#try").innerHTML = MIC;
+  $("#try").classList.remove("is-on", "is-done");
+  $("#try-label").textContent = "try it";
+  $("#next-word").classList.add("hidden");
+  $("#skip").classList.add("hidden");
+  show("#s-drill");
+}
+
+const ipaHtml = (text) => text.replace(/\/[^/]+\//g, (m) => `<span class="sc-ipa">${m}</span>`);
+
+$("#hear").addEventListener("click", () => current() && speak(current().text));
+
+$("#yours").addEventListener("click", () => {
+  if (state.lastTry) return play(state.lastTry);
+  const w = state.result.words[current().word_index];
+  if (w.start != null) play(state.sentenceAudio, w.start, w.end);
 });
+
+$("#try").addEventListener("click", async () => {
+  const btn = $("#try");
+  if (busy) return;
+  if (!wordRec.recording) {
+    try {
+      await wordRec.start();
+    } catch {
+      return toast("allow the microphone to practice");
+    }
+    btn.classList.add("is-on");
+    btn.innerHTML = STOP;
+    $("#try-label").textContent = "stop";
+    return;
+  }
+  busy = true;
+  btn.classList.remove("is-on");
+  btn.innerHTML = MIC;
+  btn.disabled = true;
+  $("#try-label").textContent = "checking";
+  const item = current();
+  try {
+    const { wav, decoded } = await wordRec.stop();
+    state.lastTry = decoded;
+    const r = await post("/api/practice", {
+      text: item.text,
+      audio: wav,
+      focus: JSON.stringify(item.focus),
+      extra: String(item.extra),
+    });
+    state.tries += 1;
+    const dot = document.createElement("span");
+    dot.className = "sc-dot" + (r.perfect ? " is-clear" : r.passed ? " is-polish" : "");
+    $("#dots").appendChild(dot);
+    $("#drill-phones").innerHTML = phoneChips(item, r.word, r.passed);
+    $("#drill-lead").innerHTML = ipaHtml(r.message);
+    $("#drill-tip").textContent = r.tip;
+    btn.classList.toggle("is-done", r.passed);
+    if (r.passed) {
+      state.fixed += 1;
+      $("#next-word").textContent = state.pos + 1 < state.queue.length ? "next word" : "finish";
+      $("#next-word").classList.remove("hidden");
+      $("#skip").classList.add("hidden");
+    } else if (state.tries >= MAX_TRIES_BEFORE_SKIP) {
+      $("#skip").classList.remove("hidden");
+    }
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    busy = false;
+    btn.disabled = false;
+    $("#try-label").textContent = "try again";
+  }
+});
+
+$("#next-word").addEventListener("click", () => {
+  state.pos += 1;
+  goDrill();
+});
+
+$("#skip").addEventListener("click", () => {
+  state.skipped += 1;
+  state.pos += 1;
+  goDrill();
+});
+
+// ---------------------------------------------------------------- 5 · done
+function goDone() {
+  const { fixed, skipped } = state;
+  $("#done-title").textContent = skipped ? "good work" : "all fixed";
+  $("#done-hint").textContent =
+    `${fixed} word${fixed === 1 ? "" : "s"} fixed` + (skipped ? ` · ${skipped} to try later` : "");
+  show("#s-done");
+}
+
+$("#read-final").addEventListener("click", () => goRead());
+$("#new-script").addEventListener("click", () => show("#s-write"));
+
+// ---------------------------------------------------------------- privacy + accuracy sheet
+$("#privacy-pill").addEventListener("click", () => $("#sheet").classList.remove("hidden"));
+$("#close-sheet").addEventListener("click", () => $("#sheet").classList.add("hidden"));
+$("#sheet").addEventListener("click", (e) => e.target.id === "sheet" && $("#sheet").classList.add("hidden"));
+
+fetch("/api/benchmark")
+  .then((r) => r.json())
+  .then((b) => {
+    if (!b.available) return;
+    const d = b.red_flags_vs_experts_wrong;
+    const strict = b.red_flags_vs_all_5_experts_said_0;
+    const pct = (x) => Math.round(x * 100) + "%";
+    const row = (label, value) => `<div class="stat"><span>${label}</span><b>${value}</b></div>`;
+    $("#bench").innerHTML =
+      `<p class="sc-hint">checked against 5 experts on ${b.sentences} sentences</p>` +
+      row("real mistakes caught", pct(d.recall)) +
+      row("when all 5 experts agree", pct(strict.recall)) +
+      row("red marks experts agree with", `${pct(d.precision)} · ${(d.precision / d.base_rate).toFixed(1)}× chance`);
+  })
+  .catch(() => {});

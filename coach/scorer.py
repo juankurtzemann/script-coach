@@ -246,13 +246,18 @@ WORD_PAD_SECONDS = 0.5  # silence around a lone word gives the recognizer contex
 
 
 def problem_text(p: dict) -> str:
-    """One plain-English line for a red or amber sound."""
+    """One calm, lowercase line for a red or amber sound (brand voice, docs/BRAND.md)."""
     target = f"/{p['ipa']}/"
     if p["status"] == "missing":
-        return f"The {target} sound was missing."
+        return f"you skipped the {target}"
     if p["status"] == "unclear":
-        return f"The {target} sound was not clear."
-    return f"Your {target} sounded like /{p['heard_ipa']}/."
+        return f"the {target} wasn't clear"
+    return f"you said /{p['heard_ipa']}/, not {target}"
+
+
+def calm_tip(tip: str) -> str:
+    """'Tongue between your teeth, blow air.' -> 'tongue between your teeth, blow air'."""
+    return tip.strip().rstrip(".").lower()
 
 
 def practice_queue(words: list[dict]) -> list[dict]:
@@ -265,13 +270,13 @@ def practice_queue(words: list[dict]) -> list[dict]:
         problems = [
             {"index": k, "ipa": w["phones"][k]["ipa"], "heard_ipa": w["phones"][k]["heard_ipa"],
              "status": w["phones"][k]["status"], "text": problem_text(w["phones"][k]),
-             "tip": w["phones"][k]["tip"], "example": w["phones"][k]["example"]}
+             "tip": calm_tip(w["phones"][k]["tip"]), "example": w["phones"][k]["example"]}
             for k in focus
         ]
         if w["extra"]:
             problems.append({"index": None, "ipa": "".join(w["extra"]), "heard_ipa": None,
-                             "status": "extra", "text": f"You added an extra /{''.join(w['extra'])}/ sound.",
-                             "tip": "Start the word directly on its first sound, no vowel before it.",
+                             "status": "extra", "text": f"you added /{''.join(w['extra'])}/ before it",
+                             "tip": "start right on the first sound",
                              "example": ""})
         queue.append({
             "word_index": i,
@@ -315,17 +320,18 @@ def practice_word(
     perfect = passed and all(phones[k]["status"] == "ok" for k in judged)
 
     if perfect:
-        message = "Perfect! That sound is clear now."
+        message, tip = "nailed it", ""
     elif passed:
-        message = "Good! Clear enough. A touch of accent is left, and that's fine."
+        message, tip = "clear enough", "a little accent left, that's fine"
     elif still_red:
-        message = problem_text(phones[still_red[0]]) + " " + phones[still_red[0]]["tip"]
+        message, tip = problem_text(phones[still_red[0]]), calm_tip(phones[still_red[0]]["tip"])
     else:
-        message = f"You added an extra /{''.join(w['extra'])}/ sound. Start directly on the first sound."
+        message, tip = f"you added /{''.join(w['extra'])}/ before it", "start right on the first sound"
     return {
         "passed": passed,
         "perfect": perfect,
         "message": message,
+        "tip": tip,
         "word": w,
         "focus_status": [{"index": k, "ipa": phones[k]["ipa"], "status": phones[k]["status"],
                           "heard_ipa": phones[k]["heard_ipa"]} for k in judged],
