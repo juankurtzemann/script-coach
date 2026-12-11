@@ -36,7 +36,7 @@ presentation you don't need a course. You need feedback on **your own script**.
 4. **Fix it word by word, Duolingo style.** A progress bar, one word per screen: the word, its
    sounds in IPA, what went wrong ("you said /t/, not /θ/") and a tip ("tongue between your
    teeth, blow air").
-   - **hear it**: the word said right (speech synthesis, slowed down)
+   - **hear it**: the word said right by a natural local voice (Kokoro-82M), at teaching pace
    - **yours**: your own audio for that word, cut by timestamps
    - **say it**: say just that word. A green bar ("nailed it", continue) or a red one
      ("almost", try again with one tap). You never re-read the whole sentence, so a new slip
@@ -75,7 +75,10 @@ never repeated. `GET /api/phrases?situation=daily&sounds=th,v` browses the catal
 
 - Everything runs **locally**: the phoneme model, the dictionary and the web server.
 - Audio is processed **in memory** and is **never stored or sent anywhere**. No account, no API key.
-- Internet is needed only once, to download the model (~1.2 GB) on first run.
+- Internet is needed only once, on first run: the phoneme model (~1.2 GB) and the natural
+  voice (Kokoro-82M, ~340 MB, saved in `~/.cache/script-coach/kokoro`). After that it works offline.
+- "Hear it said right" is generated on your laptop too (`GET /api/tts`); if the voice model is
+  missing it falls back to the macOS voice, then to the browser's.
 
 ## Quick start
 
@@ -190,7 +193,8 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 - **Accent fingerprint** uses textbook L1-transfer patterns; it is not a validated L1 classifier.
 - **No prosody yet.** Word stress, rhythm and intonation are not scored.
 - **Unknown words** use a neural guess (g2p_en) that can be wrong for names and brands.
-- Browser speech synthesis is the reference voice; it varies by OS.
+- The reference voice is synthetic (Kokoro-82M, American English). It is clear, but it is one
+  accent and one speaker.
 
 ## How it compares
 
@@ -214,10 +218,11 @@ coach/
   patterns.py     accent fingerprint: errors → L1-transfer patterns
   phrases.json    practice catalog: 38 student sentences in 7 situations
   phrases.py      sound tags for each sentence + "practice next" for your weak sounds
+  tts.py          natural local voice for "hear it": Kokoro-82M, falls back to macOS say
   audio.py        any recording → 16 kHz mono float32
   calibration.json  per model: threshold + accent pairs learned on the train split
 app/
-  server.py       FastAPI: /api/assess, /api/practice, /api/phrases, /api/benchmark, /api/health
+  server.py       FastAPI: /api/assess, /api/practice, /api/phrases, /api/tts, /api/benchmark, /api/health
   static/v2/      the app at "/": script → read → score → fix each word (progress bar) → done
   static/         first version of the screens (still at /static/index.html)
   static/brand/   brand v1: tokens and components (see docs/BRAND.md)
@@ -243,4 +248,6 @@ their own licenses:
   wav2vec2 XLSR-53 (Meta AI), fine-tuned on L2-ARCTIC (Zhao et al., 2018).
 - **Alternative model** `mostafaashahin/wav2vec2-base-timit-phoneme-arpa-39`: no license is
   declared on its Hugging Face page; research use only.
+- **Voice** Kokoro-82M (hexgrad, Apache-2.0), run with `kokoro-onnx` (MIT). Its phonemizer
+  dependencies (`phonemizer`, espeak-ng) are GPL-3.0; they are installed from PyPI, not included here.
 - **Accent patterns:** after Swan & Smith, *Learner English* (2nd ed., 2001).
