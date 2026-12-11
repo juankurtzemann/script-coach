@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script Coach · fix every sound of your own script</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> Script Coach</div>
+    <p class="tagline">Paste what you will actually say. Read it out loud. Fix every sound.
+      <span class="local">🔒 Runs on your laptop. Your voice never leaves it.</span></p>
+  </header>
+
+  <main>
+    <section class="card" id="script-card">
+      <div class="row">
+        <label for="script">Your script</label>
+        <div class="presets">
+          <button class="chip" data-text="I think this app can help three thousand students speak with confidence.">Pitch</button>
+          <button class="chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">Interview</button>
+          <button class="chip" data-text="Today I will walk you through the three main findings of our research.">Class presentation</button>
+        </div>
+      </div>
+      <textarea id="script" rows="3" spellcheck="false">I think this app can help three thousand students speak with confidence.</textarea>
+      <div class="record-row">
+        <button id="record" class="record"><span class="mic">🎙</span><span id="record-label">Record</span></button>
+        <span id="timer" class="muted"></span>
+        <span id="status" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="card hidden" id="result-card">
+      <div class="result-head">
+        <div class="score" id="score"><span id="score-num">0</span><small>/100</small></div>
+        <div>
+          <div class="result-title" id="result-title"></div>
+          <div class="muted small">Tap a word to hear it, compare with yours and practice it.</div>
+        </div>
+      </div>
+      <div id="sentence" class="sentence"></div>
+      <div id="detail" class="detail hidden"></div>
+      <div id="accent" class="accent-card hidden"></div>
+    </section>
+
+    <section class="card bench" id="bench"></section>
+  </main>
+
+  <footer class="muted small">
+    Phoneme recognizer: wav2vec2 (CTC, ARPAbet) · expected sounds: CMU Pronouncing Dictionary ·
+    scored against human experts on speechocean762.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

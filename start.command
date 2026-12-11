@@ -1,0 +1,18 @@
+#!/bin/bash
+# Double-click to start Script Coach (macOS). Also works as: ./start.command
+set -euo pipefail
+cd "$(dirname "$0")"
+PORT="${PORT:-8765}"
+
+if [ ! -x .venv/bin/python ]; then
+  echo "First run: installing (2-3 minutes)…"
+  if command -v uv >/dev/null 2>&1; then
+    uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+  else
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+  fi
+fi
+
+( sleep 4 && open "http://localhost:${PORT}" ) &
+echo "Script Coach → http://localhost:${PORT}  (Ctrl+C to stop)"
+exec .venv/bin/python -m uvicorn app.server:app --host 127.0.0.1 --port "${PORT}"

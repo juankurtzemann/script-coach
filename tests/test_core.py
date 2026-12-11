@@ -1,0 +1,125 @@
+"""Fast unit tests for the pieces that do not need the neural model."""
+
+from __future__ import annotations
+
+import pytest
+
+from coach.align import align, error_rate
+from coach.phonemes import PHONEME_INFO, ipa, is_vowel, parse_script, strip_stress
+from coach.scorer import phone_matches, weaken
+
+CMU_PHONES = {
+    "AA", "AE", "AH", "AO", "AW", "AY", "B", "CH", "D", "DH", "EH", "ER", "EY",
+    "F", "G", "HH", "IH", "IY", "JH", "K", "L", "M", "N", "NG", "OW", "OY", "P",
+    "R", "S", "SH", "T", "TH", "UH", "UW", "V", "W", "Y", "Z", "ZH",
+}
+
+
+class FakeRecognizer:
+    """Stands in for the wav2vec2 recognizer: only the TIMIT-39 phone folding."""
+
+    model_id = "fake"
+
+    def fold(self, phone: str) -> str:
+        p = strip_stress(phone)
+        return {"AO": "AA", "ZH": "SH", "AX": "AH"}.get(p, p)
+
+
+# ---------- alignment ----------
+
+def ops(steps):
+    return [s.op for s in steps]
+
+
+def test_align_identical_is_all_ok():
+    seq = ["TH", "IH", "NG", "K"]
+    steps = align(seq, seq)
+    assert ops(steps) == ["ok"] * 4
+    assert error_rate(steps, len(seq)) == 0
+
+
+def test_align_substitution_th_to_t():
+    steps = align(["TH", "IH", "NG", "K"], ["T", "IH", "NG", "K"])
+    assert ops(steps) == ["sub", "ok", "ok", "ok"]
+    assert steps[0].exp == 0 and steps[0].hyp == 0
+
+
+def test_align_deletion_of_final_consonant():
+    steps = align(["TH", "IH", "NG", "K"], ["TH", "IH", "NG"])
+    assert ops(steps) == ["ok", "ok", "ok", "del"]
+    assert steps[-1].exp == 3 and steps[-1].hyp is None
+
+
+def test_align_spanish_e_before_students_is_an_insertion():
+    expected = ["S", "T", "UW", "D", "AH", "N", "T", "S"]
+    heard = ["EH", "S", "T", "UW", "D", "AH", "N", "T", "S"]
+    steps = align(expected, heard)
+    assert steps[0].op == "ins" and steps[0].hyp == 0 and steps[0].exp is None
+    assert ops(steps[1:]) == ["ok"] * len(expected)
+
+
+def test_align_empty_inputs():
+    assert ops(align([], ["AH"])) == ["ins"]
+    assert ops(align(["AH"], [])) == ["del"]
+    assert align([], []) == []
+
+
+def test_align_custom_match_function():
+    steps = align(["AH0"], ["IH"], match=lambda e, h: True)
+    assert ops(steps) == ["ok"]
+
+
+# ---------- expected pronunciations ----------
+
+def test_parse_script_think():
+    script = parse_script("I think.")
+    assert [w.text for w in script.words] == ["I", "think"]
+    assert script.words[1].phones == ["TH", "IH1", "NG", "K"]
+    assert script.words[1].source == "cmudict"
+
+
+def test_parse_script_keeps_character_offsets():
+    text = "Hello, world"
+    script = parse_script(text)
+    for w in script.words:
+        assert text[w.char_start : w.char_end] == w.text
+
+
+def test_phoneme_info_covers_all_39_cmu_phones():
+    assert set(PHONEME_INFO) == CMU_PHONES
+    for ipa_symbol, example, tip in PHONEME_INFO.values():
+        assert ipa_symbol and example and tip
+
+
+def test_ipa_and_vowel_helpers():
+    assert ipa("TH") == "θ"
+    assert ipa("IH1") == "ɪ"
+    assert is_vowel("AE1") and not is_vowel("S")
+
+
+def test_weaken_marks_function_word_vowels_unstressed():
+    phones = weaken(parse_script("can think"))
+    can, think = phones[:3], phones[3:]
+    assert [p for p in can if is_vowel(p)] == ["AE0"]
+    assert think == ["TH", "IH1", "NG", "K"]  # content words keep their stress
+
+
+# ---------- leniency for normal native reductions ----------
+
+@pytest.mark.parametrize(
+    "expected, heard, ok",
+    [
+        ("TH", "TH", True),
+        ("TH", "T", False),       # the classic error stays an error
+        ("DH", "D", False),
+        ("V", "B", False),
+        ("AH0", "IH", True),      # schwa reduction
+        ("AE0", "AH", True),      # weak form: 'can' /kən/
+        ("AE1", "AH", False),     # stressed vowel must be right
+        ("IY1", "IH", False),     # 'sheep' vs 'ship'
+        ("T", "D", True),         # American flap: 'better'
+        ("AO1", "AA", True),      # TIMIT-39 folds AO into AA
+    ],
+)
+def test_phone_matches(expected, heard, ok):
+    assert phone_matches(FakeRecognizer(), expected, heard) is ok
