@@ -124,6 +124,9 @@ your voice ──► 16 kHz WAV (encoded in the browser)            │
   supported via `COACH_MODEL=…` and benchmarked below.
 - **Alignment:** classic edit distance between expected and heard phonemes gives, per sound,
   "you said /t/ instead of /θ/", "the /k/ was missing" or "you added an extra /ɪ/".
+- **Reference voice:** "hear it" uses Kokoro-82M (Apache-2.0), run locally with ONNX, about
+  0.15 s per new word. On 10 hard words, our own detector scores it 93/100, against 80/100 for
+  the macOS voice. It falls back to macOS `say`, then to the browser's voice.
 - **Timestamps:** every heard phoneme keeps its time, so "Hear my version" plays your own
   audio for that word. (For the ARPAbet model a CTC Viterbi forced alignment does this.)
 - **Don't punish native speech.** We accept normal reductions:
