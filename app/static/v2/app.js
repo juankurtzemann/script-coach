@@ -372,7 +372,7 @@ async function tryWord() {
       const bad = fsl.find((f) => f.status !== "ok" && f.status !== "accent") || fsl.find((f) => f.status !== "ok");
       const prob = bad && (item.problems || []).find((p) => p.index === bad.index);
       $("#p-what").innerHTML = bad ? problemLine({ ...prob, ...bad }) : esc(calm(a.message));
-      $("#p-tip").textContent = prob?.tip || "";
+      $("#p-tip").textContent = prob?.tip || calm(a.tip);
       shake($("#p-word"));
       showFeedback(false, a);
     }
