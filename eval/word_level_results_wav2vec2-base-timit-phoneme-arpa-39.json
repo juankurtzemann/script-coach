@@ -1,0 +1,108 @@
+{
+  "flag_noins": {
+    "word_any_sound_mean_below_1": {
+      "precision": 0.234,
+      "recall": 0.836,
+      "f1": 0.366,
+      "tp": 143,
+      "fp": 468,
+      "fn": 28,
+      "base_rate": 0.086,
+      "flag_rate": 0.306
+    },
+    "word_any_sound_all5_said_0": {
+      "precision": 0.124,
+      "recall": 0.864,
+      "f1": 0.217,
+      "tp": 76,
+      "fp": 535,
+      "fn": 12,
+      "base_rate": 0.044,
+      "flag_rate": 0.306
+    },
+    "word_score_below_5_of_10": {
+      "precision": 0.182,
+      "recall": 0.841,
+      "f1": 0.299,
+      "tp": 111,
+      "fp": 500,
+      "fn": 21,
+      "base_rate": 0.066,
+      "flag_rate": 0.306
+    },
+    "word_score_below_7_of_10": {
+      "precision": 0.259,
+      "recall": 0.806,
+      "f1": 0.392,
+      "tp": 158,
+      "fp": 453,
+      "fn": 38,
+      "base_rate": 0.098,
+      "flag_rate": 0.306
+    },
+    "word_score_le_2_of_10": {
+      "precision": 0.028,
+      "recall": 1.0,
+      "f1": 0.054,
+      "tp": 17,
+      "fp": 594,
+      "fn": 0,
+      "base_rate": 0.009,
+      "flag_rate": 0.306
+    }
+  },
+  "flag": {
+    "word_any_sound_mean_below_1": {
+      "precision": 0.208,
+      "recall": 0.86,
+      "f1": 0.335,
+      "tp": 147,
+      "fp": 560,
+      "fn": 24,
+      "base_rate": 0.086,
+      "flag_rate": 0.355
+    },
+    "word_any_sound_all5_said_0": {
+      "precision": 0.112,
+      "recall": 0.898,
+      "f1": 0.199,
+      "tp": 79,
+      "fp": 628,
+      "fn": 9,
+      "base_rate": 0.044,
+      "flag_rate": 0.355
+    },
+    "word_score_below_5_of_10": {
+      "precision": 0.16,
+      "recall": 0.856,
+      "f1": 0.269,
+      "tp": 113,
+      "fp": 594,
+      "fn": 19,
+      "base_rate": 0.066,
+      "flag_rate": 0.355
+    },
+    "word_score_below_7_of_10": {
+      "precision": 0.233,
+      "recall": 0.842,
+      "f1": 0.365,
+      "tp": 165,
+      "fp": 542,
+      "fn": 31,
+      "base_rate": 0.098,
+      "flag_rate": 0.355
+    },
+    "word_score_le_2_of_10": {
+      "precision": 0.024,
+      "recall": 1.0,
+      "f1": 0.047,
+      "tp": 17,
+      "fp": 690,
+      "fn": 0,
+      "base_rate": 0.009,
+      "flag_rate": 0.355
+    }
+  },
+  "words": 1994,
+  "model": "mostafaashahin/wav2vec2-base-timit-phoneme-arpa-39"
+}

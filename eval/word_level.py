@@ -1,10 +1,10 @@
 """Word-level agreement with experts on speechocean762 test (same 300 sentences, seed 762),
 with the app's exact detector and calibration. A word is flagged when any of its sounds is
 red (wrong/missing/unclear) or the app heard an extra sound inserted inside it.
-Usage: python -m eval.word_level
+Usage: python -m eval.word_level [model_id]
 """
 from __future__ import annotations
-import json, random
+import json, random, sys
 from pathlib import Path
 import numpy as np
 from coach.audio import load_audio
@@ -13,7 +13,8 @@ from coach.scorer import score_phones
 from .eval_speechocean import load_split, with_dictionary_stress, prf
 
 RED = {"wrong", "missing", "unclear"}
-rec = get_recognizer(DEFAULT_MODEL)
+MODEL = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_MODEL
+rec = get_recognizer(MODEL)
 table = load_split("test")
 rows = random.Random(762).sample(range(table.num_rows), 300)
 W = {"flag": [], "flag_noins": [], "minh": [], "wacc": [], "sent": []}
@@ -46,7 +47,8 @@ for fl in ("flag_noins", "flag"):
         "word_score_le_2_of_10": prf(f, W["wacc"] <= 2),
     }
 out["words"] = int(len(W["flag"]))
-Path(__file__).with_name("word_level_results.json").write_text(json.dumps(out, indent=2))
+out["model"] = MODEL
+Path(__file__).with_name("word_level_results.json" if MODEL == DEFAULT_MODEL else f"word_level_results_{MODEL.split('/')[-1]}.json").write_text(json.dumps(out, indent=2))
 for fl in ("flag_noins", "flag"):
     for k, m in out[fl].items():
         print(fl, k, "R", m["recall"], "P", m["precision"], "flagged", m["flag_rate"], "base", m["base_rate"], "tp", m["tp"], "fn", m["fn"])
