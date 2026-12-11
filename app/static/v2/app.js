@@ -144,7 +144,7 @@ function speak(text, rate = 0.8) {
   speechSynthesis.cancel();
   ttsAudio?.pause();
   if (!ttsOK) return speakBrowser(text, rate);
-  const a = new Audio(`/api/tts?text=${encodeURIComponent(text)}`);
+  const a = new Audio(ttsUrl(text, rate < 0.85));
   ttsAudio = a;
   let fellBack = false;
   const fallback = () => {
@@ -153,10 +153,17 @@ function speak(text, rate = 0.8) {
     ttsOK = false; // don't retry on every tap; a reload checks again
     speakBrowser(text, rate);
   };
-  a.preservesPitch = true;
-  a.playbackRate = Math.min(1, rate + 0.15); // words a bit slower, same pitch
   a.addEventListener("error", fallback);
   a.play().catch(fallback);
+}
+
+// single words ask the server for its slow read; sentences play at normal speed
+function ttsUrl(text, slow) {
+  return `/api/tts?text=${encodeURIComponent(text)}${slow ? "&slow=1" : ""}`;
+}
+// warm the server cache for a word that's about to be practiced
+function preloadVoice(text) {
+  if (ttsOK && text) fetch(ttsUrl(text, true)).catch(() => {});
 }
 
 function speakBrowser(text, rate) {
@@ -350,6 +357,8 @@ function showWord() {
   $("#p-count").textContent = `${state.k + 1} of ${state.queue.length} · say just this word`;
   $("#p-word").textContent = item.text;
   $("#p-word").classList.remove("good");
+  preloadVoice(item.text);
+  preloadVoice(state.queue[state.k + 1]?.text);
   renderPhones(item, null);
   const p = item.problems?.[0];
   $("#p-what").innerHTML = p ? problemLine(p) : "";
