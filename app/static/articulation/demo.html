@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>how to say it · demo</title>
+  <link rel="stylesheet" href="/static/brand/brand.css">
+  <link rel="stylesheet" href="/static/articulation/articulation.css">
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 80px 28px; text-align: center; }
+    .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 28px 0 60px; }
+    .row .sc-ph { cursor: pointer; }
+  </style>
+</head>
+<body class="sc-body">
+  <main>
+    <p class="sc-status">demo · tap a sound</p>
+    <h1 class="sc-h1">how to say it</h1>
+    <div class="row">
+      <span class="sc-ph is-fix" data-scart-keep data-a="TH" data-w="think">θ</span>
+      <span class="sc-ph is-fix" data-scart-keep data-a="V" data-w="very">v</span>
+      <span class="sc-ph is-polish" data-scart-keep data-a="R" data-w="research">ɹ</span>
+      <span class="sc-ph is-fix" data-scart-keep data-a="IH1" data-w="sit">ɪ</span>
+      <span class="sc-ph is-polish" data-scart-keep data-a="AE1" data-w="cat">æ</span>
+      <span class="sc-ph" data-scart-keep data-a="CH" data-w="chair">tʃ</span>
+      <span class="sc-ph" data-scart-keep data-a="AY1" data-w="my">aɪ</span>
+      <span class="sc-ph" data-scart-keep data-a="L" data-w="let">l</span>
+    </div>
+    <button class="sc-ctl sc-main" id="rec" aria-label="record">rec</button>
+  </main>
+  <script src="/static/articulation/articulation.js"></script>
+  <script>
+    document.querySelectorAll("[data-a]").forEach((el) =>
+      el.addEventListener("click", () => ScriptCoachArticulation.open({ arpabet: el.dataset.a, word: el.dataset.w })));
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+{
+ "AA": {
+  "ipa": "ɑ",
+  "example": "father",
+  "tip": "Open your mouth wide, tongue low and back: 'ah'.",
+  "frames": [
+   {
+    "svg": "svg/aa.svg",
+    "label": "ɑ"
+   }
+  ]
+ },
+ "AE": {
+  "ipa": "æ",
+  "example": "cat",
+  "tip": "Smile and drop your jaw: between 'e' and 'a'. Not 'e' as in 'bed'.",
+  "frames": [
+   {
+    "svg": "svg/ae.svg",
+    "label": "æ"
+   }
+  ]
+ },
+ "AH": {
+  "ipa": "ʌ",
+  "example": "cup",
+  "tip": "Short, relaxed 'uh'. Jaw half open, no lip rounding.",
+  "frames": []
+ },
+ "AO": {
+  "ipa": "ɔ",
+  "example": "thought",
+  "tip": "Round your lips slightly: 'aw'.",
+  "frames": []
+ },
+ "AW": {
+  "ipa": "aʊ",
+  "example": "now",
+  "tip": "Glide from 'ah' to 'oo': 'ow'.",
+  "frames": [
+   {
+    "svg": "svg/aa.svg",
+    "label": "ɑ"
+   },
+   {
+    "svg": "svg/uh.svg",
+    "label": "ʊ"
+   }
+  ]
+ },
+ "AY": {
+  "ipa": "aɪ",
+  "example": "my",
+  "tip": "Glide from 'ah' to 'ee': 'eye'.",
+  "frames": [
+   {
+    "svg": "svg/aa.svg",
+    "label": "ɑ"
+   },
+   {
+    "svg": "svg/ih.svg",
+    "label": "ɪ"
+   }
+  ]
+ },
+ "B": {
+  "ipa": "b",
+  "example": "bat",
+  "tip": "Close both lips fully, then release with voice. Not 'v'.",
+  "frames": [
+   {
+    "svg": "svg/b.svg",
+    "label": "b"
+   }
+  ]
+ },
+ "CH": {
+  "ipa": "tʃ",
+  "example": "chair",
+  "tip": "Start with 't', release into 'sh'. Not plain 'sh'.",
+  "frames": [
+   {
+    "svg": "svg/t.svg",
+    "label": "t"
+   },
+   {
+    "svg": "svg/sh.svg",
+    "label": "ʃ"
+   }
+  ]
+ },
+ "D": {
+  "ipa": "d",
+  "example": "day",
+  "tip": "Tongue tip on the ridge behind your teeth, with voice.",
+  "frames": [
+   {
+    "svg": "svg/d.svg",
+    "label": "d"
+   }
+  ]
+ },
+ "DH": {
+  "ipa": "ð",
+  "example": "this",
+  "tip": "Tongue between your teeth, with voice (buzz). Not 'd'.",
+  "frames": [
+   {
+    "svg": "svg/dh.svg",
+    "label": "ð"
+   }
+  ]
+ },
+ "EH": {
+  "ipa": "ɛ",
+  "example": "bed",
+  "tip": "Short 'e', jaw half open.",
+  "frames": [
+   {
+    "svg": "svg/eh.svg",
+    "label": "ɛ"
+   }
+  ]
+ },
+ "ER": {
+  "ipa": "ɝ",
+  "example": "bird",
+  "tip": "Curl the tongue back, lips slightly round: American 'r' vowel.",
+  "frames": [
+   {
+    "svg": "svg/r.svg",
+    "label": "ɝ"
+   }
+  ]
+ },
+ "EY": {
+  "ipa": "eɪ",
+  "example": "day",
+  "tip": "Glide from 'e' to 'ee': 'ay'.",
+  "frames": [
+   {
+    "svg": "svg/eh.svg",
+    "label": "ɛ"
+   },
+   {
+    "svg": "svg/ih.svg",
+    "label": "ɪ"
+   }
+  ]
+ },
+ "F": {
+  "ipa": "f",
+  "example": "fun",
+  "tip": "Top teeth on your bottom lip, blow air.",
+  "frames": [
+   {
+    "svg": "svg/f.svg",
+    "label": "f"
+   }
+  ]
+ },
+ "G": {
+  "ipa": "ɡ",
+  "example": "go",
+  "tip": "Back of the tongue up, release with voice.",
+  "frames": [
+   {
+    "svg": "svg/g.svg",
+    "label": "ɡ"
+   }
+  ]
+ },
+ "HH": {
+  "ipa": "h",
+  "example": "hat",
+  "tip": "Soft breath from the throat. Not the Spanish 'j' scrape.",
+  "frames": []
+ },
+ "IH": {
+  "ipa": "ɪ",
+  "example": "sit",
+  "tip": "Short, relaxed 'i'. Shorter and lower than 'ee' in 'seat'.",
+  "frames": [
+   {
+    "svg": "svg/ih.svg",
+    "label": "ɪ"
+   }
+  ]
+ },
+ "IY": {
+  "ipa": "i",
+  "example": "see",
+  "tip": "Long 'ee', spread your lips.",
+  "frames": [
+   {
+    "svg": "svg/iy.svg",
+    "label": "i"
+   }
+  ]
+ },
+ "JH": {
+  "ipa": "dʒ",
+  "example": "job",
+  "tip": "Like 'ch' but with voice: 'dj'. Not 'y'.",
+  "frames": [
+   {
+    "svg": "svg/d.svg",
+    "label": "d"
+   },
+   {
+    "svg": "svg/zh.svg",
+    "label": "ʒ"
+   }
+  ]
+ },
+ "K": {
+  "ipa": "k",
+  "example": "cat",
+  "tip": "Back of the tongue up, release a puff of air.",
+  "frames": [
+   {
+    "svg": "svg/k.svg",
+    "label": "k"
+   }
+  ]
+ },
+ "L": {
+  "ipa": "l",
+  "example": "let",
+  "tip": "Tongue tip up on the ridge behind your teeth.",
+  "frames": []
+ },
+ "M": {
+  "ipa": "m",
+  "example": "man",
+  "tip": "Lips closed, hum.",
+  "frames": [
+   {
+    "svg": "svg/m.svg",
+    "label": "m"
+   }
+  ]
+ },
+ "N": {
+  "ipa": "n",
+  "example": "no",
+  "tip": "Tongue tip on the ridge, air through your nose.",
+  "frames": [
+   {
+    "svg": "svg/n.svg",
+    "label": "n"
+   }
+  ]
+ },
+ "NG": {
+  "ipa": "ŋ",
+  "example": "sing",
+  "tip": "Back of the tongue up, air through your nose. No 'g' at the end.",
+  "frames": [
+   {
+    "svg": "svg/ng.svg",
+    "label": "ŋ"
+   }
+  ]
+ },
+ "OW": {
+  "ipa": "oʊ",
+  "example": "go",
+  "tip": "Glide from 'o' to 'oo', rounding your lips.",
+  "frames": []
+ },
+ "OY": {
+  "ipa": "ɔɪ",
+  "example": "boy",
+  "tip": "Glide from 'aw' to 'ee'.",
+  "frames": []
+ },
+ "P": {
+  "ipa": "p",
+  "example": "pen",
+  "tip": "Close your lips and release a puff of air.",
+  "frames": [
+   {
+    "svg": "svg/p.svg",
+    "label": "p"
+   }
+  ]
+ },
+ "R": {
+  "ipa": "ɹ",
+  "example": "red",
+  "tip": "Curl the tongue back without touching anything. No tap or trill.",
+  "frames": [
+   {
+    "svg": "svg/r.svg",
+    "label": "ɹ"
+   }
+  ]
+ },
+ "S": {
+  "ipa": "s",
+  "example": "see",
+  "tip": "Hiss with the tongue near the ridge. No 'e' before it.",
+  "frames": [
+   {
+    "svg": "svg/s.svg",
+    "label": "s"
+   }
+  ]
+ },
+ "SH": {
+  "ipa": "ʃ",
+  "example": "she",
+  "tip": "Round your lips and push air: 'shh'.",
+  "frames": [
+   {
+    "svg": "svg/sh.svg",
+    "label": "ʃ"
+   }
+  ]
+ },
+ "T": {
+  "ipa": "t",
+  "example": "top",
+  "tip": "Tongue tip on the ridge, release a puff of air.",
+  "frames": [
+   {
+    "svg": "svg/t.svg",
+    "label": "t"
+   }
+  ]
+ },
+ "TH": {
+  "ipa": "θ",
+  "example": "think",
+  "tip": "Tongue between your teeth, blow air. Not 't', 's' or 'f'.",
+  "frames": [
+   {
+    "svg": "svg/th.svg",
+    "label": "θ"
+   }
+  ]
+ },
+ "UH": {
+  "ipa": "ʊ",
+  "example": "book",
+  "tip": "Short, relaxed 'u', lips slightly round.",
+  "frames": [
+   {
+    "svg": "svg/uh.svg",
+    "label": "ʊ"
+   }
+  ]
+ },
+ "UW": {
+  "ipa": "u",
+  "example": "food",
+  "tip": "Long 'oo', round your lips.",
+  "frames": [
+   {
+    "svg": "svg/uw.svg",
+    "label": "u"
+   }
+  ]
+ },
+ "V": {
+  "ipa": "v",
+  "example": "very",
+  "tip": "Top teeth on your bottom lip, with voice. Not 'b'.",
+  "frames": [
+   {
+    "svg": "svg/v.svg",
+    "label": "v"
+   }
+  ]
+ },
+ "W": {
+  "ipa": "w",
+  "example": "we",
+  "tip": "Round your lips tight, then open.",
+  "frames": []
+ },
+ "Y": {
+  "ipa": "j",
+  "example": "yes",
+  "tip": "Tongue high like 'ee', then glide. Not 'j' as in 'job'.",
+  "frames": []
+ },
+ "Z": {
+  "ipa": "z",
+  "example": "zoo",
+  "tip": "Like 's' but with voice: buzz.",
+  "frames": [
+   {
+    "svg": "svg/z.svg",
+    "label": "z"
+   }
+  ]
+ },
+ "ZH": {
+  "ipa": "ʒ",
+  "example": "vision",
+  "tip": "Like 'sh' but with voice.",
+  "frames": [
+   {
+    "svg": "svg/zh.svg",
+    "label": "ʒ"
+   }
+  ]
+ }
+}

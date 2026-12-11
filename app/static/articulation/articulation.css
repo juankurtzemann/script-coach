@@ -1,0 +1,41 @@
+/* script coach · "how to say it" panel. Uses the brand tokens (--sc-*) with fallbacks. */
+.scart { --e: var(--sc-ease, cubic-bezier(.22, 1, .36, 1)); position: fixed; inset: 0; pointer-events: none; z-index: 60; font-family: var(--sc-font, "DM Sans", system-ui, sans-serif); color: var(--sc-ink, #12131f); }
+.scart-panel {
+  pointer-events: auto; position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(360px, calc(100vw - 24px));
+  background: var(--sc-paper, #fff); border-radius: var(--sc-r-card, 20px); box-shadow: 0 0 0 1px var(--sc-soft-2, #ebebe9), 0 24px 60px -24px rgba(18, 19, 31, .18);
+  padding: 28px 28px 18px; display: flex; flex-direction: column; overflow-y: auto; outline: none;
+  transform: translateX(calc(100% + 24px)); opacity: 0; visibility: hidden;
+  transition: transform .42s var(--e), opacity .3s var(--e), visibility 0s linear .42s;
+}
+.scart.is-open .scart-panel { transform: none; opacity: 1; visibility: visible; transition: transform .42s var(--e), opacity .3s var(--e), visibility 0s; }
+
+.scart-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; font-family: inherit; font-size: 26px; line-height: 1; font-weight: 400; color: var(--sc-muted, #6f7480); cursor: pointer; }
+.scart-x:hover { background: var(--sc-soft, #f4f4f3); color: var(--sc-ink, #12131f); }
+.scart-status { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--sc-muted, #6f7480); }
+.scart-body { display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; }
+.scart-ipa { font: 500 34px var(--sc-mono, "DM Mono", ui-monospace, monospace); letter-spacing: -.02em; margin: 2px 0 10px; }
+
+.scart-figs { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-bottom: 14px; }
+.scart-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--sc-paper, #fff); box-shadow: 0 0 0 1px var(--sc-soft-2, #ebebe9); border-radius: 16px; padding: 8px; overflow: hidden; }
+.scart-fig img { display: block; height: min(290px, 36vh); width: auto; user-select: none; }
+.scart-figs.n2 .scart-fig img { height: min(200px, 26vh); }
+.scart-fig figcaption { font: 500 15px var(--sc-mono, "DM Mono", monospace); color: var(--sc-ink-2, #3d4150); }
+.scart-arrow { color: var(--sc-faint, #a3a7b0); font-size: 18px; }
+
+.scart-tip { margin: 0 0 18px; font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--sc-ink-2, #3d4150); max-width: 300px; }
+.scart-hear { display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; background: var(--sc-soft, #f4f4f3); border-radius: 999px; padding: 8px 18px 8px 8px; font-family: inherit; font-size: 16px; font-weight: 500; color: inherit; transition: background .2s; }
+.scart-hear:hover { background: var(--sc-soft-2, #ebebe9); }
+.scart-hear b { font-weight: 700; }
+.scart-spk { width: 34px; height: 34px; border-radius: 50%; background: var(--sc-paper, #fff); display: grid; place-items: center; }
+.scart-spk svg { width: 18px; height: 18px; }
+.scart-word { margin-top: 10px; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--sc-ink-2, #3d4150); border-bottom: 1.5px solid var(--sc-line, #e2e2df); padding: 0 0 2px; }
+.scart-word:hover { border-color: var(--sc-ink, #12131f); }
+.scart-credit { margin: 16px 0 0; font-size: 11px; color: var(--sc-faint, #a3a7b0); text-align: center; }
+
+/* narrow screens: a sheet from the bottom */
+@media (max-width: 720px) {
+  .scart-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 78vh; border-radius: 24px 24px 0 0; padding: 22px 22px 14px; transform: translateY(100%); }
+  .scart-fig img { height: min(220px, 28vh); }
+  .scart-figs.n2 .scart-fig img { height: min(160px, 22vh); }
+}
+@media (prefers-reduced-motion: reduce) { .scart-panel { transition: opacity .2s, visibility 0s linear .2s; transform: none !important; } }
