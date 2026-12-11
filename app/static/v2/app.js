@@ -10,7 +10,7 @@ const icon = (n) => `<svg class="sc-icon"><use href="#i-${n}"/></svg>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const calm = (s) => String(s ?? "").replace(/!/g, ".").replace(/^./, (c) => c.toLowerCase()); // brand voice: lowercase, no "!"
 
-const state = { screen: "write", text: "", result: null, queue: [], k: 0, outcome: [], fails: 0, take: null };
+const state = { screen: "write", text: "", situation: null, result: null, queue: [], k: 0, outcome: [], fails: 0, take: null };
 let audioCtx = null;
 const ctx = () => (audioCtx ||= new AudioContext());
 
@@ -152,13 +152,48 @@ function playBuffer(buffer, start, end) {
   src.start(0, s, Math.max(0.25, end - s + 0.15));
 }
 
-// ---------- 1 · write ----------
+// ---------- 1 · write: situation chips from the phrase catalog (GET /api/phrases) ----------
+const SHORT = { class: "class", interview: "interview", networking: "networking", office_hours: "office hours", group: "group project", daily: "new york", pitch: "pitch" };
+const catalog = { bySit: null, idx: {} };
+
 function syncChips() {
   const v = $("#script").value.trim();
-  $$(".chips .sc-chip").forEach((c) => c.classList.toggle("is-on", c.dataset.text === v));
+  $$("#situations .sc-chip").forEach((c) =>
+    c.classList.toggle("is-on", catalog.bySit ? c.dataset.sit === state.situation : c.dataset.text === v));
 }
-$$(".chips .sc-chip").forEach((c) => c.addEventListener("click", () => { $("#script").value = c.dataset.text; syncChips(); }));
+
+// tap a situation: first phrase; tap it again (or "another one"): the next phrase
+function pickSituation(id) {
+  const list = catalog.bySit?.[id] || [];
+  if (!list.length) return;
+  const i = state.situation === id ? ((catalog.idx[id] ?? -1) + 1) % list.length : (catalog.idx[id] ?? 0);
+  catalog.idx[id] = i;
+  state.situation = id;
+  $("#script").value = list[i].text;
+  $("#another").classList.toggle("hidden", list.length < 2);
+  syncChips();
+}
+
+$("#situations").addEventListener("click", (e) => {
+  const c = e.target.closest(".sc-chip");
+  if (!c) return;
+  if (c.dataset.sit) return pickSituation(c.dataset.sit);
+  $("#script").value = c.dataset.text; // fallback chips when the catalog is unavailable
+  syncChips();
+});
 $("#script").addEventListener("input", syncChips);
+$("#another").addEventListener("click", () => state.situation && pickSituation(state.situation));
+
+fetch("/api/phrases").then((r) => (r.ok ? r.json() : null)).then((d) => {
+  if (!d?.situations?.length || !d.phrases?.length) return;
+  catalog.bySit = {};
+  for (const p of d.phrases) (catalog.bySit[p.situation] ||= []).push(p);
+  $("#situations").innerHTML = d.situations
+    .filter((s) => catalog.bySit[s.id]?.length)
+    .map((s) => `<button class="sc-chip" data-sit="${esc(s.id)}" title="${esc(s.label)}">${esc(SHORT[s.id] || s.label)}</button>`)
+    .join("");
+  syncChips();
+}).catch(() => {});
 
 function toRead() {
   const t = $("#script").value.trim().replace(/\s+/g, " ");
@@ -202,7 +237,9 @@ async function toggleRead() {
   $("#timer").textContent = "…";
   try {
     const { wav } = await main.stop();
-    state.result = await post("/api/assess", { text: state.text, audio: wav });
+    const fields = { text: state.text, audio: wav };
+    if (state.situation) fields.situation = state.situation;
+    state.result = await post("/api/assess", fields);
     resetRead();
     showScore();
   } catch (e) {
@@ -234,8 +271,9 @@ function showScore() {
   $("#verdict").textContent = n ? `${plural(n, "word")} to practice` : "every sound was clear";
   $("#sentence").innerHTML = sentenceHtml(r);
   const btn = $("#to-practice");
-  btn.textContent = n ? `let's fix ${n === 1 ? "it" : "them"}` : "try another sentence";
-  btn.onclick = n ? startPractice : () => go("write");
+  const hasNext = Array.isArray(r.next) && r.next.length > 0;
+  btn.textContent = n ? `let's fix ${n === 1 ? "it" : "them"}` : hasNext ? "practice next" : "try another sentence";
+  btn.onclick = n ? startPractice : hasNext ? showDone : () => go("write");
   go("score");
   countUp($("#score-num"), r.score);
 }
@@ -435,8 +473,10 @@ $("#fb-skip").addEventListener("click", () => { state.outcome[state.k] = "skip";
 // ---------- 5 · done ----------
 function showDone() {
   const n = state.queue.length;
+  if (!n) state.outcome = [];
   const fixed = state.outcome.filter((x) => x === "pass").length;
-  $("#done-title").textContent = fixed === n ? (n === 1 ? "fixed it" : `all ${n} fixed`) : `${fixed} of ${n} fixed`;
+  $("#done-title").textContent = !n ? "every sound was clear"
+    : fixed === n ? (n === 1 ? "fixed it" : `all ${n} fixed`) : `${fixed} of ${n} fixed`;
   $("#done-words").innerHTML = state.queue
     .map((it, j) => `<span class="sc-word ${state.outcome[j] === "pass" ? "is-clear" : "skipped"}">${esc(it.text)}</span>`)
     .join(" ");
@@ -447,7 +487,26 @@ function showDone() {
     $("#pat-name").textContent = m ? m[1] : top.pattern;
     $("#pat-where").textContent = `${m ? m[2] + " · " : ""}common for ${String(top.common_in).toLowerCase()} speakers`;
   }
+  renderNext();
   go("done");
+}
+
+// 3 phrases picked for the speaker's weak sounds (assess → next[]); tap one to read it
+function renderNext() {
+  const nx = Array.isArray(state.result.next) ? state.result.next : [];
+  $("#next").classList.toggle("hidden", !nx.length);
+  $("#next-list").innerHTML = nx
+    .map((p, j) => `<button class="next-card" data-j="${j}"><span class="t">${esc(p.text)}</span>${p.why ? `<span class="why">${esc(calm(p.why))}</span>` : ""}</button>`)
+    .join("");
+  $$("#next-list .next-card").forEach((b) => b.addEventListener("click", () => loadPhrase(nx[+b.dataset.j])));
+  $("#done-again").classList.toggle("sc-ghost", nx.length > 0);
+}
+
+function loadPhrase(p) {
+  if (p.situation) state.situation = p.situation;
+  $("#script").value = p.text;
+  syncChips();
+  toRead();
 }
 
 // ---------- wiring ----------

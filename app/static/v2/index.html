@@ -38,10 +38,13 @@
         <textarea id="script" rows="2" spellcheck="false"
           placeholder="paste your pitch, an interview answer or your class talk">I think this app can help three thousand students speak with confidence.</textarea>
       </div>
-      <div class="chips">
-        <button class="sc-chip is-on" data-text="I think this app can help three thousand students speak with confidence.">pitch</button>
-        <button class="sc-chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">interview</button>
-        <button class="sc-chip" data-text="Today I will walk you through the three main findings of our research.">class</button>
+      <div class="pick">
+        <div class="chips" id="situations">
+          <button class="sc-chip is-on" data-text="I think this app can help three thousand students speak with confidence.">pitch</button>
+          <button class="sc-chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">interview</button>
+          <button class="sc-chip" data-text="Today I will walk you through the three main findings of our research.">class</button>
+        </div>
+        <button class="another hidden" id="another">another one</button>
       </div>
       <button class="sc-btn" id="to-read">next</button>
     </section>
@@ -97,6 +100,10 @@
         <p class="sc-status">your accent pattern</p>
         <p class="sc-lead" id="pat-name"></p>
         <p class="sc-hint" id="pat-where"></p>
+      </div>
+      <div class="next hidden" id="next">
+        <p class="sc-status">practice next</p>
+        <div class="next-list" id="next-list"></div>
       </div>
       <div class="row-btns">
         <button class="sc-btn" id="done-again">read it again</button>

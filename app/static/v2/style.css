@@ -16,14 +16,30 @@ main { max-width: var(--sc-page); margin: 0 auto; padding: 0 28px 140px; }
 /* write */
 .field { width: 100%; text-align: left; }
 .field textarea { field-sizing: content; min-height: 2.8em; }
-.chips { display: flex; gap: 8px; margin: 18px 0 40px; flex-wrap: wrap; justify-content: center; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 18px 0 40px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 640px; }
+.another { border: 0; background: none; cursor: pointer; font: 600 14px var(--sc-font); color: var(--sc-ink-2); border-bottom: 1.5px solid var(--sc-line); padding: 0 0 2px; }
+.another:hover { border-color: var(--sc-ink); }
+
+/* practice next (done screen) */
+.next { width: 100%; max-width: 560px; margin: 0 0 32px; }
+.next .sc-status { margin-bottom: 12px; }
+.next-list { display: flex; flex-direction: column; gap: 8px; }
+.next-card {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; border: 0; cursor: pointer;
+  background: var(--sc-soft); border-radius: var(--sc-r-card); padding: 16px 20px; font: inherit; color: inherit;
+  transition: background var(--sc-mid), transform var(--sc-fast) var(--sc-ease);
+}
+.next-card:hover { background: var(--sc-soft-2); transform: translateY(-1px); }
+.next-card .t { font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
+.next-card .why { font-size: 13px; font-weight: 600; color: var(--sc-muted); }
 
 /* read */
 .script-view { margin-bottom: 36px; }
 .script-view.long { font-size: 20px; text-align: left; }
 .orb-wrap { width: 230px; height: 230px; display: grid; place-items: center; margin-bottom: 14px; }
-.orb-wrap.small { width: 150px; height: 150px; margin-bottom: 26px; }
-.orb-wrap.small .sc-orb { --size: 112px; cursor: default; }
+.orb-wrap.small { width: 120px; height: 120px; margin-bottom: 18px; }
+.orb-wrap.small .sc-orb { --size: 84px; cursor: default; }
 .hint { margin-bottom: 30px; min-height: 1.5em; }
 .controls { display: flex; align-items: flex-start; justify-content: center; gap: 26px; }
 .controls .sc-ctl.sc-main { margin-top: -8px; }
