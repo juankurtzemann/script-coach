@@ -100,9 +100,11 @@ class Recorder {
   }
 }
 
+// at most 30 s are sent (16 kHz · 16-bit ≈ 0.96 MB), so the server always keeps the upload in memory
+const MAX_SECONDS = 30;
 async function toWav16k(buffer) {
   const rate = 16000;
-  const off = new OfflineAudioContext(1, Math.ceil(buffer.duration * rate), rate);
+  const off = new OfflineAudioContext(1, Math.ceil(Math.min(buffer.duration, MAX_SECONDS) * rate), rate);
   const src = off.createBufferSource();
   src.buffer = buffer;
   src.connect(off.destination);
