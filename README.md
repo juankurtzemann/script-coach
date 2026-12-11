@@ -2,6 +2,9 @@
 
 **Practice the exact words you're about to say. Every sound checked. Runs on your laptop.**
 
+**Live demo:** <https://script-coach-app.vercel.app> (a demo server for today; the product runs
+on your laptop and your voice never leaves it) · **About:** <https://script-coach-app.vercel.app/about>
+
 Paste your class presentation, your internship-interview answer or your pitch, read it out
 loud, and Script Coach marks every mispronounced *sound* (phoneme), not just the word, on the
 same 3-level scale pronunciation experts use: **red** = wrong sound, **amber** = accent but
@@ -177,11 +180,16 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 <!-- RESULTS:END -->
 
 **Word level**, which is what the drill works on (`eval/word_level.py`, same 300 test
-sentences, 1,994 words). A word goes to practice when any of its sounds is red or the app heard an
-extra sound inside it. It catches **97%** of the words where all 5 experts scored a sound 0
-(85 of 88) and **91%** of the words with any sound the experts call wrong (155 of 171). The
-cost: 33% of words go to practice, and about 1 in 4 of those (23%) has an expert-confirmed
-error. ([`eval/word_level_results.json`](eval/word_level_results.json))
+sentences, 1,994 words). A word counts as flagged when the app marks any of its sounds red.
+- It flags **96.6%** of the words where all 5 experts scored a sound 0 (85 of 88).
+- It flags **89.5%** of the words with any sound the experts call wrong (153 of 171).
+- A generic native-speech model (TIMIT) gets 86.4% and 83.6% at a similar flag rate (30.6%).
+- **The cost:** it flags about 1 word in 3 (30.2%), while only 8.6% of words are mispronounced.
+  About 1 in 4 flagged words (25%, about 3× chance) has an expert-confirmed error.
+
+Counting extra sounds too, as the drill does, it's 90.6% of words with an error, flagging 33%.
+([`eval/word_level_results.json`](eval/word_level_results.json),
+[`…_wav2vec2-base-timit-phoneme-arpa-39.json`](eval/word_level_results_wav2vec2-base-timit-phoneme-arpa-39.json))
 
 We also tried detector variants, tuned on train and measured once on test
 ([`eval/experiments.py`](eval/experiments.py)). None beat the one the app uses, so the app is unchanged.
