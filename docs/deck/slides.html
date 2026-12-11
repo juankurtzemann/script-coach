@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>script coach · deck</title>
+<!-- Projector version: 8 slides, 16:9, same look as the v2 app (brand.css), nothing under 17 px.
+     Render: docs/deck/build_projector.sh. Screenshots in img2/ are real 2x captures of the v2 app (shots.mjs). -->
+<link rel="stylesheet" href="../../app/static/brand/brand.css">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide {
+    width: 1280px; height: 720px; box-sizing: border-box; padding: 44px 64px 40px; position: relative;
+    overflow: hidden; page-break-after: always; break-after: page; display: flex; flex-direction: column;
+    background: var(--sc-paper);
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+  .top .sc-wordmark { font-size: 24px; }
+  .num { font-size: 18px; font-weight: 600; color: var(--sc-muted); }
+  h1 { font-size: 54px; line-height: 1.04; letter-spacing: -.045em; font-weight: 700; margin: 0 0 18px; max-width: 1000px; }
+  h1.big { font-size: 80px; max-width: 640px; }
+  .sub { font-size: 26px; line-height: 1.35; font-weight: 600; letter-spacing: -.02em; color: var(--sc-ink-2); margin: 0; }
+  .hint { font-size: 19px; font-weight: 500; color: var(--sc-muted); line-height: 1.4; margin: 0; }
+  .label { font-size: 18px; font-weight: 600; color: var(--sc-muted); margin: 0 0 12px; }
+  .row { display: flex; gap: 28px; align-items: flex-start; }
+  .grow { flex: 1; min-width: 0; }
+  .shot { background: var(--sc-soft); border-radius: 24px; padding: 10px; }
+  .shot img { display: block; width: 100%; border-radius: 15px; }
+  .cap { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--sc-ink-2); margin: 14px 4px 0; }
+  .cap b { color: var(--sc-ink); }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 32px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; color: var(--sc-muted); }
+  .err { background: var(--sc-soft); border-radius: 20px; padding: 22px 24px; flex: 1; }
+  .err .sc-ph { font-size: 30px; }
+  .err p { margin: 16px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .stat-hero { font-size: 124px; font-weight: 700; letter-spacing: -.055em; line-height: .95; }
+  .pipe { display: flex; align-items: stretch; gap: 12px; }
+  .box { background: var(--sc-soft); border-radius: 20px; padding: 22px 20px; flex: 1; }
+  .box .k { font-size: 17px; font-weight: 600; color: var(--sc-muted); margin-bottom: 10px; }
+  .box .v { font-size: 25px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+  .box .d { font-size: 18px; color: var(--sc-ink-2); margin-top: 12px; line-height: 1.38; font-weight: 500; }
+  .box.sun { background: #fff6cc; }
+  .arrow { align-self: center; font-size: 30px; color: var(--sc-faint); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 22px; }
+  th, td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--sc-line); vertical-align: top; line-height: 1.3; }
+  th { font-size: 19px; color: var(--sc-muted); font-weight: 600; }
+  td:first-child { color: var(--sc-muted); font-weight: 600; font-size: 19px; width: 190px; }
+  td.us { background: #fff9dc; font-weight: 700; }
+  th.us { background: #fff9dc; color: var(--sc-ink); }
+  .metric { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--sc-line); font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .metric b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .road { display: flex; gap: 26px; }
+  .step { flex: 1; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--sc-soft-2); margin-bottom: 16px; }
+  .dot.on { background: var(--sc-orb); box-shadow: var(--sc-glow); }
+  .step .v { font-size: 28px; font-weight: 700; letter-spacing: -.025em; margin-bottom: 10px; }
+  .step ul { margin: 0; padding-left: 22px; font-size: 21px; color: var(--sc-ink-2); line-height: 1.45; font-weight: 500; }
+  .ask { margin-top: auto; background: var(--sc-soft); border-radius: 24px; padding: 26px 30px; display: flex; align-items: center; gap: 22px; }
+  .ask .orb { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--sc-orb); box-shadow: var(--sc-glow); }
+  .ask .v { font-size: 28px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+  .flow { display: flex; flex-wrap: nowrap; gap: 9px; align-items: center; margin: 0 0 24px; font-size: 20px; font-weight: 600; color: var(--sc-ink-2); }
+  .flow span.s { background: var(--sc-soft); border-radius: 999px; padding: 7px 15px; white-space: nowrap; }
+  .flow span.s.red { background: var(--sc-fix-bg); color: var(--sc-fix); }
+  .flow span.s.green { background: var(--sc-clear-bg); color: var(--sc-clear); }
+  .flow i { font-style: normal; color: var(--sc-faint); }
+  .quote { font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
+  .quote .sc-word { font-size: inherit; }
+</style>
+</head>
+<body class="sc-body">
+
+<!-- 1 · title -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">ny hacks | tetr · 11 dec 2026</span></div>
+  <div class="row" style="align-items:center; flex:1; gap:56px; margin-top:-20px">
+    <div class="grow">
+      <h1 class="big">practice the exact words you're about to say.</h1>
+      <p class="sub" style="max-width:600px">every sound checked, not just every word. it runs on your laptop, and your voice never leaves it.</p>
+    </div>
+    <div style="width:440px"><div class="shot"><img src="img2/v2_fail_t.jpg" alt="fix one word: think"></div></div>
+  </div>
+  <div class="foot"><span>juan kurtzemann</span><span>a pronunciation coach for international students</span></div>
+</section>
+
+<!-- 2 · problem -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">the problem</span></div>
+  <h1>international students are judged by a handful of sounds.</h1>
+  <div class="row" style="gap:56px; margin-top:20px">
+    <div style="width:360px">
+      <div class="stat-hero">1.1M</div>
+      <p class="sub" style="margin-top:16px">international students in the us. they present and interview in english every week.</p>
+      <p class="hint" style="margin-top:12px">iie open doors, nov 2026: 1,146,163 in 2025/26</p>
+    </div>
+    <div class="grow">
+      <p class="label">the giveaways</p>
+      <div class="row" style="gap:16px">
+        <div class="err"><span class="sc-ph is-fix">θ</span> <span class="sc-ph">t</span><p>think → tink</p></div>
+        <div class="err"><span class="sc-ph is-fix">v</span> <span class="sc-ph">b</span><p>very → berry</p></div>
+        <div class="err"><span class="sc-ph is-fix">+e</span><p>students → estudents</p></div>
+      </div>
+      <p class="sub" style="margin-top:36px">apps today drill their own lessons, in the cloud, behind a subscription. the night before your talk you don't need a course. you need someone to check your script.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · solution -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">the solution</span></div>
+  <h1>paste your script. read it. fix every red sound.</h1>
+  <div class="row" style="margin-top:8px; gap:22px">
+    <div class="grow"><div class="shot"><img src="img2/v2_score_t.jpg" alt="score"></div><p class="cap"><b>1 · your score.</b> the words to fix, in red.</p></div>
+    <div class="grow"><div class="shot"><img src="img2/v2_fail_t.jpg" alt="one word"></div><p class="cap"><b>2 · one word at a time.</b> what you said, and a tip.</p></div>
+    <div class="grow"><div class="shot"><img src="img2/v2_pass_t.jpg" alt="passed"></div><p class="cap"><b>3 · say just that word.</b> green, then the next.</p></div>
+  </div>
+</section>
+
+<!-- 4 · live demo -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">live demo · 60 seconds</span></div>
+  <p class="quote" style="margin:0 0 18px">"I <span class="sc-word is-fix">think</span> this app can help three thousand students speak with confidence."</p>
+  <div class="flow">
+    <span class="s">paste</span><i>→</i><span class="s">read</span><i>→</i><span class="s">87</span><i>→</i><span class="s red">you said /t/, not /θ/</span><i>→</i><span class="s">say "think"</span><i>→</i><span class="s green">clear</span><i>→</i><span class="s">your pattern</span>
+  </div>
+  <div class="row" style="gap:26px">
+    <div style="width:680px"><div class="shot"><img src="img2/v2_catalog_t.jpg" alt="pick a situation"></div><p class="cap"><b>no script yet?</b> 38 sentences in 7 student situations.</p></div>
+    <div style="width:400px"><div class="shot" style="padding:0; background:none"><img src="img2/v2_next_c.jpg" alt="accent pattern and practice next" style="border-radius:0"></div><p class="cap"><b>after the drill:</b> your accent pattern and sentences for your weak sounds.</p></div>
+  </div>
+</section>
+
+<!-- 5 · how it works -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">how it works</span></div>
+  <h1>a sound model that doesn't auto-correct you.</h1>
+  <div class="pipe" style="margin-top:22px">
+    <div class="box"><div class="k">your script</div><div class="v">expected sounds</div><div class="d">cmu pronouncing dictionary, with weak forms like "to" and "the"</div></div>
+    <div class="arrow">+</div>
+    <div class="box"><div class="k">your voice</div><div class="v">what you actually said</div><div class="d">wav2vec2 phoneme model trained on non-native english</div></div>
+    <div class="arrow">→</div>
+    <div class="box"><div class="k">align</div><div class="v">wrong, missing or extra sound</div><div class="d">lenient on what natives do too: schwa, flap t, linking</div></div>
+    <div class="arrow">→</div>
+    <div class="box sun"><div class="k">feedback</div><div class="v">red to fix, amber is just accent</div><div class="d">the line between them learned from experts' 0-1-2 scores</div></div>
+  </div>
+  <p class="sub" style="margin-top:40px; max-width:1050px">why not whisper? it guesses words and fixes your mistakes: say "tink" and it writes "think". we need the sounds you really made.</p>
+  <div class="foot"><span>runs on a laptop · 0.1 s per sentence · no account, no api key</span><span></span></div>
+</section>
+
+<!-- 6 · measured -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">measured against human experts</span></div>
+  <div class="row" style="gap:64px; flex:1; align-items:center; margin-top:-24px">
+    <div style="width:480px">
+      <div class="stat-hero">3 of 4</div>
+      <h1 style="font-size:42px; margin-top:20px">real mistakes caught, checked against 5 experts.</h1>
+      <p class="hint">speechocean762 test set: 300 sentences, 5,974 sounds, each scored by 5 experts. tuned on the train split only.</p>
+    </div>
+    <div class="grow">
+      <div class="metric"><span>mistakes caught</span><b>75%</b></div>
+      <div class="metric"><span>when all 5 experts say it's wrong</span><b>86%</b></div>
+      <div class="metric"><span>right vs wrong sounds ranked (auc)</span><b>0.83</b></div>
+      <div class="metric"><span>red marks the experts agree with</span><b>24% · 4.8× chance</b></div>
+      <p class="hint" style="margin-top:20px">honest part: it's strict and still flags too much. cutting false alarms is the next fix.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · why us -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">why script coach</span></div>
+  <h1>your script. on your laptop. free.</h1>
+  <table style="margin-top:6px">
+    <tr><th></th><th class="us">script coach</th><th>elsa speak</th><th>boldvoice</th></tr>
+    <tr><td>what you practice</td><td class="us">the words you'll say tomorrow, or 38 student sentences</td><td>their lessons</td><td>their lessons</td></tr>
+    <tr><td>your voice goes</td><td class="us">nowhere. checked on your laptop</td><td>the cloud</td><td>the cloud, stored to train their models</td></tr>
+    <tr><td>price</td><td class="us">free</td><td>subscription</td><td>subscription</td></tr>
+    <tr><td>after one read</td><td class="us">every sound, then word by word until it's green</td><td>scores and lessons</td><td>guesses your accent</td></tr>
+  </table>
+  <p class="hint" style="margin-top:18px">built by an international student, for international students. boldvoice storage: its privacy policy.</p>
+</section>
+
+<!-- 8 · next -->
+<section class="slide">
+  <div class="top"><span class="sc-wordmark">script coach</span><span class="num">what's next</span></div>
+  <h1>from a hackathon to every international student office.</h1>
+  <div class="road" style="margin-top:16px">
+    <div class="step"><div class="dot on"></div><div class="v">today</div><ul><li>works on your laptop</li><li>word-by-word drill</li><li>sentences picked for your weak sounds</li></ul></div>
+    <div class="step"><div class="dot"></div><div class="v">1 month</div><ul><li>fine-tune on expert scores to cut false alarms</li><li>word stress and rhythm</li></ul></div>
+    <div class="step"><div class="dot"></div><div class="v">3 months</div><ul><li>pilot with tetr students: talks and internship interviews</li><li>career centers and student offices</li></ul></div>
+  </div>
+  <div class="ask"><div class="orb"></div><span class="v">the ask: 10 students to test it this week, and intros to career centers.</span></div>
+</section>
+
+</body>
+</html>
