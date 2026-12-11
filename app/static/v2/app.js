@@ -122,7 +122,7 @@ async function toWav16k(buffer) {
 
 // privacy copy must match where the page runs: on-device locally, a server on the public link
 if (!["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname)) {
-  $("#privacy-pill").textContent = "private";
+  $("#privacy-pill").textContent = "demo server";
   $("#privacy-title").textContent = "never saved";
   $("#privacy-text").textContent = "your voice goes to our server, is checked in memory, and is never stored.";
 }
