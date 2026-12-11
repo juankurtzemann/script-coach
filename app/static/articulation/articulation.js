@@ -8,6 +8,7 @@
   const ready = fetch(BASE + "map.json").then((r) => r.json()).then((m) => (map = m)).catch(() => (map = {}));
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const calm = (t) => String(t ?? "").replace(/!/g, ".").replace(/^./, (c) => c.toLowerCase()); // brand voice: lowercase
   let root, panel, back, openedAt = 0, audio = null;
 
   function build() {
@@ -69,7 +70,7 @@
     root.querySelector(".scart-body").innerHTML = `
       <div class="scart-ipa">/${esc(s.ipa)}/</div>
       ${frames(s)}
-      <p class="scart-tip">${esc(s.tip)}</p>
+      <p class="scart-tip">${esc(calm(s.tip))}</p>
       <button class="scart-hear" type="button" data-say="${esc(s.example)}">
         <span class="scart-spk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
         <span>as in <b>${esc(s.example)}</b></span>
