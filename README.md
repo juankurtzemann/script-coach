@@ -5,9 +5,9 @@
 Paste your class presentation, your internship-interview answer or your pitch, read it out
 loud, and Script Coach marks every mispronounced *sound* (phoneme), not just the word, on the
 same 3-level scale pronunciation experts use: **red** = wrong sound, **amber** = accent but
-understandable, **green** = clear. Tap a word to hear it said right, hear your own take next to
-it, and drill it until it turns green. It also shows your **accent fingerprint**: the patterns
-behind your errors ("'th' said as t/d, common in Spanish, Portuguese, Hindi…").
+understandable, **green** = clear. Then it drills each red word on its own, Duolingo style,
+until it's green. At the end it names the pattern behind your errors ("'th' said as t/d") and
+picks your next sentences from a catalog of 38, for exactly the sounds you missed.
 
 ![Script Coach: fixing one word, one sound at a time](docs/screenshot.jpg)
 
@@ -28,19 +28,24 @@ presentation you don't need a course. You need feedback on **your own script**.
 
 ## What it does
 
-1. **Paste your script.** Any English text. Unknown words (names, brands) get a guessed pronunciation.
-2. **Read it out loud.** One click to record, one to stop.
-3. **See every sound.** Each word shows its phonemes in IPA; wrong, missing or extra sounds are
-   red, accented-but-understandable ones are amber.
-4. **See your score**, then **fix it word by word, Duolingo style.** Every red word becomes a
-   card: the word, the one sound that went wrong ("Your /θ/ sounded like /t/") and a tip.
-   - 🔊 **Hear it right** (speech synthesis, slowed down)
-   - ▶ **Hear my version** (your own audio for that word, cut by timestamps)
-   - 🎙 **Say just that word** until the sound is fixed ✅, then the next word. You never have to
-     re-read the whole sentence, so a new slip somewhere else can't block you.
-5. Each error comes with a one-line, plain-English tip ("Tongue between your teeth, blow air. Not 't'").
-6. **Accent fingerprint:** your errors grouped into known first-language transfer patterns, so
-   you fix the pattern, not 20 separate words. (We name patterns; we do not guess nationality.)
+1. **Paste your script, or pick a situation.** Any English text works; unknown words (names,
+   brands) get a guessed pronunciation. No script yet? Pick one of 7 student situations (class,
+   interview, networking, office hours, group project, life in New York, pitch): 38 sentences.
+2. **Read it out loud.** Tap the yellow circle (it moves with your voice), tap again when done.
+3. **See your score** (0–100) and your sentence with the words to fix in red.
+4. **Fix it word by word, Duolingo style.** A progress bar, one word per screen: the word, its
+   sounds in IPA, what went wrong ("you said /t/, not /θ/") and a tip ("tongue between your
+   teeth, blow air").
+   - **hear it**: the word said right (speech synthesis, slowed down)
+   - **yours**: your own audio for that word, cut by timestamps
+   - **say it**: say just that word. A green bar ("nailed it", continue) or a red one
+     ("almost", try again with one tap). You never re-read the whole sentence, so a new slip
+     somewhere else can't block you. Skip appears after 3 tries.
+5. **Your pattern and what to practice next.** Errors are grouped into known first-language
+   transfer patterns, so you fix the pattern, not 20 separate words (we name patterns; we do
+   not guess nationality). Then 3 catalog sentences that train exactly your weak sounds.
+
+Keyboard: space starts and stops the mic, enter continues.
 
 ## Practice mode (word by word)
 
@@ -228,6 +233,7 @@ start.command     one-click launcher (macOS)
 ## Credits and licenses
 
 - **speechocean762**: Zhang et al., 2021, Apache-2.0 (`mispeech/speechocean762` on Hugging Face).
+  Used only to measure and calibrate; no audio from it is in this repo (the eval scripts download it).
 - **CMU Pronouncing Dictionary**: BSD-style license, via the `cmudict` package.
 - **g2p_en**: Apache-2.0.
 - **Phoneme model** `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`: Apache-2.0. Built on

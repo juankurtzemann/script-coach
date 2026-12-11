@@ -5,3 +5,8 @@ __pycache__/
 .DS_Store
 samples/
 *.egg-info/
+
+# deck page previews (rebuilt by docs/deck/build.sh)
+docs/deck/pages/
+# temporary test audio for screenshots
+app/static/_t/
