@@ -1,6 +1,10 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 6283.60it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 75766.23it/s]
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 6283.60it/s]
+
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 424/424 [00:00<00:00, 75766.23it/s]
   100/600 sentences, 12s
   200/600 sentences, 24s
   300/600 sentences, 34s
@@ -46,4 +50,4 @@ flag_below=0.72  precision=0.160 recall=0.822 flags=0.274 F0.5=0.191
 flag_below=0.74  precision=0.160 recall=0.832 flags=0.278 F0.5=0.191
 accent pairs (64): ['AA>AE', 'AA>AO', 'AE>AY', 'AE>EH', 'AH>AA', 'AH>AE', 'AH>AO', 'AH>AY', 'AH>ER', 'AH>R', 'AO>AA', 'AO>AH', 'AO>OW', 'AO>UH', 'AW>AA', 'AW>AO', 'AY>AE', 'B>P', 'DH>D', 'DH>L', 'DH>S', 'DH>T', 'DH>Z', 'EH>AE', 'ER>AH', 'ER>UH', 'EY>EH', 'EY>IH', 'F>S', 'G>K', 'IH>AH', 'IH>EH', 'IH>EY', 'IH>IY', 'IH>Y', 'IY>EH', 'IY>EY', 'IY>IH', 'K>G', 'L>AA', 'L>AH', 'L>N', 'L>OW', 'L>R', 'L>W', 'M>N', 'M>NG', 'N>AA', 'N>IY', 'N>M', 'N>NG', 'NG>N', 'R>ER', 'S>AH', 'S>SH', 'S>Z', 'T>AA', 'T>CH', 'TH>S', 'UH>UW', 'UW>UH', 'V>F', 'V>W', 'Z>S']
 
-chosen flag_below=0.02 -> /Users/juankurtzemann/Library/Application Support/Claude/scratch-workspaces/bc1e9b40-e6a5-4dd9-adce-3d3754a6f8d0/efadd381-3bf0-4fb1-ad24-85093038ab1c/scratch-2026-12-11-a75ad2/pronunciacion/coach/calibration.json
+chosen flag_below=0.02 -> coach/calibration.json

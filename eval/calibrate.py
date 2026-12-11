@@ -62,7 +62,7 @@ def main() -> None:
         "accent_rule": "flagged substitution seen >= 5 times on train, experts said wrong < 15%",
     }
     CALIBRATION.write_text(json.dumps(per_model, indent=2))
-    print(f"\nchosen flag_below={t} -> {CALIBRATION}")
+    print(f"\nchosen flag_below={t} -> coach/{CALIBRATION.name}")
 
 
 if __name__ == "__main__":

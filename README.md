@@ -241,7 +241,8 @@ Script Coach's own code is MIT-licensed (see `LICENSE`). The models and data it 
 their own licenses:
 
 - **speechocean762**: Zhang et al., 2021, Apache-2.0 (`mispeech/speechocean762` on Hugging Face).
-  Used only to measure and calibrate; no audio from it is in this repo (the eval scripts download it).
+  Used to measure and calibrate (the eval scripts download it). Two of its recordings are in
+  `site/about/audio/` for the demo page, with credits in `site/about/audio/CREDITS.txt`.
 - **CMU Pronouncing Dictionary**: BSD-style license, via the `cmudict` package.
 - **g2p_en**: Apache-2.0.
 - **Phoneme model** `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`: Apache-2.0. Built on
