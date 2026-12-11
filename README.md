@@ -126,6 +126,15 @@ dataset's canonical phonemes, and compare our flags with the experts' verdict
 
 Model: `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`. Full numbers: [`eval/results.json`](eval/results.json).
 Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_log_l2.txt`](eval/calibrate_log_l2.txt)).
+
+**Why this model.** Same pipeline, same test sentences, two recognizers:
+
+| Recognizer | Recall | Recall (all 5 agree) | Red precision | Sentence r | Phoneme r |
+|---|---|---|---|---|---|
+| **L2-ARCTIC XLSR-53 (non-native speech), default** | **74.8%** | **86.0%** | **23.6%** | **0.55** | **0.38** |
+| TIMIT wav2vec2-base (native speech) | 61.6% | 71.3% | 21.7% | 0.52 | 0.34 |
+
+([`eval/results_wav2vec2-base-timit-phoneme-arpa-39.json`](eval/results_wav2vec2-base-timit-phoneme-arpa-39.json))
 <!-- RESULTS:END -->
 
 **Reproduce** (downloads the dataset, ~640 MB, the first time; about 30 s each on an M-series Mac):
