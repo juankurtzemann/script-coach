@@ -226,12 +226,14 @@ app/
   static/v2/      the app at "/": script → read → score → fix each word (progress bar) → done
   static/         first version of the screens (still at /static/index.html)
   static/brand/   brand v1: tokens and components (see docs/BRAND.md)
+  static/articulation/  "how to say it": mouth and tongue diagram per sound (credits inside)
 eval/
   calibrate.py          tune threshold + learn accent pairs on speechocean762 train
   eval_speechocean.py   precision / recall / AUC / correlation on test
   results.json          latest numbers (shown in the app)
 tests/            unit tests (no model needed)
-docs/             pitch material
+docs/             pitch material: deck (ScriptCoach_deck.pdf), demo guide, video script, brand
+site/             public page (/about) and vercel.json for the hosted demo
 start.command     one-click launcher (macOS)
 ```
 
@@ -251,4 +253,6 @@ their own licenses:
   declared on its Hugging Face page; research use only.
 - **Voice** Kokoro-82M (hexgrad, Apache-2.0), run with `kokoro-onnx` (MIT). Its phonemizer
   dependencies (`phonemizer`, espeak-ng) are GPL-3.0; they are installed from PyPI, not included here.
+- **Mouth and tongue diagrams:** Richard Wright and Daniel McCloy (University of Washington),
+  phonetics-teaching-assets, public domain (CC0). See `app/static/articulation/CREDITS.md`.
 - **Accent patterns:** after Swan & Smith, *Learner English* (2nd ed., 2001).
