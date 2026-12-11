@@ -7,9 +7,9 @@
   <meta name="description" content="Paste your own script, read it out loud, and every sound turns green, amber or red. Runs on your laptop: your voice never leaves it.">
   <meta property="og:title" content="script coach">
   <meta property="og:description" content="Paste your own script, read it out loud, and every sound turns green, amber or red. Your voice never leaves your laptop.">
-  <link rel="icon" href="brand/mark.svg">
-  <link rel="stylesheet" href="brand/brand.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/about/brand/mark.svg">
+  <link rel="stylesheet" href="/about/brand/brand.css">
+  <link rel="stylesheet" href="/about/style.css">
 </head>
 <body class="sc-body">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -21,9 +21,10 @@
   </svg>
 
   <header class="sc-topbar top">
-    <a class="sc-wordmark" href="#">script coach</a>
+    <a class="sc-wordmark" href="/about">script coach</a>
     <nav class="nav">
-      <a href="#try">try a sample</a>
+      <a href="/">live demo</a>
+      <a href="#try">samples</a>
       <a href="#how">how it works</a>
       <a href="#run">run it</a>
       <span class="sc-pill on-device"><svg class="sc-icon"><use href="#i-lock"/></svg>on-device</span>
@@ -39,12 +40,14 @@
         and every sound turns <span class="sc-word is-clear">green</span>, <span class="sc-word is-polish">amber</span> or <span class="sc-word is-fix">red</span>.
         then fix the red words one by one.</p>
       <div class="row-btns">
-        <a class="sc-btn" href="https://github.com/juankurtzemann/script-coach" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-gh"/></svg>view on github</a>
+        <a class="sc-btn" href="/">try it live</a>
+        <a class="sc-btn sc-ghost" href="https://github.com/juankurtzemann/script-coach" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-gh"/></svg>view on github</a>
         <a class="sc-btn sc-ghost" href="#run">run it on your laptop</a>
       </div>
+      <p class="sc-hint demo-note">demo server for today. the product runs on your laptop, and your voice never leaves it.</p>
       <div class="media hidden" id="media">
         <video id="launch-video" class="video hidden" controls playsinline preload="metadata"></video>
-        <a class="deck-link hidden" id="deck-link" href="ScriptCoach_deck.pdf" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-doc"/></svg>pitch deck (pdf)</a>
+        <a class="deck-link hidden" id="deck-link" href="/about/ScriptCoach_deck.pdf" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-doc"/></svg>pitch deck (pdf)</a>
       </div>
     </section>
 
@@ -52,8 +55,8 @@
     <section class="block" id="try">
       <p class="sc-status">try a sample</p>
       <h2 class="sc-h2">what script coach heard</h2>
-      <p class="sc-hint sub">this page can't record you: your voice never leaves your laptop. so here are real responses
-        from the app's <span class="sc-ipa">/api/assess</span>, saved as files. nothing below is mocked.</p>
+      <p class="sc-hint sub">no mic handy? here are real responses of the app's <span class="sc-ipa">/api/assess</span>
+        to three recordings, saved as files. nothing below is mocked.</p>
 
       <div class="chips" id="sample-chips" role="tablist"></div>
 
@@ -149,7 +152,8 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m uvicorn app.server:app --port 8765</code></pre>
         <p class="sc-hint">then open <span class="sc-ipa">http://localhost:8765</span>.</p>
       </div>
-      <p class="sc-hint why-local">why isn't the whole app on this website? the recognizer weighs over 1 GB, and the point is that your voice stays with you.</p>
+      <p class="sc-hint why-local">the <a href="/">live demo</a> on this website runs on a demo server for today, so you can try it without installing anything.
+        the product runs on your laptop, and your voice never leaves it.</p>
     </section>
   </main>
 
@@ -161,6 +165,6 @@ uv pip install --python .venv/bin/python -r requirements.txt
   </footer>
 
   <audio id="audio" preload="auto"></audio>
-  <script src="app.js"></script>
+  <script src="/about/app.js"></script>
 </body>
 </html>

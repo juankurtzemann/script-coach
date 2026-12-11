@@ -53,12 +53,12 @@ async function load(i) {
   const ticket = ++loading;
   stopAudio();
   if (!cache[s.id]) {
-    const res = await fetch(`data/${s.id}.json`);
+    const res = await fetch(`/about/data/${s.id}.json`);
     cache[s.id] = await res.json();
   }
   if (ticket !== loading) return; // a newer click won
   cur = { sample: s, r: cache[s.id] };
-  audio.src = `audio/${s.id}.wav`;
+  audio.src = `/about/audio/${s.id}.wav`;
   render();
 }
 
@@ -103,7 +103,7 @@ function render() {
     .join("");
 
   $("#credit").textContent =
-    `model: ${r.model}. response of POST /api/assess, saved unedited to data/${s.id}.json.`;
+    `model: ${r.model}. response of POST /api/assess, saved unedited to about/data/${s.id}.json.`;
 
   // open the first word to fix
   const first = r.words.findIndex((w) => w.level === "error");
@@ -191,10 +191,10 @@ async function exists(url) {
   try { return (await fetch(url, { method: "HEAD" })).ok; } catch { return false; }
 }
 (async () => {
-  const [video, deck] = await Promise.all([exists("ScriptCoach_launch.mp4"), exists("ScriptCoach_deck.pdf")]);
+  const [video, deck] = await Promise.all([exists("/about/ScriptCoach_launch.mp4"), exists("/about/ScriptCoach_deck.pdf")]);
   if (video) {
     const v = $("#launch-video");
-    v.src = "ScriptCoach_launch.mp4";
+    v.src = "/about/ScriptCoach_launch.mp4";
     v.classList.remove("hidden");
   }
   if (deck) $("#deck-link").classList.remove("hidden");

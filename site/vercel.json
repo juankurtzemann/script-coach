@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/(.*)", "destination": "https://scriptcoach.150-230-65-209.sslip.io/$1" }
+  ]
+}
