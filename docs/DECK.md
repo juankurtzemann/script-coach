@@ -1,8 +1,9 @@
 # Script Coach: 8-slide deck skeleton
 
-Format: 16:9, dark background like the app (#0d0f14), green (#2fd47c) for "right" and red
-(#ff5a5f) for "wrong". One idea per slide. Export to PDF (max 8 pages).
-Numbers marked **[verify]** must be checked against a source before they go on the slide.
+The finished deck is `docs/ScriptCoach_deck.pdf` (8 pages, 16:9). It is rendered from
+`docs/deck/deck.html` with `docs/deck/build.sh`, using the app's brand (`docs/BRAND.md`): white,
+lowercase, the yellow circle, red/amber/green for sounds only. The outline and speaker notes
+(in Spanish) for each slide are below.
 
 ---
 
@@ -19,7 +20,7 @@ Numbers marked **[verify]** must be checked against a source before they go on t
 
 ### 2. Problem
 **International students are judged by a handful of sounds.**
-- ~1.1 M international students in the US **[verify: IIE Open Doors 2025]**; they present in class and interview in English every week
+- 1,146,163 international students in the US in 2025/26 (IIE Open Doors, Nov 2026); they present in class and interview in English every week
 - The giveaways are a few sounds: *th*, *v/b*, the "e" before *students*, *ship/sheep*
 - Existing apps drill canned lessons, in the cloud, behind a subscription
 
