@@ -9,14 +9,14 @@ const SAMPLES = [
     chip: "real recording 1",
     text: "Just set hook and put the pressure.",
     label: "Real analysis of a sample recording (speechocean762, Apache-2.0)",
-    note: "a non-native English speaker from the speechocean762 test set, read against the sentence below.",
+    note: "a non-native English speaker reading the sentence below (public dataset recording).",
   },
   {
     id: "speechocean_342",
     chip: "real recording 2",
     text: "But the streets were relatively calm Saturday morning.",
     label: "Real analysis of a sample recording (speechocean762, Apache-2.0)",
-    note: "a non-native English speaker from the speechocean762 test set, read against the sentence below.",
+    note: "a non-native English speaker reading the sentence below (public dataset recording).",
   },
   {
     id: "synthetic_accent",

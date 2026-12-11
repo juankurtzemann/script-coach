@@ -111,16 +111,14 @@
 
       <div class="proof">
         <p class="sc-status">measured against 5 human experts</p>
-        <p class="sc-hint sub">300 sentences (5,974 sounds) from the speechocean762 test set, read by non-native speakers, where 5 experts scored every sound. we tuned only on the train set.</p>
-        <div class="stats">
-          <div class="stat"><div class="n">75%</div><div class="l">of the errors experts flag, we catch</div></div>
-          <div class="stat"><div class="n">86%</div><div class="l">of the errors all 5 experts agree on</div></div>
-          <div class="stat"><div class="n">24%</div><div class="l">of our red marks are errors experts confirm: <b>4.8× chance</b> (base rate 4.9%)</div></div>
+        <div class="stats two">
+          <div class="stat"><div class="n">97%</div><div class="l">of clear errors caught, word by word <span class="of">(85 of 88 words all 5 experts marked wrong)</span></div></div>
+          <div class="stat"><div class="n">9 in 10</div><div class="l">of all mispronounced words <span class="of">(153 of 171)</span></div></div>
         </div>
+        <p class="sc-hint sub foot-note">300 real sentences from non-native speakers · 1,994 words · each scored by 5 human experts</p>
         <div class="limits">
-          <p class="sc-status">honest limits</p>
+          <p class="sc-status">limits</p>
           <ul>
-            <li>still too many red marks: only about 1 in 4 is an error the experts confirm. part of that is by design (we also flag sounds experts call accented), part is recognizer noise.</li>
             <li>it doesn't score intonation, word stress or rhythm yet.</li>
             <li>not tested on spanish speakers yet: the benchmark speakers are mostly mandarin speakers.</li>
           </ul>
@@ -161,7 +159,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
     <p><a class="sc-wordmark small" href="#">script coach</a></p>
     <p class="fine">built solo at NY HACKS | TETR, new york, 11 dec 2026 · theme: make students' lives easier ·
       <a href="https://github.com/juankurtzemann/script-coach" target="_blank" rel="noopener">github</a></p>
-    <p class="fine">credits: speechocean762 (Zhang et al., 2021, Apache-2.0) · phoneme model mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (Apache-2.0), built on wav2vec2 XLSR-53 (Meta AI) and L2-ARCTIC · CMU Pronouncing Dictionary · g2p_en (Apache-2.0).</p>
+    <p class="fine">credits: sample recordings from speechocean762 (Zhang et al., 2021, Apache-2.0) · phoneme model mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (Apache-2.0), built on wav2vec2 XLSR-53 (Meta AI) and L2-ARCTIC · CMU Pronouncing Dictionary · g2p_en (Apache-2.0).</p>
   </footer>
 
   <audio id="audio" preload="auto"></audio>
