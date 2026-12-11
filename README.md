@@ -196,7 +196,7 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 
 | | Script Coach | ELSA Speak / BoldVoice |
 |---|---|---|
-| What you practice | **Your own script** | Their lessons and sentences |
+| What you practice | **Your own script**, or 38 student situations picked for your weak sounds | Their lessons and sentences |
 | Where your voice goes | **Stays on your laptop** | Cloud. BoldVoice's privacy policy says it stores voice samples and uses them to improve its ML models |
 | Price | **Free, open source** | Subscription after a trial |
 | Feedback | Per phoneme, with timestamps and drill | Per sound, plus courses and coaches |
