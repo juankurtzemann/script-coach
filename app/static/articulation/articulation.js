@@ -9,6 +9,8 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const calm = (t) => String(t ?? "").replace(/!/g, ".").replace(/^./, (c) => c.toLowerCase()); // brand voice: lowercase
+  // where the key happens, as % of the cropped diagram (single-frame sounds only)
+  const KEYS = { TH: [77, 48, "tongue here"], DH: [77, 48, "tongue here"] };
   let root, panel, back, openedAt = 0, audio = null;
 
   function build() {
@@ -56,6 +58,7 @@
     if (!s.frames?.length) return "";
     const imgs = s.frames.map((f) =>
       `<figure class="scart-fig"><img src="${esc(BASE + f.svg)}" alt="mouth and tongue for /${esc(f.label)}/" draggable="false">` +
+      (s.key && s.frames.length === 1 ? `<span class="scart-key" style="left:${s.key[0]}%;top:${s.key[1]}%"><i></i><b>${esc(s.key[2])}</b></span>` : "") +
       (s.frames.length > 1 ? `<figcaption>${esc(f.label)}</figcaption>` : "") + `</figure>`);
     return `<div class="scart-figs n${s.frames.length}">${imgs.join('<span class="scart-arrow" aria-hidden="true">→</span>')}</div>`;
   }
@@ -63,7 +66,7 @@
   async function open({ arpabet, word } = {}) {
     const key = String(arpabet || "").toUpperCase().replace(/[0-9]/g, "");
     if (!map) await ready;
-    const s = map[key];
+    const s = map[key] && { ...map[key], key: KEYS[key] };
     if (!s) return false;
     if (!root) build();
     const userWord = word && String(word).toLowerCase() !== s.example ? String(word) : "";

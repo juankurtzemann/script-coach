@@ -16,9 +16,9 @@
 .scart-ipa { font: 500 34px var(--sc-mono, "DM Mono", ui-monospace, monospace); letter-spacing: -.02em; margin: 2px 0 10px; }
 
 .scart-figs { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-bottom: 14px; }
-.scart-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--sc-paper, #fff); box-shadow: 0 0 0 1px var(--sc-soft-2, #ebebe9); border-radius: 16px; padding: 8px; overflow: hidden; }
-.scart-fig img { display: block; height: min(290px, 36vh); width: auto; user-select: none; }
-.scart-figs.n2 .scart-fig img { height: min(200px, 26vh); }
+.scart-fig { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--sc-paper, #fff); box-shadow: 0 0 0 1px var(--sc-soft-2, #ebebe9); border-radius: 16px; padding: 4px; overflow: hidden; }
+.scart-fig img { display: block; height: min(380px, 48vh); width: auto; user-select: none; }
+.scart-figs.n2 .scart-fig img { height: min(230px, 30vh); }
 .scart-fig figcaption { font: 500 15px var(--sc-mono, "DM Mono", monospace); color: var(--sc-ink-2, #3d4150); }
 .scart-arrow { color: var(--sc-faint, #a3a7b0); font-size: 18px; }
 
@@ -39,3 +39,8 @@
   .scart-figs.n2 .scart-fig img { height: min(160px, 22vh); }
 }
 @media (prefers-reduced-motion: reduce) { .scart-panel { transition: opacity .2s, visibility 0s linear .2s; transform: none !important; } }
+/* the key spot: a pulsing yellow dot + 1–2 word label */
+.scart-key { position: absolute; width: 0; height: 0; pointer-events: none; }
+.scart-key i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--sc-sun, #ffcc00); box-shadow: 0 0 0 3px #fff; animation: scart-pulse 1.6s ease-out infinite; }
+.scart-key b { position: absolute; right: 16px; top: -34px; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--sc-ink, #12131f); background: var(--sc-sun, #ffcc00); border-radius: 999px; padding: 3px 9px; }
+@keyframes scart-pulse { 0% { box-shadow: 0 0 0 3px #fff, 0 0 0 3px rgba(255, 204, 0, .7); } 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 16px rgba(255, 204, 0, 0); } }

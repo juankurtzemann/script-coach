@@ -83,7 +83,11 @@ def clean(src: Path) -> bytes:
     out = ET.tostring(root, encoding="utf-8")
     # calmer, higher-contrast lines in the app's palette
     out = out.replace(b"stroke:#666666", b"stroke:#3d4150").replace(b"fill:#e6e6e6", b"fill:#efefed")
-    out = re.sub(rb"stroke-width:0\.3527[0-9]*", b"stroke-width:0.7", out)
+    out = re.sub(rb"stroke-width:0\.3527[0-9]*", b"stroke-width:1.1", out)
+    out = out.replace(b"stroke:#3d4150", b"stroke:#12131f")
+    # same path ids in every file: path9 head, path13 palate + upper teeth/lip, path15 tongue + jaw
+    for pid, fill in ((b"path9", b"#f4f4f3"), (b"path13", b"#dfe2ea"), (b"path15", b"#f59ea5")):
+        out = re.sub(rb'(<path id="' + pid + rb'"[^>]*?style=")fill:#efefed', rb"\1fill:" + fill, out)
     assert b"<script" not in out and b"javascript:" not in out.lower()
     return out
 
