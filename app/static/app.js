@@ -355,6 +355,13 @@ function goDone() {
   $("#done-title").textContent = skipped ? "good work" : "all fixed";
   $("#done-hint").textContent =
     `${fixed} word${fixed === 1 ? "" : "s"} fixed` + (skipped ? ` · ${skipped} to try later` : "");
+  // accent fingerprint: the pattern behind the mistakes (names the pattern, never guesses where you're from)
+  const top = (state.result.accent || [])[0];
+  $("#pattern").classList.toggle("hidden", !top);
+  if (top) {
+    $("#pattern-name").textContent = top.pattern.toLowerCase();
+    $("#pattern-where").textContent = "common in " + top.common_in.toLowerCase();
+  }
   show("#s-done");
 }
 

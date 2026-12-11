@@ -42,7 +42,7 @@ Numbers marked **[verify]** must be checked against a source before they go on t
 ### 4. Live demo
 **60 seconds, live.**
 - Paste: "I think this app can help three thousand students speak with confidence."
-- Record → red /θ/ → Hear it right → Practice → ✅ → accent fingerprint
+- Read it → score 87 → "think": you said /t/, not /θ/ → hear it → try only "think" → nailed it → next word → your pattern
 - (Backup: the 60 s video)
 
 *Visual:* just the app on screen.

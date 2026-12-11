@@ -13,5 +13,8 @@
 .toast-wrap { position: fixed; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; pointer-events: none; z-index: 30; }
 .sheet-p { margin: var(--sc-s3) 0 var(--sc-s5); }
 .stat { display: flex; justify-content: space-between; gap: var(--sc-s4); padding: var(--sc-s3) 0; border-bottom: 1px solid var(--sc-line); text-align: left; }
+.pattern { margin-top: var(--sc-s6); padding: var(--sc-s5) var(--sc-s6); max-width: var(--sc-measure); }
+.pattern .sc-status { margin-bottom: var(--sc-s2); }
+.pattern .sc-hint { margin-top: var(--sc-s1); }
 .stat b { font-variant-numeric: tabular-nums; }
 .sc-ctl.sc-main.is-done { background: var(--sc-soft); box-shadow: none; }  /* one yellow thing: "next word" */

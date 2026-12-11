@@ -23,15 +23,18 @@ La primera vez tarda 2 o 3 minutos en instalar. Después no necesita internet.
 
 ## La demo en vivo (60 segundos)
 
-La pantalla la está rediseñando otra sesión (estilo Calmi, por pasos). El flujo es este:
+Pantalla blanca, una cosa por pantalla, el círculo amarillo es tu voz. Son 5 pasos:
 
-1. **(0–10 s)** «Mañana presento en clase. Pego lo que voy a decir.» Pegás: *I think this app can help three thousand students speak with confidence.*
-2. **(10–20 s)** Grabás y leés la frase con tu acento natural.
-3. **(20–25 s)** Sale **tu puntaje** (ej. 85/100).
-4. **(25–50 s)** **Palabra por palabra, como Duolingo:** aparece *think* con «Your /θ/ sounded like /t/» y el tip. Tocás «Hear it», decís **solo think**, y si sale bien, pasa a la siguiente. No hay que volver a leer toda la frase.
-5. **(50–60 s)** «All fixed!» + «Tu guion, cada sonido, y tu voz nunca sale de tu compu.»
+1. **(0–10 s)** «Mañana presento en clase. Pego lo que voy a decir.» Tocás **pitch** (ya trae la frase *I think this app can help three thousand students speak with confidence.*) y **i'm ready**.
+2. **(10–20 s)** Tocás el **círculo amarillo**, leés la frase con tu acento natural (el círculo se mueve con tu voz) y lo volvés a tocar.
+3. **(20–25 s)** Sale **tu puntaje** en el círculo (ej. 87) y la frase con las palabras a arreglar en rojo. Abajo: «5 words to fix». Tocás **fix them**.
+4. **(25–50 s)** **Palabra por palabra, como Duolingo:** aparece *think* gigante, el sonido /θ/ en rojo y «you said /t/, not /θ/» con el tip. Tocás **hear it** (la escuchás bien), después **try it**, decís **solo think** y tocás de nuevo. Si sale bien, «nailed it» y **next word**. Cada intento es un puntito (rojo o verde). No hay que volver a leer toda la frase.
+5. **(50–60 s)** Pantalla final con el círculo verde y **tu patrón**: «'th' said as t/d · common in spanish, portuguese…». Cerrás con: «Tu guion, cada sonido, y tu voz nunca sale de tu compu». Si te preguntan por los números, tocás **on-device** arriba a la derecha.
 
-Tip: si querés asegurar el rojo, decí *think* como «tink» a propósito la primera vez.
+Tips:
+- Si querés asegurar el rojo, decí *think* como «tink» a propósito la primera vez.
+- En la demo no hace falta arreglar las 5 palabras: arreglá *think* y tocá **skip** en el resto (aparece después de 3 intentos) o cortá ahí.
+- Tocar una palabra roja en la pantalla del puntaje reproduce cómo la dijiste.
 
 ## El número, explicado simple
 
