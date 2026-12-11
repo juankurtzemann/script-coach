@@ -123,3 +123,32 @@ def test_weaken_marks_function_word_vowels_unstressed():
 )
 def test_phone_matches(expected, heard, ok):
     assert phone_matches(FakeRecognizer(), expected, heard) is ok
+
+
+# --- accent fingerprint -------------------------------------------------------
+
+from coach.patterns import classify, fingerprint
+
+
+def _word(text, phones, extra=()):
+    return {"text": text, "extra": list(extra),
+            "phones": [{"phone": p, "status": s, "heard": h} for p, s, h in phones]}
+
+
+def test_classify_known_patterns():
+    assert classify("TH", "T", "wrong", False) == "th_stop"
+    assert classify("DH", "Z", "wrong", False) == "th_sibilant"
+    assert classify("V", "B", "wrong", False) == "v_b"
+    assert classify("P", None, "missing", True) == "final_drop"
+    assert classify("K", "G", "wrong", False) is None
+
+
+def test_fingerprint_ranks_spanish_like_errors():
+    words = [
+        _word("think", [("TH", "wrong", "T"), ("IH", "ok", None), ("NG", "ok", None), ("K", "ok", None)]),
+        _word("three", [("TH", "wrong", "T"), ("R", "ok", None), ("IY", "ok", None)]),
+        _word("students", [("S", "ok", None), ("T", "ok", None), ("UW", "ok", None)], extra=["ɛ"]),
+    ]
+    fp = fingerprint(words)
+    assert fp[0]["count"] == 2 and "th" in fp[0]["pattern"]
+    assert any("before s" in p["pattern"] for p in fp)

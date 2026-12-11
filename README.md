@@ -1,0 +1,195 @@
+# Script Coach
+
+**Practice the exact words you're about to say. Every sound checked. Runs on your laptop.**
+
+Paste your class presentation, your internship-interview answer or your pitch, read it out
+loud, and Script Coach marks every mispronounced *sound* (phoneme), not just the word, on the
+same 3-level scale pronunciation experts use: **red** = wrong sound, **amber** = accent but
+understandable, **green** = clear. Tap a word to hear it said right, hear your own take next to
+it, and drill it until it turns green. It also shows your **accent fingerprint**: the patterns
+behind your errors ("'th' said as t/d, common in Spanish, Portuguese, Hindi…").
+
+![Script Coach result: every sound of the sentence in green, amber or red](docs/screenshot.jpg)
+
+Built solo for **NY HACKS | TETR** (11 Dec 2026), theme: *make students' lives easier*.
+
+---
+
+## The problem
+
+Millions of international students in US universities present in class and interview for
+internships in English. What trips them up is usually a handful of specific sounds: the
+*th* in "think", *v* vs *b*, the extra "e" a Spanish speaker puts before "students",
+*ship* vs *sheep*.
+
+Existing apps (ELSA Speak, BoldVoice) teach accent with **their** lessons and sentences,
+process your voice **in the cloud**, and cost a **subscription**. The night before a
+presentation you don't need a course. You need feedback on **your own script**.
+
+## What it does
+
+1. **Paste your script.** Any English text. Unknown words (names, brands) get a guessed pronunciation.
+2. **Read it out loud.** One click to record, one to stop.
+3. **See every sound.** Each word shows its phonemes in IPA; wrong, missing or extra sounds are
+   red, accented-but-understandable ones are amber.
+4. **Fix it.** Tap a word:
+   - 🔊 **Hear it right** (speech synthesis, slowed down)
+   - ▶ **Hear my version** (your own audio for that word, cut by timestamps)
+   - 🎙 **Practice this word**: say it again inside its short phrase ("I think this") until it turns green ✅
+5. Each error comes with a one-line, plain-English tip ("Tongue between your teeth, blow air. Not 't'").
+6. **Accent fingerprint:** your errors grouped into known first-language transfer patterns, so
+   you fix the pattern, not 20 separate words. (We name patterns; we do not guess nationality.)
+
+## Privacy
+
+- Everything runs **locally**: the phoneme model, the dictionary and the web server.
+- Audio is processed **in memory** and is **never stored or sent anywhere**. No account, no API key.
+- Internet is needed only once, to download the model (~1.2 GB) on first run.
+
+## Quick start
+
+**macOS, one click:** double-click `start.command`. The first run installs everything
+(2–3 min), then opens <http://localhost:8765>. Allow microphone access in the browser.
+
+**Manual:**
+
+```bash
+uv venv --python 3.13 .venv            # or: python3 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m uvicorn app.server:app --port 8765
+```
+
+Then open <http://localhost:8765> (Chrome recommended).
+
+**Tests:**
+
+```bash
+.venv/bin/python -m pytest
+```
+
+## How it works
+
+```
+your script ──► CMUdict (+ g2p_en for unknown words) ──► expected phonemes (ARPAbet)
+                                                              │
+your voice ──► 16 kHz WAV (encoded in the browser)            │
+            ──► wav2vec2 CTC phoneme recognizer               │
+                 └─ greedy decoding ─► phonemes you said (IPA → ARPAbet) ──► Levenshtein alignment
+                                                              │
+                                    ok / wrong / missing / extra  + timestamps + confidence
+                                                              │
+                     leniency rules for normal native speech ─┤
+                     accent pairs learned from experts (train) ┴─► green / amber / red per sound
+```
+
+- **Recognizer:** `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme` (Apache-2.0), wav2vec2
+  XLSR-53 fine-tuned on **L2-ARCTIC, i.e. non-native English speakers**, to transcribe the sounds
+  people actually make. Its IPA output is mapped to ARPAbet to compare with CMUdict. About
+  0.1 s per sentence on an M-series Mac CPU. A smaller native-speech alternative
+  (`mostafaashahin/wav2vec2-base-timit-phoneme-arpa-39`, ARPAbet, with CTC forced alignment) is
+  supported via `COACH_MODEL=…` and benchmarked below.
+- **Alignment:** classic edit distance between expected and heard phonemes gives, per sound,
+  "you said /t/ instead of /θ/", "the /k/ was missing" or "you added an extra /ɪ/".
+- **Timestamps:** every heard phoneme keeps its time, so "Hear my version" plays your own
+  audio for that word. (For the ARPAbet model a CTC Viterbi forced alignment does this.)
+- **Don't punish native speech.** We accept normal reductions:
+  - unstressed vowels reduced to schwa ("about", "students");
+  - weak forms of function words ("can" → /kən/, "to" → /tə/);
+  - syllabic n / l / m ("students" /ˈstudn̩ts/, "simple");
+  - the American flap, T ≈ D ("better", "city");
+  - the raised vowel before /ŋ/ ("think", "sing"); linking sounds ("simple_app").
+- **Red vs amber, learned from experts:** speechocean762 experts score each sound 2 (right),
+  1 (accented) or 0 (wrong). On the **train** split we find which substitutions experts almost
+  never call wrong (< 15% of the time, seen ≥ 5 times, e.g. /ð/→/d/, /z/→/s/) and show those in
+  amber. Everything else is red. The flag threshold is tuned there too (F0.5). The **test**
+  split is never used for tuning. Stored per model in `coach/calibration.json`.
+
+## Measured against human experts
+
+Benchmark: **speechocean762** (`mispeech/speechocean762`, Apache-2.0), 5,000 English
+sentences read by 250 non-native speakers, where **every phoneme was scored 0–2 by 5 experts**.
+We run the exact detector the app uses on a fixed random sample of the **test** split, using the
+dataset's canonical phonemes, and compare our flags with the experts' verdict
+("mispronounced" = mean expert score below 1).
+
+<!-- RESULTS:START -->
+| Metric (test split, 300 sentences, 5,974 phonemes, seed 762) | Script Coach |
+|---|---|
+| **Recall**: share of expert-flagged errors (mean score < 1) we mark red | **74.8%** |
+| **Recall** on sounds **all 5 experts** scored 0 | **86.0%** |
+| **Precision** of red flags (experts agree it's wrong) | **23.6%**, base rate 4.9% → **4.8× chance** |
+| Red or amber vs. "at least one expert docked points" | precision 42.4% (base rate 19.1%), recall 60.8% |
+| AUC, our score ranks wrong vs. right sounds | **0.83** |
+| Pearson correlation with experts' sentence accuracy | **0.55** |
+| Pearson correlation with experts' phoneme score | 0.38 |
+| Speed | 300 sentences in 38 s on a laptop CPU (≈0.13 s each) |
+
+Model: `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`. Full numbers: [`eval/results.json`](eval/results.json).
+Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_log_l2.txt`](eval/calibrate_log_l2.txt)).
+<!-- RESULTS:END -->
+
+**Reproduce** (downloads the dataset, ~640 MB, the first time; about 30 s each on an M-series Mac):
+
+```bash
+.venv/bin/python -m eval.calibrate --n 600          # tune threshold + accent pairs on TRAIN
+.venv/bin/python -m eval.eval_speechocean --n 300   # measure on TEST
+```
+
+## Honest limitations
+
+- **Still too many red flags.** Recall is good; precision is about 1 in 4. Part of that is
+  by design (we flag sounds experts call "accented"), part is recognizer noise. Next: fine-tune
+  on speechocean762 train + L2-ARCTIC, per-phoneme thresholds.
+- **Very short recordings** (a single word) give the recognizer little context; that's why
+  the drill uses the word inside its short phrase.
+- **Benchmark bias.** speechocean762 speakers are mostly Mandarin L1, including children.
+  We have not measured Spanish, Hindi or Portuguese speakers yet.
+- **Accent fingerprint** uses textbook L1-transfer patterns; it is not a validated L1 classifier.
+- **No prosody yet.** Word stress, rhythm and intonation are not scored.
+- **Unknown words** use a neural guess (g2p_en) that can be wrong for names and brands.
+- Browser speech synthesis is the reference voice; it varies by OS.
+
+## How it compares
+
+| | Script Coach | ELSA Speak / BoldVoice |
+|---|---|---|
+| What you practice | **Your own script** | Their lessons and sentences |
+| Where your voice goes | **Stays on your laptop** | Cloud. BoldVoice's privacy policy says it stores voice samples and uses them to improve its ML models |
+| Price | **Free, open source** | Subscription after a trial |
+| Feedback | Per phoneme, with timestamps and drill | Per sound, plus courses and coaches |
+
+Not affiliated with BoldVoice or ELSA.
+
+## Project layout
+
+```
+coach/
+  phonemes.py     text → words → ARPAbet (CMUdict + g2p_en), IPA and tips for all 39 sounds
+  recognizer.py   wav2vec2 CTC: log-probs, greedy decoding, CTC Viterbi forced alignment
+  align.py        Levenshtein alignment: ok / sub / del / ins
+  scorer.py       leniency rules, red/amber/green, per-word report card
+  patterns.py     accent fingerprint: errors → L1-transfer patterns
+  audio.py        any recording → 16 kHz mono float32
+  calibration.json  per model: threshold + accent pairs learned on the train split
+app/
+  server.py       FastAPI: /api/assess, /api/benchmark, /api/health
+  static/         single-page UI (recording, WAV encoding, drill mode)
+eval/
+  calibrate.py          tune threshold + learn accent pairs on speechocean762 train
+  eval_speechocean.py   precision / recall / AUC / correlation on test
+  results.json          latest numbers (shown in the app)
+tests/            unit tests (no model needed)
+docs/             pitch material
+start.command     one-click launcher (macOS)
+```
+
+## Credits and licenses
+
+- **speechocean762**: Zhang et al., 2021, Apache-2.0 (`mispeech/speechocean762` on Hugging Face).
+- **CMU Pronouncing Dictionary**: BSD-style license, via the `cmudict` package.
+- **g2p_en**: Apache-2.0.
+- **Phoneme model** `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`: Apache-2.0. Built on
+  wav2vec2 XLSR-53 (Meta AI), fine-tuned on L2-ARCTIC (Zhao et al., 2018).
+- **Alternative model** `mostafaashahin/wav2vec2-base-timit-phoneme-arpa-39`: no license is
+  declared on its Hugging Face page; research use only.
+- **Accent patterns:** after Swan & Smith, *Learner English* (2nd ed., 2001).

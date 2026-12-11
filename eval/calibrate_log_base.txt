@@ -1,0 +1,49 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2534.32it/s]
+Loading weights:   0%|          | 0/213 [00:00<?, ?it/s]Loading weights: 100%|██████████| 213/213 [00:00<00:00, 48516.71it/s]
+  100/600 sentences, 8s
+  200/600 sentences, 12s
+  300/600 sentences, 16s
+  400/600 sentences, 20s
+  500/600 sentences, 25s
+  600/600 sentences, 29s
+flag_below=0.02  precision=0.177 recall=0.729 flags=0.219 F0.5=0.209
+flag_below=0.04  precision=0.170 recall=0.740 flags=0.233 F0.5=0.201
+flag_below=0.06  precision=0.166 recall=0.747 flags=0.241 F0.5=0.197
+flag_below=0.08  precision=0.162 recall=0.750 flags=0.248 F0.5=0.192
+flag_below=0.10  precision=0.160 recall=0.752 flags=0.251 F0.5=0.190
+flag_below=0.12  precision=0.158 recall=0.754 flags=0.255 F0.5=0.188
+flag_below=0.14  precision=0.156 recall=0.755 flags=0.258 F0.5=0.185
+flag_below=0.16  precision=0.154 recall=0.755 flags=0.261 F0.5=0.183
+flag_below=0.18  precision=0.153 recall=0.755 flags=0.264 F0.5=0.182
+flag_below=0.20  precision=0.151 recall=0.755 flags=0.267 F0.5=0.180
+flag_below=0.22  precision=0.150 recall=0.755 flags=0.270 F0.5=0.179
+flag_below=0.24  precision=0.149 recall=0.757 flags=0.272 F0.5=0.178
+flag_below=0.26  precision=0.149 recall=0.759 flags=0.273 F0.5=0.178
+flag_below=0.28  precision=0.148 recall=0.759 flags=0.274 F0.5=0.176
+flag_below=0.30  precision=0.148 recall=0.759 flags=0.274 F0.5=0.176
+flag_below=0.32  precision=0.147 recall=0.759 flags=0.275 F0.5=0.175
+flag_below=0.34  precision=0.147 recall=0.760 flags=0.276 F0.5=0.175
+flag_below=0.36  precision=0.147 recall=0.760 flags=0.276 F0.5=0.175
+flag_below=0.38  precision=0.146 recall=0.760 flags=0.277 F0.5=0.174
+flag_below=0.40  precision=0.146 recall=0.760 flags=0.279 F0.5=0.174
+flag_below=0.42  precision=0.145 recall=0.760 flags=0.280 F0.5=0.173
+flag_below=0.44  precision=0.145 recall=0.764 flags=0.282 F0.5=0.173
+flag_below=0.46  precision=0.144 recall=0.765 flags=0.283 F0.5=0.172
+flag_below=0.48  precision=0.143 recall=0.765 flags=0.285 F0.5=0.171
+flag_below=0.50  precision=0.140 recall=0.784 flags=0.299 F0.5=0.168
+flag_below=0.52  precision=0.135 recall=0.832 flags=0.330 F0.5=0.162
+flag_below=0.54  precision=0.133 recall=0.832 flags=0.333 F0.5=0.160
+flag_below=0.56  precision=0.133 recall=0.832 flags=0.335 F0.5=0.160
+flag_below=0.58  precision=0.133 recall=0.835 flags=0.336 F0.5=0.160
+flag_below=0.60  precision=0.133 recall=0.840 flags=0.338 F0.5=0.160
+flag_below=0.62  precision=0.132 recall=0.840 flags=0.339 F0.5=0.159
+flag_below=0.64  precision=0.132 recall=0.840 flags=0.339 F0.5=0.159
+flag_below=0.66  precision=0.132 recall=0.840 flags=0.340 F0.5=0.159
+flag_below=0.68  precision=0.132 recall=0.842 flags=0.341 F0.5=0.159
+flag_below=0.70  precision=0.132 recall=0.844 flags=0.342 F0.5=0.159
+flag_below=0.72  precision=0.132 recall=0.845 flags=0.343 F0.5=0.159
+flag_below=0.74  precision=0.132 recall=0.849 flags=0.344 F0.5=0.159
+accent pairs (61): ['AA>AE', 'AE>AA', 'AE>EH', 'AH>AA', 'AH>AE', 'AH>AW', 'AH>AY', 'AH>ER', 'AH>L', 'AH>OW', 'AW>AA', 'AY>AE', 'B>P', 'D>DH', 'D>IH', 'DH>D', 'DH>Z', 'EH>AE', 'ER>AH', 'ER>OW', 'EY>EH', 'EY>IH', 'G>K', 'IH>EH', 'IH>EY', 'IH>IY', 'IH>UW', 'IH>Y', 'IY>EH', 'IY>EY', 'IY>IH', 'K>G', 'L>AA', 'L>AH', 'L>D', 'L>IH', 'L>N', 'L>OW', 'L>R', 'M>N', 'M>NG', 'N>M', 'N>NG', 'NG>N', 'R>ER', 'S>Z', 'SH>S', 'T>AA', 'T>AH', 'T>CH', 'T>DH', 'T>HH', 'T>IH', 'TH>S', 'UH>AA', 'UH>UW', 'UW>OW', 'V>F', 'V>W', 'Z>IH', 'Z>S']
+
+chosen flag_below=0.02 -> /Users/juankurtzemann/Library/Application Support/Claude/scratch-workspaces/bc1e9b40-e6a5-4dd9-adce-3d3754a6f8d0/efadd381-3bf0-4fb1-ad24-85093038ab1c/scratch-2026-12-11-a75ad2/pronunciacion/coach/calibration.json

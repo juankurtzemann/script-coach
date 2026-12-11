@@ -1,0 +1,41 @@
+{
+  "dataset": "mispeech/speechocean762 (test split)",
+  "model": "mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme",
+  "sentences": 300,
+  "phonemes": 5974,
+  "seed": 762,
+  "red_flags_vs_experts_wrong": {
+    "precision": 0.236,
+    "recall": 0.748,
+    "f1": 0.358,
+    "tp": 220,
+    "fp": 714,
+    "fn": 74,
+    "base_rate": 0.049,
+    "flag_rate": 0.156
+  },
+  "red_flags_vs_all_5_experts_said_0": {
+    "precision": 0.145,
+    "recall": 0.86,
+    "f1": 0.247,
+    "tp": 135,
+    "fp": 799,
+    "fn": 22,
+    "base_rate": 0.026,
+    "flag_rate": 0.156
+  },
+  "red_or_amber_vs_any_expert_docked": {
+    "precision": 0.424,
+    "recall": 0.608,
+    "f1": 0.499,
+    "tp": 692,
+    "fp": 942,
+    "fn": 447,
+    "base_rate": 0.191,
+    "flag_rate": 0.274
+  },
+  "auc_mean_below_1": 0.829,
+  "pearson_phone_score": 0.377,
+  "pearson_sentence_score": 0.549,
+  "seconds": 38.1
+}

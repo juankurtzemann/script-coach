@@ -1,0 +1,41 @@
+{
+  "dataset": "mispeech/speechocean762 (test split)",
+  "model": "mostafaashahin/wav2vec2-base-timit-phoneme-arpa-39",
+  "sentences": 300,
+  "phonemes": 5974,
+  "seed": 762,
+  "red_flags_vs_experts_wrong": {
+    "precision": 0.217,
+    "recall": 0.616,
+    "f1": 0.321,
+    "tp": 181,
+    "fp": 654,
+    "fn": 113,
+    "base_rate": 0.049,
+    "flag_rate": 0.14
+  },
+  "red_flags_vs_all_5_experts_said_0": {
+    "precision": 0.134,
+    "recall": 0.713,
+    "f1": 0.226,
+    "tp": 112,
+    "fp": 723,
+    "fn": 45,
+    "base_rate": 0.026,
+    "flag_rate": 0.14
+  },
+  "red_or_amber_vs_any_expert_docked": {
+    "precision": 0.421,
+    "recall": 0.506,
+    "f1": 0.46,
+    "tp": 576,
+    "fp": 792,
+    "fn": 563,
+    "base_rate": 0.191,
+    "flag_rate": 0.229
+  },
+  "auc_mean_below_1": 0.837,
+  "pearson_phone_score": 0.341,
+  "pearson_sentence_score": 0.521,
+  "seconds": 14.2
+}

@@ -13,6 +13,11 @@ if [ ! -x .venv/bin/python ]; then
   fi
 fi
 
-( sleep 4 && open "http://localhost:${PORT}" ) &
+# open the browser once the model is loaded and the server answers
+( for _ in $(seq 1 180); do
+    curl -s -o /dev/null "http://localhost:${PORT}/api/health" && break
+    sleep 1
+  done
+  open "http://localhost:${PORT}" ) &
 echo "Script Coach → http://localhost:${PORT}  (Ctrl+C to stop)"
 exec .venv/bin/python -m uvicorn app.server:app --host 127.0.0.1 --port "${PORT}"
