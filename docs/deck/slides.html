@@ -76,6 +76,15 @@
   .bar.us .bl, .bar.us .bl b { color: var(--sc-ink); }
   .bar.us .track i { background: var(--sc-orb); }
   .gain { display: inline-block; margin: 4px 0 0; background: var(--sc-clear-bg); color: var(--sc-clear); border-radius: 999px; padding: 8px 18px; font-size: 21px; font-weight: 700; }
+  .miss { margin-bottom: 28px; }
+  .miss .bl { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 20px; white-space: nowrap; font-weight: 600; color: var(--sc-ink-2); margin-bottom: 12px; }
+  .miss .bl b { font-size: 26px; white-space: nowrap; letter-spacing: -.02em; }
+  .miss.us .bl, .miss.us .bl b { color: var(--sc-ink); }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dots b { margin-left: 12px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+  .dots i { width: 24px; height: 24px; border-radius: 50%; }
+  .dots i.g { background: var(--sc-soft-2); }
+  .dots i.y { background: var(--sc-orb); box-shadow: var(--sc-glow); }
 </style>
 </head>
 <body class="sc-body">
@@ -160,18 +169,18 @@
 <section class="slide">
   <div class="top"><span class="sc-wordmark">script coach</span><span class="num">measured against human experts</span></div>
   <div class="row" style="flex:1; align-items:center; gap:64px; margin-top:-24px">
-    <div style="width:620px">
+    <div style="width:560px">
       <p class="sub" style="color:var(--sc-ink); font-size:34px; margin-bottom:4px">catches</p>
       <div class="stat-hero xl" id="headline">97%</div>
       <h1 style="font-size:44px; margin-top:18px; margin-bottom:8px">of clear errors, word by word.</h1>
-      <p class="sub" style="font-size:23px">words where all 5 human experts marked a sound wrong.</p>
+      <p class="sub" style="font-size:21px">words where all 5 human experts marked a sound wrong.</p>
       <p class="sub" style="margin-top:22px; color:var(--sc-ink)"><b>9 in 10</b> of all mispronounced words.</p>
     </div>
     <div class="grow">
-      <p class="label" style="margin-bottom:22px">clear errors caught, word by word</p>
-      <div class="bar"><div class="bl"><span>generic speech model</span><b>86%</b></div><div class="track"><i style="width:86%"></i></div></div>
-      <div class="bar us"><div class="bl"><span>trained on non-native speakers</span><b>97%</b></div><div class="track"><i style="width:97%"></i></div></div>
-      <p class="gain">+11 points from training</p>
+      <p class="label" style="margin-bottom:22px">clear errors missed (of 88)</p>
+      <div class="miss"><div class="bl"><span>generic speech model</span></div><div class="dots"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><b>12 missed</b></div></div>
+      <div class="miss us"><div class="bl"><span>script coach, trained on non-native speakers</span></div><div class="dots"><i class="y"></i><i class="y"></i><i class="y"></i><b>3 missed</b></div></div>
+      <p class="gain">4× fewer missed errors</p>
     </div>
   </div>
   <div class="foot"><span>300 real sentences from non-native speakers · 1,994 words · each scored by 5 human experts</span><span></span></div>
