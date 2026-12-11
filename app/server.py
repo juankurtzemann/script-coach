@@ -53,15 +53,18 @@ def health() -> dict:
 
 
 @app.get("/api/tts")
-async def say_it_right(text: str, slow: bool = False, voice: str | None = None) -> Response:
+async def say_it_right(
+    text: str, slow: bool = False, speed: float | None = None, voice: str | None = None
+) -> Response:
     """The word (or sentence) said right, as WAV, by a local natural voice (Kokoro-82M).
 
-    ?text=think            -> teaching pace
-    ?text=think&slow=1     -> slower
+    ?text=think            -> natural pace (the page slows words itself)
+    ?text=think&slow=1     -> slower (0.8)
+    ?text=think&speed=0.9  -> any pace from 0.5 to 1.3
     Header X-TTS-Engine: kokoro | say (fallback). 503 if no local voice: use speechSynthesis.
     """
     try:
-        wav, engine = await asyncio.to_thread(tts.synthesize, text, slow, None, voice)
+        wav, engine = await asyncio.to_thread(tts.synthesize, text, slow, speed, voice)
     except ValueError as exc:
         raise HTTPException(400, str(exc))
     except Exception as exc:

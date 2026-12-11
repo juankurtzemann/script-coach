@@ -35,7 +35,7 @@ RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-f
 # American English voices (Kokoro's best-rated ones). af_heart is the clearest.
 VOICES = ("af_heart", "af_bella", "af_nicole", "am_michael", "am_fenrir")
 DEFAULT_VOICE = "af_heart"
-NORMAL_SPEED = 0.9  # a touch slower than conversation: teaching pace
+NORMAL_SPEED = 1.0  # natural pace: the v2 page slows words to 0.85x itself (pitch preserved)
 SLOW_SPEED = 0.8    # the "slower" button (0.7 started to blur long words)
 MAX_CHARS = 300
 LEAD_SILENCE_S = 0.08  # so the first sound is not clipped while the speakers wake up
