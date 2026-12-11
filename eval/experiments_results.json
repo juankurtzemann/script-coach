@@ -1,0 +1,344 @@
+{
+  "per_phone_thresholds": {
+    "AA": 0.02,
+    "AE": 0.02,
+    "AH": 0.0,
+    "AO": 0.02,
+    "AW": 0.0,
+    "AY": 0.02,
+    "B": 0.0,
+    "CH": 0.0,
+    "D": 0.0,
+    "DH": 0.0,
+    "EH": 0.02,
+    "ER": 0.0,
+    "EY": 0.02,
+    "F": 0.0,
+    "G": 0.02,
+    "HH": 0.0,
+    "IH": 0.02,
+    "IY": 0.02,
+    "JH": 0.0,
+    "K": 0.02,
+    "L": 0.0,
+    "M": 0.02,
+    "N": 0.0,
+    "NG": 0.02,
+    "OW": 0.0,
+    "OY": 0.02,
+    "P": 0.0,
+    "R": 0.0,
+    "S": 0.0,
+    "SH": 0.02,
+    "T": 0.0,
+    "TH": 0.02,
+    "UH": 0.02,
+    "UW": 0.0,
+    "V": 0.0,
+    "W": 0.0,
+    "Y": 0.0,
+    "Z": 0.02,
+    "ZH": 0.02
+  },
+  "train": {
+    "today (t=0.02)": {
+      "precision": 0.281,
+      "recall": 0.759,
+      "f1": 0.411,
+      "tp": 456,
+      "fp": 1164,
+      "fn": 145,
+      "base_rate": 0.053,
+      "flag_rate": 0.144
+    },
+    "global t=0.001": {
+      "precision": 0.281,
+      "recall": 0.759,
+      "f1": 0.411,
+      "tp": 456,
+      "fp": 1164,
+      "fn": 145,
+      "base_rate": 0.053,
+      "flag_rate": 0.144
+    },
+    "per-phone": {
+      "precision": 0.392,
+      "recall": 0.351,
+      "f1": 0.371,
+      "tp": 211,
+      "fp": 327,
+      "fn": 390,
+      "base_rate": 0.053,
+      "flag_rate": 0.048
+    },
+    "AND both red": {
+      "precision": 0.425,
+      "recall": 0.602,
+      "f1": 0.498,
+      "tp": 362,
+      "fp": 490,
+      "fn": 239,
+      "base_rate": 0.053,
+      "flag_rate": 0.076
+    },
+    "l2 red, base not ok": {
+      "precision": 0.344,
+      "recall": 0.687,
+      "f1": 0.459,
+      "tp": 413,
+      "fp": 787,
+      "fn": 188,
+      "base_rate": 0.053,
+      "flag_rate": 0.107
+    },
+    "avg score t=0.02": {
+      "precision": 0.376,
+      "recall": 0.649,
+      "f1": 0.476,
+      "tp": 390,
+      "fp": 648,
+      "fn": 211,
+      "base_rate": 0.053,
+      "flag_rate": 0.092
+    }
+  },
+  "test": {
+    "today (t=0.02)": {
+      "any_expert": {
+        "precision": 0.237,
+        "recall": 0.748,
+        "f1": 0.36,
+        "tp": 220,
+        "fp": 708,
+        "fn": 74,
+        "base_rate": 0.049,
+        "flag_rate": 0.155
+      },
+      "all_5": {
+        "precision": 0.145,
+        "recall": 0.86,
+        "f1": 0.249,
+        "tp": 135,
+        "fp": 793,
+        "fn": 22,
+        "base_rate": 0.026,
+        "flag_rate": 0.155
+      }
+    },
+    "global t=0.001": {
+      "any_expert": {
+        "precision": 0.237,
+        "recall": 0.748,
+        "f1": 0.36,
+        "tp": 220,
+        "fp": 708,
+        "fn": 74,
+        "base_rate": 0.049,
+        "flag_rate": 0.155
+      },
+      "all_5": {
+        "precision": 0.145,
+        "recall": 0.86,
+        "f1": 0.249,
+        "tp": 135,
+        "fp": 793,
+        "fn": 22,
+        "base_rate": 0.026,
+        "flag_rate": 0.155
+      }
+    },
+    "per-phone": {
+      "any_expert": {
+        "precision": 0.302,
+        "recall": 0.327,
+        "f1": 0.314,
+        "tp": 96,
+        "fp": 222,
+        "fn": 198,
+        "base_rate": 0.049,
+        "flag_rate": 0.053
+      },
+      "all_5": {
+        "precision": 0.195,
+        "recall": 0.395,
+        "f1": 0.261,
+        "tp": 62,
+        "fp": 256,
+        "fn": 95,
+        "base_rate": 0.026,
+        "flag_rate": 0.053
+      }
+    },
+    "AND both red": {
+      "any_expert": {
+        "precision": 0.34,
+        "recall": 0.551,
+        "f1": 0.421,
+        "tp": 162,
+        "fp": 314,
+        "fn": 132,
+        "base_rate": 0.049,
+        "flag_rate": 0.08
+      },
+      "all_5": {
+        "precision": 0.216,
+        "recall": 0.656,
+        "f1": 0.325,
+        "tp": 103,
+        "fp": 373,
+        "fn": 54,
+        "base_rate": 0.026,
+        "flag_rate": 0.08
+      }
+    },
+    "l2 red, base not ok": {
+      "any_expert": {
+        "precision": 0.277,
+        "recall": 0.677,
+        "f1": 0.393,
+        "tp": 199,
+        "fp": 520,
+        "fn": 95,
+        "base_rate": 0.049,
+        "flag_rate": 0.12
+      },
+      "all_5": {
+        "precision": 0.171,
+        "recall": 0.783,
+        "f1": 0.281,
+        "tp": 123,
+        "fp": 596,
+        "fn": 34,
+        "base_rate": 0.026,
+        "flag_rate": 0.12
+      }
+    },
+    "avg score t=0.02": {
+      "any_expert": {
+        "precision": 0.306,
+        "recall": 0.646,
+        "f1": 0.416,
+        "tp": 190,
+        "fp": 430,
+        "fn": 104,
+        "base_rate": 0.049,
+        "flag_rate": 0.104
+      },
+      "all_5": {
+        "precision": 0.189,
+        "recall": 0.745,
+        "f1": 0.301,
+        "tp": 117,
+        "fp": 503,
+        "fn": 40,
+        "base_rate": 0.026,
+        "flag_rate": 0.104
+      }
+    }
+  },
+  "accent_pair_expansion": {
+    "0.008": {
+      "budget": 0.008,
+      "min_n": 8,
+      "extra_accent_pairs": [
+        "B>-",
+        "L>-",
+        "T>-"
+      ],
+      "test_today_any_expert": {
+        "precision": 0.237,
+        "recall": 0.748,
+        "f1": 0.36,
+        "tp": 220,
+        "fp": 708,
+        "fn": 74,
+        "base_rate": 0.049,
+        "flag_rate": 0.155
+      },
+      "test_new_any_expert": {
+        "precision": 0.246,
+        "recall": 0.731,
+        "f1": 0.368,
+        "tp": 215,
+        "fp": 660,
+        "fn": 79,
+        "base_rate": 0.049,
+        "flag_rate": 0.146
+      },
+      "test_today_all_5": {
+        "precision": 0.145,
+        "recall": 0.86,
+        "f1": 0.249,
+        "tp": 135,
+        "fp": 793,
+        "fn": 22,
+        "base_rate": 0.026,
+        "flag_rate": 0.155
+      },
+      "test_new_all_5": {
+        "precision": 0.152,
+        "recall": 0.847,
+        "f1": 0.258,
+        "tp": 133,
+        "fp": 742,
+        "fn": 24,
+        "base_rate": 0.026,
+        "flag_rate": 0.146
+      }
+    },
+    "0.015": {
+      "budget": 0.015,
+      "min_n": 8,
+      "extra_accent_pairs": [
+        "B>-",
+        "L>-",
+        "T>-",
+        "D>-",
+        "AH>-",
+        "HH>-"
+      ],
+      "test_today_any_expert": {
+        "precision": 0.237,
+        "recall": 0.748,
+        "f1": 0.36,
+        "tp": 220,
+        "fp": 708,
+        "fn": 74,
+        "base_rate": 0.049,
+        "flag_rate": 0.155
+      },
+      "test_new_any_expert": {
+        "precision": 0.255,
+        "recall": 0.714,
+        "f1": 0.375,
+        "tp": 210,
+        "fp": 615,
+        "fn": 84,
+        "base_rate": 0.049,
+        "flag_rate": 0.138
+      },
+      "test_today_all_5": {
+        "precision": 0.145,
+        "recall": 0.86,
+        "f1": 0.249,
+        "tp": 135,
+        "fp": 793,
+        "fn": 22,
+        "base_rate": 0.026,
+        "flag_rate": 0.155
+      },
+      "test_new_all_5": {
+        "precision": 0.158,
+        "recall": 0.828,
+        "f1": 0.265,
+        "tp": 130,
+        "fp": 695,
+        "fn": 27,
+        "base_rate": 0.026,
+        "flag_rate": 0.138
+      }
+    }
+  },
+  "verdict": "No variant beats today on test (more recall at same precision, or more precision at same recall +-1pt). coach/ unchanged. Mismatch scores are all ~0, so thresholds (global or per phone) only switch phones on/off; GOP-style graded score not tried (time).",
+  "note": "All choices made on speechocean762 train (600 sentences, seed 1); test (300, seed 762) read once per candidate."
+}
