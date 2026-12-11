@@ -94,6 +94,9 @@ section[id] { scroll-margin-top: 80px; }
 .steps b { display: block; font-size: 18px; letter-spacing: -.02em; margin-bottom: 2px; }
 .steps span { color: var(--sc-ink-2); font-size: 15px; }
 .proof { width: 100%; }
+.steps.ada { margin-bottom: 10px; }
+.tag { font-style: normal; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: var(--sc-r-pill); background: var(--sc-soft-2); color: var(--sc-muted); margin-left: 8px; vertical-align: 2px; letter-spacing: 0; }
+.tag.now { background: var(--sc-polish-bg); color: var(--sc-polish); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 22px; }
 .stat { background: var(--sc-soft); border-radius: var(--sc-r-card); padding: 20px 18px; text-align: left; }
 .stats.two { grid-template-columns: repeat(2, 1fr); }
