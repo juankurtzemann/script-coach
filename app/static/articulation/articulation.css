@@ -33,7 +33,7 @@
 .scart-credit { margin: 16px 0 0; font-size: 11px; color: var(--sc-faint, #a3a7b0); text-align: center; }
 
 /* narrow screens: a sheet from the bottom */
-@media (max-width: 720px) {
+@media (max-width: 820px) {
   .scart-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 78vh; border-radius: 24px 24px 0 0; padding: 22px 22px 14px; transform: translateY(100%); }
   .scart-fig img { height: min(220px, 28vh); }
   .scart-figs.n2 .scart-fig img { height: min(160px, 22vh); }
