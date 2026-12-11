@@ -1,0 +1,113 @@
+/* script coach v2 · screens. Colors, type, components: /static/brand/brand.css */
+.hidden { display: none !important; }
+html { background: var(--sc-paper); }
+
+.top { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .88); backdrop-filter: blur(12px); }
+.top-left { display: flex; align-items: center; gap: 6px; }
+.sc-wordmark { border: 0; background: none; cursor: pointer; padding: 0; }
+.icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.icon-btn:hover { background: var(--sc-soft); }
+.icon-btn .sc-icon { width: 20px; height: 20px; }
+
+main { max-width: var(--sc-page); margin: 0 auto; padding: 0 28px 140px; }
+.screen { display: none; flex-direction: column; align-items: center; text-align: center; min-height: calc(100vh - 170px); justify-content: center; justify-content: safe center; padding-top: 8px; }
+.screen.active { display: flex; animation: sc-rise var(--sc-slow) var(--sc-ease) both; }
+
+/* write */
+.field { width: 100%; text-align: left; }
+.field textarea { field-sizing: content; min-height: 2.8em; }
+.chips { display: flex; gap: 8px; margin: 18px 0 40px; flex-wrap: wrap; justify-content: center; }
+
+/* read */
+.script-view { margin-bottom: 36px; }
+.script-view.long { font-size: 20px; text-align: left; }
+.orb-wrap { width: 230px; height: 230px; display: grid; place-items: center; margin-bottom: 14px; }
+.orb-wrap.small { width: 150px; height: 150px; margin-bottom: 26px; }
+.orb-wrap.small .sc-orb { --size: 112px; cursor: default; }
+.hint { margin-bottom: 30px; min-height: 1.5em; }
+.controls { display: flex; align-items: flex-start; justify-content: center; gap: 26px; }
+.controls .sc-ctl.sc-main { margin-top: -8px; }
+#timer { font-variant-numeric: tabular-nums; }
+.sc-ctl:disabled { opacity: .45; cursor: wait; }
+
+/* score */
+.score { margin-bottom: 26px; animation: land .7s var(--sc-ease) both; }
+@keyframes land { from { transform: scale(.6); opacity: 0; } }
+.verdict { margin-bottom: 26px; }
+.sentence { line-height: 1.7; margin-bottom: 44px; }
+.sentence .sc-word { cursor: default; }
+.sentence .sc-word:not(.is-fix):not(.is-polish):hover { background: none; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* practice */
+.progress { display: flex; gap: 6px; width: min(420px, 100%); margin-bottom: 40px; }
+.progress i { flex: 1; height: 8px; border-radius: 99px; background: var(--sc-soft-2); transition: background var(--sc-mid); }
+.progress i.now { background: var(--sc-sun); }
+.progress i.pass { background: var(--sc-clear-solid); }
+.progress i.skip { background: var(--sc-faint); }
+.p-word { margin: 0 0 20px; transition: color var(--sc-mid); }
+.p-word.good { color: var(--sc-clear); }
+.ipa { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+.ipa .sc-ph { transition: background var(--sc-mid), color var(--sc-mid); }
+.p-what { margin-bottom: 6px; min-height: 1.4em; }
+.p-what .sc-ipa { font-weight: 500; }
+.p-tip { max-width: 460px; margin-bottom: 36px; min-height: 1.5em; }
+.tries { display: flex; gap: 6px; min-height: 10px; margin-top: 22px; }
+.tries .sc-dot { animation: pop .35s var(--sc-ease); }
+@keyframes pop { from { transform: scale(0); } }
+.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* feedback bar: slides up from the bottom, duolingo-style */
+.fb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; transform: translateY(110%); transition: transform .4s var(--sc-ease); }
+.fb.show { transform: none; }
+.fb-in { max-width: var(--sc-page); margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 22px 28px 26px; }
+.fb.good { background: var(--sc-clear-bg); }
+.fb.bad { background: var(--sc-fix-bg); }
+.fb-mark { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.fb.good .fb-mark { background: var(--sc-clear-solid); }
+.fb.bad .fb-mark { background: var(--sc-fix-solid); }
+.fb-mark .sc-icon { width: 24px; height: 24px; stroke-width: 2.6; }
+.fb-text { flex: 1; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.fb-text b { font-size: 20px; letter-spacing: -.02em; }
+.fb.good .fb-text b { color: var(--sc-clear); }
+.fb.bad .fb-text b { color: var(--sc-fix); }
+.fb-text span { font-size: 15px; color: var(--sc-ink-2); }
+.fb-btns { display: flex; gap: 8px; }
+.fb .sc-ghost { background: rgba(255, 255, 255, .7); }
+
+/* done */
+.done-words { margin: 20px 0 40px; line-height: 1.7; }
+.done-words .sc-word { cursor: default; margin: 0 4px; }
+.done-words .skipped { color: var(--sc-faint); }
+.pattern { background: var(--sc-soft); border-radius: var(--sc-r-card); padding: 18px 26px; margin: -14px 0 36px; max-width: 480px; }
+.pattern .sc-status { margin-bottom: 6px; }
+.pattern .sc-lead { margin-bottom: 4px; }
+
+/* sheet */
+.sc-sheet h3 { font-size: 20px; letter-spacing: -.025em; margin: 0 0 6px; }
+.sc-sheet .close { position: absolute; top: 18px; right: 18px; }
+.divider { height: 1px; background: var(--sc-line); margin: 24px 0; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.stat { background: var(--sc-soft); border-radius: var(--sc-r-card); padding: 18px; }
+.stat .n { font-size: 34px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+.stat .l { font-size: 13px; color: var(--sc-ink-2); margin-top: 4px; line-height: 1.35; }
+.fine { font-size: 12px; color: var(--sc-muted); margin: 0; }
+
+/* toast */
+.toast-wrap { position: fixed; left: 0; right: 0; bottom: 28px; display: flex; justify-content: center; pointer-events: none; z-index: 30; }
+.toast-wrap .sc-toast { opacity: 0; transform: translateY(20px); transition: opacity var(--sc-mid), transform .35s var(--sc-ease); }
+.toast-wrap .sc-toast.show { opacity: 1; transform: none; }
+
+@media (max-height: 760px) {
+  .orb-wrap { width: 180px; height: 180px; }
+  .orb-wrap .sc-orb { --size: 132px; }
+  .script-view { margin-bottom: 20px; }
+  .progress { margin-bottom: 24px; }
+}
+@media (max-width: 560px) {
+  main { padding: 0 18px 160px; }
+  .fb-in { flex-wrap: wrap; padding: 18px; }
+  .fb-btns { width: 100%; }
+  .fb-btns .sc-btn { flex: 1; }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>script coach</title>
+  <link rel="icon" href="/static/brand/mark.svg">
+  <link rel="stylesheet" href="/static/brand/brand.css">
+  <link rel="stylesheet" href="/static/v2/style.css">
+</head>
+<body class="sc-body">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <header class="sc-topbar top">
+    <div class="top-left">
+      <button class="icon-btn hidden" id="back" aria-label="back"><svg class="sc-icon"><use href="#i-back"/></svg></button>
+      <button class="sc-wordmark" id="home">script coach</button>
+    </div>
+    <button class="sc-pill" id="open-trust"><svg class="sc-icon"><use href="#i-lock"/></svg>on-device</button>
+  </header>
+
+  <main>
+    <!-- 1 · write -->
+    <section class="screen active" data-screen="write">
+      <p class="sc-status">step 1 of 3</p>
+      <h1 class="sc-h1">what are you<br>about to say?</h1>
+      <div class="sc-field field">
+        <textarea id="script" rows="2" spellcheck="false"
+          placeholder="paste your pitch, an interview answer or your class talk">I think this app can help three thousand students speak with confidence.</textarea>
+      </div>
+      <div class="chips">
+        <button class="sc-chip is-on" data-text="I think this app can help three thousand students speak with confidence.">pitch</button>
+        <button class="sc-chip" data-text="Thank you for having me. I believe my experience with data makes me a strong fit for this role.">interview</button>
+        <button class="sc-chip" data-text="Today I will walk you through the three main findings of our research.">class</button>
+      </div>
+      <button class="sc-btn" id="to-read">next</button>
+    </section>
+
+    <!-- 2 · read -->
+    <section class="screen" data-screen="read">
+      <p class="sc-status" id="read-status">step 2 of 3 · your turn</p>
+      <p class="sc-read script-view" id="script-view"></p>
+      <div class="orb-wrap"><button class="sc-orb" id="orb" aria-label="record"></button></div>
+      <p class="sc-hint hint" id="read-hint">tap the circle and read it out loud</p>
+      <div class="controls">
+        <span class="sc-ctl-label"><button class="sc-ctl" id="edit" aria-label="edit"><svg class="sc-icon"><use href="#i-pencil"/></svg></button>edit</span>
+        <span class="sc-ctl-label"><button class="sc-ctl sc-main" id="rec" aria-label="record"><svg class="sc-icon"><use href="#i-mic"/></svg></button><span id="timer">record</span></span>
+        <span class="sc-ctl-label"><button class="sc-ctl" id="hear-all" aria-label="hear it"><svg class="sc-icon"><use href="#i-speaker"/></svg></button>hear it</span>
+      </div>
+    </section>
+
+    <!-- 3 · score -->
+    <section class="screen" data-screen="score">
+      <p class="sc-status">step 3 of 3 · your score</p>
+      <div class="sc-score score" id="score"><span id="score-num">0</span></div>
+      <h2 class="sc-h2 verdict" id="verdict"></h2>
+      <p class="sc-read sentence" id="sentence"></p>
+      <div class="row-btns">
+        <button class="sc-btn" id="to-practice"></button>
+        <button class="sc-btn sc-ghost" id="again">read again</button>
+      </div>
+    </section>
+
+    <!-- 4 · practice, one word at a time -->
+    <section class="screen" data-screen="practice">
+      <div class="progress" id="progress"></div>
+      <p class="sc-status" id="p-count"></p>
+      <div class="sc-hero p-word" id="p-word"></div>
+      <div class="ipa" id="p-ipa"></div>
+      <p class="sc-lead p-what" id="p-what"></p>
+      <p class="sc-hint p-tip" id="p-tip"></p>
+      <div class="controls">
+        <span class="sc-ctl-label"><button class="sc-ctl" id="hear" aria-label="hear it"><svg class="sc-icon"><use href="#i-speaker"/></svg></button>hear it</span>
+        <span class="sc-ctl-label"><button class="sc-ctl sc-main" id="try" aria-label="say it"><svg class="sc-icon"><use href="#i-mic"/></svg></button><span id="try-label">say it</span></span>
+        <span class="sc-ctl-label" id="mine-col"><button class="sc-ctl" id="mine" aria-label="hear yours"><svg class="sc-icon"><use href="#i-play"/></svg></button>yours</span>
+      </div>
+      <div class="tries" id="tries"></div>
+    </section>
+
+    <!-- 5 · done -->
+    <section class="screen" data-screen="done">
+      <p class="sc-status">done</p>
+      <div class="orb-wrap small"><div class="sc-orb is-clear" aria-hidden="true"></div></div>
+      <h2 class="sc-h2" id="done-title"></h2>
+      <p class="sc-read done-words" id="done-words"></p>
+      <div class="pattern hidden" id="pattern">
+        <p class="sc-status">your accent pattern</p>
+        <p class="sc-lead" id="pat-name"></p>
+        <p class="sc-hint" id="pat-where"></p>
+      </div>
+      <div class="row-btns">
+        <button class="sc-btn" id="done-again">read it again</button>
+        <button class="sc-btn sc-ghost" id="done-new">new sentence</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- feedback bar (practice) -->
+  <div class="fb" id="fb">
+    <div class="fb-in">
+      <div class="fb-mark" id="fb-mark"></div>
+      <div class="fb-text"><b id="fb-title"></b><span id="fb-sub"></span></div>
+      <div class="fb-btns">
+        <button class="sc-btn sc-ghost hidden" id="fb-skip">skip</button>
+        <button class="sc-btn" id="fb-next"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- privacy + accuracy -->
+  <div class="sc-scrim hidden" id="trust">
+    <div class="sc-sheet" role="dialog" aria-label="privacy and accuracy">
+      <button class="icon-btn close" id="close-trust" aria-label="close"><svg class="sc-icon"><use href="#i-x"/></svg></button>
+      <h3>stays on your laptop</h3>
+      <p class="sc-hint">your voice is checked on this computer, in memory. nothing is saved or sent.</p>
+      <div class="divider"></div>
+      <h3>checked against 5 human experts</h3>
+      <div class="stats" id="stats"></div>
+      <p class="fine" id="stats-src"></p>
+    </div>
+  </div>
+
+  <div class="toast-wrap"><span class="sc-toast" id="toast"></span></div>
+  <script src="/static/v2/app.js"></script>
+</body>
+</html>
