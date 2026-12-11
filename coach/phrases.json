@@ -1,0 +1,57 @@
+{
+  "situations": [
+    {"id": "class", "label": "class presentation"},
+    {"id": "interview", "label": "internship interview"},
+    {"id": "networking", "label": "networking and career fair"},
+    {"id": "office_hours", "label": "office hours"},
+    {"id": "group", "label": "group project"},
+    {"id": "daily", "label": "life in new york"},
+    {"id": "pitch", "label": "pitch"}
+  ],
+  "phrases": [
+    {"id": "class-1", "situation": "class", "text": "Thank you all for coming. Today I will walk you through the three main findings of our research."},
+    {"id": "class-2", "situation": "class", "text": "This graph shows that over the last five years, prices have risen faster than wages."},
+    {"id": "class-3", "situation": "class", "text": "Our survey asked three hundred students what they think about living in the city."},
+    {"id": "class-4", "situation": "class", "text": "The evidence is very clear, but there are other theories we should think about."},
+    {"id": "class-5", "situation": "class", "text": "Let me briefly summarize the methods before we move on to the results."},
+    {"id": "class-6", "situation": "class", "text": "If you have any questions, feel free to ask them at the end of the presentation."},
+
+    {"id": "interview-1", "situation": "interview", "text": "Thank you for having me. I believe my experience with data makes me a strong fit for this role."},
+    {"id": "interview-2", "situation": "interview", "text": "In my last internship, I built a dashboard that helped the sales team save three hours a week."},
+    {"id": "interview-3", "situation": "interview", "text": "I'm very interested in this position because it combines finance with technology."},
+    {"id": "interview-4", "situation": "interview", "text": "One thing I learned is that clear communication matters more than working fast."},
+    {"id": "interview-5", "situation": "interview", "text": "My biggest strength is that I'm curious, and I always ask why things work."},
+    {"id": "interview-6", "situation": "interview", "text": "Could you tell me more about what a typical day looks like for an intern here?"},
+
+    {"id": "networking-1", "situation": "networking", "text": "Hi, I'm a business student, and I'd love to hear how you started your career."},
+    {"id": "networking-2", "situation": "networking", "text": "Thanks for the advice. Would it be okay if I sent you a short email next week?"},
+    {"id": "networking-3", "situation": "networking", "text": "I've been following your company's work on clean energy, and I think it's really exciting."},
+    {"id": "networking-4", "situation": "networking", "text": "What skills do you think are most valuable for someone starting out in this field?"},
+    {"id": "networking-5", "situation": "networking", "text": "It was great to meet you. I will send you a thank you note this evening."},
+
+    {"id": "office-1", "situation": "office_hours", "text": "Hi professor, I had a question about the third problem on the homework."},
+    {"id": "office-2", "situation": "office_hours", "text": "I think I understand the theory, but I'm not sure how to apply it."},
+    {"id": "office-3", "situation": "office_hours", "text": "Would it be possible to get an extension? I've been sick for the last three days."},
+    {"id": "office-4", "situation": "office_hours", "text": "Could you explain why my answer was wrong? I want to learn from this mistake."},
+    {"id": "office-5", "situation": "office_hours", "text": "I really enjoyed this week's reading, especially the chapter about behavioral economics."},
+
+    {"id": "group-1", "situation": "group", "text": "Should we split the work? I can handle the research and the first three slides."},
+    {"id": "group-2", "situation": "group", "text": "I think we should meet on Thursday to review everything before the deadline."},
+    {"id": "group-3", "situation": "group", "text": "That's a good idea. Let's add a chart that shows the growth over the years."},
+    {"id": "group-4", "situation": "group", "text": "Who is presenting the conclusion? We have about twelve minutes in total."},
+    {"id": "group-5", "situation": "group", "text": "Can everyone share their part of the slides by tomorrow evening?"},
+
+    {"id": "daily-1", "situation": "daily", "text": "Hi, can I have a medium latte with oat milk, please? Thank you so much."},
+    {"id": "daily-2", "situation": "daily", "text": "Excuse me, does this train go to Brooklyn, or do I need to switch?"},
+    {"id": "daily-3", "situation": "daily", "text": "I have a sharp pain in my throat, and it has been there for three days."},
+    {"id": "daily-4", "situation": "daily", "text": "Could I get the check, please? We would like to split it between the three of us."},
+    {"id": "daily-5", "situation": "daily", "text": "Sorry, I think I'm lost. Which street is the public library on?"},
+    {"id": "daily-6", "situation": "daily", "text": "I would like to open a student bank account. What documents do I need to bring?"},
+
+    {"id": "pitch-1", "situation": "pitch", "text": "I think this app can help three thousand students speak with confidence."},
+    {"id": "pitch-2", "situation": "pitch", "text": "Every year, millions of international students give their first presentation in their third language."},
+    {"id": "pitch-3", "situation": "pitch", "text": "Our product is free, it works offline, and your voice never leaves your laptop."},
+    {"id": "pitch-4", "situation": "pitch", "text": "We tested it against five human experts, and it catches three out of four real mistakes."},
+    {"id": "pitch-5", "situation": "pitch", "text": "Thank you. We are looking for partners at universities who want to support their students."}
+  ]
+}

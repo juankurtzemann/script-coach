@@ -177,3 +177,43 @@ def test_practice_queue_only_red_words_in_order():
     assert q[0]["problems"][0]["text"] == "you said /t/, not /θ/"
     assert q[1]["focus"] == [] and q[1]["extra"] is True
     assert q[1]["problems"][0]["status"] == "extra"
+
+
+# ---------------------------------------------------------------- practice catalog
+from coach.phrases import SOUNDS, catalog, personalize, recommend  # noqa: E402
+
+
+def test_catalog_is_sized_for_the_model():
+    c = catalog()
+    assert 30 <= len(c["phrases"]) <= 40
+    assert all(8 <= p["words"] <= 20 for p in c["phrases"])  # where the model is reliable
+    assert all(s["count"] >= 5 for s in c["situations"])
+    assert len({p["id"] for p in c["phrases"]}) == len(c["phrases"])
+
+
+def test_every_hard_sound_has_sentences():
+    covered = {s for p in catalog()["phrases"] for s in p["sounds"]}
+    assert set(SOUNDS) <= covered
+
+
+def test_recommend_targets_weak_sounds_and_skips_current_script():
+    current = "I think this app can help three thousand students speak with confidence."
+    recs = recommend({"s_cluster": 1.0}, exclude=current, n=3)
+    assert all("s_cluster" in r["sounds"] for r in recs)
+    assert all(r["text"] != current for r in recs)
+    assert recs[0]["why"] == "more s + consonant"
+
+
+def test_recommend_puts_chosen_situation_first():
+    recs = recommend({"th": 1.0}, situation="daily", n=3)
+    assert [r["situation"] for r in recs] == ["daily"] * 3
+
+
+def test_personalize_reads_red_sounds_from_a_result():
+    th = {"phone": "TH", "status": "wrong"}
+    ok = {"phone": "IH1", "status": "ok"}
+    result = {"words": [{"text": "think", "phones": [th, ok], "extra": []}],
+              "accent": [{"key": "th_stop", "count": 1}]}
+    out = personalize(result)
+    assert out["focus_sounds"][0]["key"] == "th"
+    assert len(out["next"]) == 3 and "th" in out["next"][0]["trains"]

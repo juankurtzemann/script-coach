@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 
 from coach.audio import load_audio
 from coach.phonemes import parse_script
+from coach.phrases import SOUNDS, catalog, personalize, recommend
 from coach.recognizer import get_recognizer
 from coach.scorer import assess, practice_word
 
@@ -35,9 +36,13 @@ async def warm_up() -> None:
     await asyncio.to_thread(parse_script, "warm up")
 
 
+# "/" serves the v2 screens (Juan's pick, 11 Dec). The first version stays at /static/index.html.
+INDEX = STATIC / "v2" / "index.html"
+
+
 @app.get("/")
 def index() -> FileResponse:
-    return FileResponse(STATIC / "index.html")
+    return FileResponse(INDEX)
 
 
 @app.get("/api/health")
@@ -50,6 +55,27 @@ def benchmark() -> JSONResponse:
     if not RESULTS.exists():
         return JSONResponse({"available": False})
     return JSONResponse({"available": True, **json.loads(RESULTS.read_text())})
+
+
+@app.get("/api/phrases")
+def phrases(situation: str | None = None, sounds: str | None = None, n: int | None = None) -> dict:
+    """The practice catalog. ``situation`` filters; ``sounds`` (e.g. "th,v") ranks by those sounds."""
+    data = catalog()
+    items = data["phrases"]
+    if situation:
+        if situation not in {s["id"] for s in data["situations"]}:
+            raise HTTPException(400, f"Unknown situation {situation!r}")
+        items = [p for p in items if p["situation"] == situation]
+    if sounds:
+        keys = [k.strip() for k in sounds.split(",") if k.strip()]
+        bad = [k for k in keys if k not in SOUNDS]
+        if bad:
+            raise HTTPException(400, f"Unknown sound {bad[0]!r}")
+        ranked = recommend({k: 1.0 for k in keys}, situation, n=len(data["phrases"]))
+        order = {p["id"]: i for i, p in enumerate(ranked)}
+        items = sorted(items, key=lambda p: order.get(p["id"], len(order)))
+    items = [{k: v for k, v in p.items() if k != "counts"} for p in items][: n or None]
+    return {"situations": data["situations"], "sounds": data["sounds"], "phrases": items}
 
 
 async def read_recording(audio: UploadFile, min_seconds: float) -> np.ndarray:
@@ -90,9 +116,15 @@ async def practice_endpoint(
 
 
 @app.post("/api/assess")
-async def assess_endpoint(text: str = Form(...), audio: UploadFile = File(...)) -> dict:
+async def assess_endpoint(
+    text: str = Form(...),
+    audio: UploadFile = File(...),
+    situation: str | None = Form(None),
+) -> dict:
+    """Score a read. Adds ``focus_sounds`` and ``next`` (catalog sentences for your weak sounds;
+    ``situation`` puts that situation's sentences first)."""
     samples = await read_recording(audio, 0.3)
     result = await asyncio.to_thread(assess, get_recognizer(), text, samples)
     if "error" in result:
         raise HTTPException(400, result["error"])
-    return result
+    return {**result, **personalize(result, situation)}

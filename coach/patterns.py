@@ -87,7 +87,7 @@ def fingerprint(words: list[dict]) -> list[dict]:
                 counts[key] += 1
                 examples.setdefault(key, w["text"])
     return [
-        {"pattern": PATTERNS[k].label, "common_in": PATTERNS[k].common_in,
+        {"key": k, "pattern": PATTERNS[k].label, "common_in": PATTERNS[k].common_in,
          "count": n, "example": examples[k]}
         for k, n in counts.most_common()
     ]

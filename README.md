@@ -52,6 +52,20 @@ padded with 0.5 s of silence because a lone word gives the recognizer little con
 Checked with synthetic voices (Samantha, Daniel, Karen): the word said right passes 14 of 15
 times. The typical mistake ("tink", "tree", "estudents") is blocked 10 of 12 times.
 
+## Practice catalog, personalized
+
+No script yet? `coach/phrases.json` has 38 short sentences (11 to 19 words, the length where the
+model is reliable). They are grouped by student situation: class presentation, internship
+interview, networking and career fair, office hours, group project, life in New York, and pitch.
+The hard sounds each sentence trains (th, v, short i, r/l, final consonants, z, s + consonant,
+sh/ch, j, h) are computed from the dictionary pronunciation, not tagged by hand, so a new
+sentence needs no extra work.
+
+After each read, `/api/assess` also returns `focus_sounds` (your weakest sounds: red sounds,
+amber sounds and accent patterns) and `next`, 3 catalog sentences that train exactly those
+sounds. Sentences from your chosen `situation` come first, and the sentence you just read is
+never repeated. `GET /api/phrases?situation=daily&sounds=th,v` browses the catalog.
+
 ## Privacy
 
 - Everything runs **locally**: the phoneme model, the dictionary and the web server.
@@ -193,11 +207,14 @@ coach/
   align.py        Levenshtein alignment: ok / sub / del / ins
   scorer.py       leniency rules, red/amber/green, per-word report card
   patterns.py     accent fingerprint: errors → L1-transfer patterns
+  phrases.json    practice catalog: 38 student sentences in 7 situations
+  phrases.py      sound tags for each sentence + "practice next" for your weak sounds
   audio.py        any recording → 16 kHz mono float32
   calibration.json  per model: threshold + accent pairs learned on the train split
 app/
-  server.py       FastAPI: /api/assess, /api/practice, /api/benchmark, /api/health
-  static/         5 screens: script → read (the orb listens) → score → fix each word → done
+  server.py       FastAPI: /api/assess, /api/practice, /api/phrases, /api/benchmark, /api/health
+  static/v2/      the app at "/": script → read → score → fix each word (progress bar) → done
+  static/         first version of the screens (still at /static/index.html)
   static/brand/   brand v1: tokens and components (see docs/BRAND.md)
 eval/
   calibrate.py          tune threshold + learn accent pairs on speechocean762 train
