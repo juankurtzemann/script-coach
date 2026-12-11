@@ -10,7 +10,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const calm = (t) => String(t ?? "").replace(/!/g, ".").replace(/^./, (c) => c.toLowerCase()); // brand voice: lowercase
   // where the key happens, as % of the cropped diagram (single-frame sounds only)
-  const KEYS = { TH: [77, 48, "tongue here"], DH: [77, 48, "tongue here"] };
+  const KEYS = { TH: [77, 48, "tongue here"], DH: [77, 48, "tongue here"], V: [84, 42, "teeth on lip"], F: [84, 42, "teeth on lip"] };
   let root, panel, back, openedAt = 0, audio = null;
 
   function build() {
