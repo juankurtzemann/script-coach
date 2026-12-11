@@ -23,13 +23,13 @@ La primera vez tarda 2 o 3 minutos en instalar. Después no necesita internet.
 
 ## La demo en vivo (60 segundos)
 
-1. **(0–10 s)** «Mañana presento en clase. Pego lo que voy a decir.» Tocás el botón **Pitch** (o pegás): *I think this app can help three thousand students speak with confidence.*
-2. **(10–20 s)** Tocás **Record**, leés la frase con tu acento natural, tocás **Stop**.
-3. **(20–30 s)** Aparece el puntaje y la frase con cada palabra en **verde** (bien), **ámbar** (se nota el acento pero se entiende) o **rojo** (sonido equivocado). Es la misma escala de 3 niveles que usan los expertos. Debajo de cada palabra, sus sonidos. Lo esperable: la «th» de *think* o *three* sale como «t» (rojo).
-4. **(30–40 s)** Tocás la palabra roja. Te dice «You said /t/ instead of /θ/» y el tip. Tocás **Hear it right** (cómo se dice) y **Hear my version** (cómo lo dijiste vos).
-5. **(40–50 s)** Tocás **Practice this word**: decís la frasecita que te muestra («I think this»), bien, **Stop**… sale ✅ verde. (Se practica dentro de 3 palabras porque una palabra sola le da muy poco contexto al modelo.)
-6. **(50–55 s)** Bajás a **Your accent fingerprint**: «'th' said as t/d, common in Spanish, Portuguese…». Es tu idea de BoldVoice, pero en vez de adivinar de dónde sos, te dice qué patrón arreglar primero.
-7. **(55–60 s)** «Tu guion, cada sonido, y tu voz nunca sale de tu compu.»
+La pantalla la está rediseñando otra sesión (estilo Calmi, por pasos). El flujo es este:
+
+1. **(0–10 s)** «Mañana presento en clase. Pego lo que voy a decir.» Pegás: *I think this app can help three thousand students speak with confidence.*
+2. **(10–20 s)** Grabás y leés la frase con tu acento natural.
+3. **(20–25 s)** Sale **tu puntaje** (ej. 85/100).
+4. **(25–50 s)** **Palabra por palabra, como Duolingo:** aparece *think* con «Your /θ/ sounded like /t/» y el tip. Tocás «Hear it», decís **solo think**, y si sale bien, pasa a la siguiente. No hay que volver a leer toda la frase.
+5. **(50–60 s)** «All fixed!» + «Tu guion, cada sonido, y tu voz nunca sale de tu compu.»
 
 Tip: si querés asegurar el rojo, decí *think* como «tink» a propósito la primera vez.
 

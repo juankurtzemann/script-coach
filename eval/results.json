@@ -5,37 +5,37 @@
   "phonemes": 5974,
   "seed": 762,
   "red_flags_vs_experts_wrong": {
-    "precision": 0.236,
+    "precision": 0.237,
     "recall": 0.748,
-    "f1": 0.358,
+    "f1": 0.36,
     "tp": 220,
-    "fp": 714,
+    "fp": 708,
     "fn": 74,
     "base_rate": 0.049,
-    "flag_rate": 0.156
+    "flag_rate": 0.155
   },
   "red_flags_vs_all_5_experts_said_0": {
     "precision": 0.145,
     "recall": 0.86,
-    "f1": 0.247,
+    "f1": 0.249,
     "tp": 135,
-    "fp": 799,
+    "fp": 793,
     "fn": 22,
     "base_rate": 0.026,
-    "flag_rate": 0.156
+    "flag_rate": 0.155
   },
   "red_or_amber_vs_any_expert_docked": {
     "precision": 0.424,
-    "recall": 0.608,
+    "recall": 0.607,
     "f1": 0.499,
-    "tp": 692,
-    "fp": 942,
-    "fn": 447,
+    "tp": 691,
+    "fp": 940,
+    "fn": 448,
     "base_rate": 0.191,
-    "flag_rate": 0.274
+    "flag_rate": 0.273
   },
   "auc_mean_below_1": 0.829,
   "pearson_phone_score": 0.377,
-  "pearson_sentence_score": 0.549,
-  "seconds": 38.1
+  "pearson_sentence_score": 0.552,
+  "seconds": 32.4
 }

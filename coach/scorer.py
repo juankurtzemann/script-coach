@@ -97,6 +97,8 @@ FUNCTION_WORDS = {
     "he", "she", "her", "his", "him", "some", "just",
 }
 SYLLABIC = {"N", "L", "M"}
+STOPS = {"P", "B", "T", "D", "K", "G"}
+HOMORGANIC_STOP = {"N": "T", "M": "P", "NG": "K"}  # 'prince' /nts/, 'warmth' /mpθ/
 
 
 def weaken(script: Script) -> list[str]:
@@ -109,7 +111,10 @@ def weaken(script: Script) -> list[str]:
 
 
 def score_phones(
-    rec: Recognizer, log_probs: np.ndarray, expected: list[str]
+    rec: Recognizer,
+    log_probs: np.ndarray,
+    expected: list[str],
+    word_final: set[int] | None = None,
 ) -> tuple[list[PhoneResult], dict[int, list[str]], list[str]]:
     """Core detector shared by the app and the evaluation.
 
@@ -121,6 +126,7 @@ def score_phones(
     steps = align(expected, heard_phones, lambda e, h: phone_matches(rec, e, h))
     aligned: list[AlignedPhone] | None = rec.force_align(log_probs, expected)
 
+    word_final = word_final or set()
     threshold = flag_threshold(rec.model_id)
     amber = accent_pairs(rec.model_id)
     results: list[PhoneResult] = []
@@ -131,7 +137,10 @@ def score_phones(
             x = heard_phones[st.hyp]
             neighbours = {rec.fold(expected[j]) for j in (next_exp - 1, next_exp)
                           if 0 <= j < len(expected)}
-            if x not in neighbours:  # a doubled neighbour is just linking: 'simple_app'
+            prev = rec.fold(expected[next_exp - 1]) if next_exp > 0 else ""
+            linking = x in neighbours  # a doubled neighbour: 'simple_app'
+            bridge = HOMORGANIC_STOP.get(prev) == x  # natural stop: 'confidence' /-nts/
+            if not linking and not bridge:
                 inserted.setdefault(next_exp, []).append(x)
             continue
         i = st.exp
@@ -148,9 +157,16 @@ def score_phones(
             op = "ok"  # syllabic consonant: 'students' /ˈstudn̩ts/, 'simple'
         if op == "sub" and p == "IH" and nxt == "NG" and heard_phones[st.hyp] in {"IY", "EY", "AE", "EH"}:
             op = "ok"  # the vowel in 'think', 'sing' is raised before /ŋ/ in American English
-        heard_p = heard_phones[st.hyp] if op == "sub" else None
+        if op == "del" and nxt and rec.fold(expected[i]) == rec.fold(expected[i + 1]):
+            op = "ok"  # same sound twice across a word boundary is said once: 'students_speak'
+        final_stop = i in word_final and p in STOPS
+        if op == "sub" and final_stop and heard_phones[st.hyp] in STOPS:
+            op = "accent"  # word-final stops are often unreleased; the recognizer mixes them up
+        heard_p = heard_phones[st.hyp] if op in {"sub", "accent"} else None
         score = 0.5 * conf + (0.5 if op == "ok" else 0.0)
-        if score >= threshold:
+        if op == "accent":
+            status = "accent"
+        elif score >= threshold:
             status = "ok"
         else:
             status = {"ok": "unclear", "sub": "wrong", "del": "missing"}[op]
@@ -181,7 +197,11 @@ def assess(rec: Recognizer, text: str, audio: np.ndarray) -> dict:
         return {"error": "Type the sentence you are going to say."}
     expected = weaken(script)
     log_probs = rec.log_probs(audio)
-    phones, inserted, heard = score_phones(rec, log_probs, expected)
+    ends, k = set(), 0
+    for w in script.words:
+        k += len(w.phones)
+        ends.add(k - 1)
+    phones, inserted, heard = score_phones(rec, log_probs, expected, ends)
 
     words: list[WordResult] = []
     k = 0
@@ -209,8 +229,104 @@ def assess(rec: Recognizer, text: str, audio: np.ndarray) -> dict:
         "phones_total": len(phones),
         "phones_ok": n_ok,
         "words": word_dicts,
+        "practice": practice_queue(word_dicts),
         "accent": fingerprint(word_dicts),
         "heard": " ".join(ipa(p) for p in heard),
         "duration": round(len(audio) / 16_000, 2),
         "model": rec.model_id,
+    }
+
+
+# --------------------------------------------------------------------------
+# Practice mode: after the sentence, drill each red word on its own.
+# --------------------------------------------------------------------------
+
+RED = {"wrong", "missing", "unclear"}
+WORD_PAD_SECONDS = 0.5  # silence around a lone word gives the recognizer context
+
+
+def problem_text(p: dict) -> str:
+    """One plain-English line for a red or amber sound."""
+    target = f"/{p['ipa']}/"
+    if p["status"] == "missing":
+        return f"The {target} sound was missing."
+    if p["status"] == "unclear":
+        return f"The {target} sound was not clear."
+    return f"Your {target} sounded like /{p['heard_ipa']}/."
+
+
+def practice_queue(words: list[dict]) -> list[dict]:
+    """Every red word, in reading order, with the sounds to work on."""
+    queue = []
+    for i, w in enumerate(words):
+        if w["level"] != "error":
+            continue
+        focus = [k for k, p in enumerate(w["phones"]) if p["status"] in RED]
+        problems = [
+            {"index": k, "ipa": w["phones"][k]["ipa"], "heard_ipa": w["phones"][k]["heard_ipa"],
+             "status": w["phones"][k]["status"], "text": problem_text(w["phones"][k]),
+             "tip": w["phones"][k]["tip"], "example": w["phones"][k]["example"]}
+            for k in focus
+        ]
+        if w["extra"]:
+            problems.append({"index": None, "ipa": "".join(w["extra"]), "heard_ipa": None,
+                             "status": "extra", "text": f"You added an extra /{''.join(w['extra'])}/ sound.",
+                             "tip": "Start the word directly on its first sound, no vowel before it.",
+                             "example": ""})
+        queue.append({
+            "word_index": i,
+            "text": w["text"],
+            "ipa": "/" + "".join(p["ipa"] for p in w["phones"]) + "/",
+            "focus": focus,
+            "extra": bool(w["extra"]),
+            "problems": problems,
+        })
+    return queue
+
+
+def practice_word(
+    rec: Recognizer, word: str, audio: np.ndarray, focus: list[int] | None, had_extra: bool
+) -> dict:
+    """Judge one practice attempt of a single word.
+
+    Only the sounds that were wrong in the sentence (``focus``) decide the
+    result, so a new, unrelated slip does not block progress: that is what
+    makes the drill actionable. With no focus given the whole word is judged.
+    """
+    pad = np.zeros(int(WORD_PAD_SECONDS * 16_000), dtype=np.float32)
+    result = assess(rec, word, np.concatenate([pad, audio, pad]))
+    w = result["words"][0]
+    for key in ("start", "end"):  # timestamps back on the unpadded recording
+        if w[key] is not None:
+            w[key] = max(0.0, round(w[key] - WORD_PAD_SECONDS, 2))
+
+    phones = w["phones"]
+    if focus is None:
+        judged = [k for k in range(len(phones))]
+        extra_counts = True
+    else:
+        judged = [k for k in focus if 0 <= k < len(phones)]
+        extra_counts = had_extra
+        if had_extra and phones and 0 not in judged:
+            judged.insert(0, 0)  # an extra vowel can also be heard as a wrong first sound
+    still_red = [k for k in judged if phones[k]["status"] in RED]
+    extra_left = extra_counts and bool(w["extra"])
+    passed = not still_red and not extra_left
+    perfect = passed and all(phones[k]["status"] == "ok" for k in judged)
+
+    if perfect:
+        message = "Perfect! That sound is clear now."
+    elif passed:
+        message = "Good! Clear enough. A touch of accent is left, and that's fine."
+    elif still_red:
+        message = problem_text(phones[still_red[0]]) + " " + phones[still_red[0]]["tip"]
+    else:
+        message = f"You added an extra /{''.join(w['extra'])}/ sound. Start directly on the first sound."
+    return {
+        "passed": passed,
+        "perfect": perfect,
+        "message": message,
+        "word": w,
+        "focus_status": [{"index": k, "ipa": phones[k]["ipa"], "status": phones[k]["status"],
+                          "heard_ipa": phones[k]["heard_ipa"]} for k in judged],
     }

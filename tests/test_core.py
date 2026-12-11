@@ -152,3 +152,28 @@ def test_fingerprint_ranks_spanish_like_errors():
     fp = fingerprint(words)
     assert fp[0]["count"] == 2 and "th" in fp[0]["pattern"]
     assert any("before s" in p["pattern"] for p in fp)
+
+
+# --- practice queue (word-by-word drill) ---------------------------------------
+
+from coach.scorer import practice_queue
+
+
+def _ph(ipa, status="ok", heard=None):
+    return {"ipa": ipa, "status": status, "heard_ipa": heard, "tip": "tip", "example": "ex"}
+
+
+def test_practice_queue_only_red_words_in_order():
+    words = [
+        {"text": "I", "level": "ok", "extra": [], "phones": [_ph("aɪ")]},
+        {"text": "think", "level": "error", "extra": [],
+         "phones": [_ph("θ", "wrong", "t"), _ph("ɪ"), _ph("ŋ"), _ph("k")]},
+        {"text": "this", "level": "accent", "extra": [], "phones": [_ph("ð", "accent", "d"), _ph("ɪ"), _ph("s")]},
+        {"text": "students", "level": "error", "extra": ["ɛ"], "phones": [_ph("s"), _ph("t")]},
+    ]
+    q = practice_queue(words)
+    assert [x["text"] for x in q] == ["think", "students"]
+    assert q[0]["focus"] == [0] and q[0]["ipa"] == "/θɪŋk/"
+    assert q[0]["problems"][0]["text"] == "Your /θ/ sounded like /t/."
+    assert q[1]["focus"] == [] and q[1]["extra"] is True
+    assert q[1]["problems"][0]["status"] == "extra"

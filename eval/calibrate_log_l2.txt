@@ -1,37 +1,37 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 5908.51it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 75688.84it/s]
-  100/600 sentences, 11s
-  200/600 sentences, 22s
-  300/600 sentences, 32s
-  400/600 sentences, 43s
-  500/600 sentences, 54s
-  600/600 sentences, 65s
-flag_below=0.02  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.04  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.06  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.08  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.10  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.12  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.14  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.16  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.18  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.20  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.22  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.24  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.26  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.28  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.30  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.32  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.34  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.36  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.38  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.40  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.42  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.44  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.46  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.48  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
-flag_below=0.50  precision=0.164 recall=0.819 flags=0.266 F0.5=0.195
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 6283.60it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 75766.23it/s]
+  100/600 sentences, 12s
+  200/600 sentences, 24s
+  300/600 sentences, 34s
+  400/600 sentences, 44s
+  500/600 sentences, 55s
+  600/600 sentences, 67s
+flag_below=0.02  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.04  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.06  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.08  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.10  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.12  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.14  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.16  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.18  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.20  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.22  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.24  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.26  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.28  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.30  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.32  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.34  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.36  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.38  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.40  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.42  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.44  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.46  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.48  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
+flag_below=0.50  precision=0.165 recall=0.819 flags=0.265 F0.5=0.196
 flag_below=0.52  precision=0.163 recall=0.819 flags=0.268 F0.5=0.194
 flag_below=0.54  precision=0.163 recall=0.819 flags=0.268 F0.5=0.194
 flag_below=0.56  precision=0.163 recall=0.819 flags=0.268 F0.5=0.194

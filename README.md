@@ -32,13 +32,25 @@ presentation you don't need a course. You need feedback on **your own script**.
 2. **Read it out loud.** One click to record, one to stop.
 3. **See every sound.** Each word shows its phonemes in IPA; wrong, missing or extra sounds are
    red, accented-but-understandable ones are amber.
-4. **Fix it.** Tap a word:
+4. **See your score**, then **fix it word by word, Duolingo style.** Every red word becomes a
+   card: the word, the one sound that went wrong ("Your /θ/ sounded like /t/") and a tip.
    - 🔊 **Hear it right** (speech synthesis, slowed down)
    - ▶ **Hear my version** (your own audio for that word, cut by timestamps)
-   - 🎙 **Practice this word**: say it again inside its short phrase ("I think this") until it turns green ✅
+   - 🎙 **Say just that word** until the sound is fixed ✅, then the next word. You never have to
+     re-read the whole sentence, so a new slip somewhere else can't block you.
 5. Each error comes with a one-line, plain-English tip ("Tongue between your teeth, blow air. Not 't'").
 6. **Accent fingerprint:** your errors grouped into known first-language transfer patterns, so
    you fix the pattern, not 20 separate words. (We name patterns; we do not guess nationality.)
+
+## Practice mode (word by word)
+
+`/api/assess` returns `practice[]`: every red word in reading order, with the indices of the
+sounds that failed (`focus`) and one ready-to-show line per problem. Each attempt goes to
+`/api/practice` with just that word. Only the focus sounds decide the result, and the audio is
+padded with 0.5 s of silence because a lone word gives the recognizer little context.
+
+Checked with synthetic voices (Samantha, Daniel, Karen): the word said right passes 14 of 15
+times. The typical mistake ("tink", "tree", "estudents") is blocked 10 of 12 times.
 
 ## Privacy
 
@@ -97,7 +109,9 @@ your voice ──► 16 kHz WAV (encoded in the browser)            │
   - weak forms of function words ("can" → /kən/, "to" → /tə/);
   - syllabic n / l / m ("students" /ˈstudn̩ts/, "simple");
   - the American flap, T ≈ D ("better", "city");
-  - the raised vowel before /ŋ/ ("think", "sing"); linking sounds ("simple_app").
+  - the raised vowel before /ŋ/ ("think", "sing"); linking sounds ("simple_app",
+    "students_speak"); the natural /t/ in "confidence" /-nts/;
+  - word-final stops heard as another stop are amber, not red (they are often unreleased).
 - **Red vs amber, learned from experts:** speechocean762 experts score each sound 2 (right),
   1 (accented) or 0 (wrong). On the **train** split we find which substitutions experts almost
   never call wrong (< 15% of the time, seen ≥ 5 times, e.g. /ð/→/d/, /z/→/s/) and show those in
@@ -117,12 +131,12 @@ dataset's canonical phonemes, and compare our flags with the experts' verdict
 |---|---|
 | **Recall**: share of expert-flagged errors (mean score < 1) we mark red | **74.8%** |
 | **Recall** on sounds **all 5 experts** scored 0 | **86.0%** |
-| **Precision** of red flags (experts agree it's wrong) | **23.6%**, base rate 4.9% → **4.8× chance** |
-| Red or amber vs. "at least one expert docked points" | precision 42.4% (base rate 19.1%), recall 60.8% |
+| **Precision** of red flags (experts agree it's wrong) | **23.7%**, base rate 4.9% → **4.8× chance** |
+| Red or amber vs. "at least one expert docked points" | precision 42.4% (base rate 19.1%), recall 60.7% |
 | AUC, our score ranks wrong vs. right sounds | **0.83** |
 | Pearson correlation with experts' sentence accuracy | **0.55** |
 | Pearson correlation with experts' phoneme score | 0.38 |
-| Speed | 300 sentences in 38 s on a laptop CPU (≈0.13 s each) |
+| Speed | 300 sentences in 32 s on a laptop CPU (≈0.11 s each) |
 
 Model: `mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme`. Full numbers: [`eval/results.json`](eval/results.json).
 Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_log_l2.txt`](eval/calibrate_log_l2.txt)).
@@ -131,7 +145,7 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 
 | Recognizer | Recall | Recall (all 5 agree) | Red precision | Sentence r | Phoneme r |
 |---|---|---|---|---|---|
-| **L2-ARCTIC XLSR-53 (non-native speech), default** | **74.8%** | **86.0%** | **23.6%** | **0.55** | **0.38** |
+| **L2-ARCTIC XLSR-53 (non-native speech), default** | **74.8%** | **86.0%** | **23.7%** | **0.55** | **0.38** |
 | TIMIT wav2vec2-base (native speech) | 61.6% | 71.3% | 21.7% | 0.52 | 0.34 |
 
 ([`eval/results_wav2vec2-base-timit-phoneme-arpa-39.json`](eval/results_wav2vec2-base-timit-phoneme-arpa-39.json))
@@ -149,8 +163,9 @@ Threshold and accent pairs learned on 600 **train** sentences ([`eval/calibrate_
 - **Still too many red flags.** Recall is good; precision is about 1 in 4. Part of that is
   by design (we flag sounds experts call "accented"), part is recognizer noise. Next: fine-tune
   on speechocean762 train + L2-ARCTIC, per-phoneme thresholds.
-- **Very short recordings** (a single word) give the recognizer little context; that's why
-  the drill uses the word inside its short phrase.
+- **Single words** give the recognizer little context. The drill pads them with silence and
+  judges only the sound being practiced. The 14 of 15 figure comes from synthetic voices, not
+  real students.
 - **Benchmark bias.** speechocean762 speakers are mostly Mandarin L1, including children.
   We have not measured Spanish, Hindi or Portuguese speakers yet.
 - **Accent fingerprint** uses textbook L1-transfer patterns; it is not a validated L1 classifier.
@@ -181,7 +196,7 @@ coach/
   audio.py        any recording → 16 kHz mono float32
   calibration.json  per model: threshold + accent pairs learned on the train split
 app/
-  server.py       FastAPI: /api/assess, /api/benchmark, /api/health
+  server.py       FastAPI: /api/assess, /api/practice, /api/benchmark, /api/health
   static/         single-page UI (recording, WAV encoding, drill mode)
 eval/
   calibrate.py          tune threshold + learn accent pairs on speechocean762 train

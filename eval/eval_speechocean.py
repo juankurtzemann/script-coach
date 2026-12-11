@@ -76,11 +76,12 @@ def collect(rec: Recognizer, table, rows: list[int]) -> Collected:
     for k, i in enumerate(rows):
         row = table.slice(i, 1).to_pylist()[0]
         audio = load_audio(row["audio"]["bytes"])
-        expected, truth = [], []
+        expected, truth, ends = [], [], set()
         for w in row["words"]:
             expected += with_dictionary_stress(w["text"], w["phones"])
             truth += w["phones-accuracy"]
-        results, _, _ = score_phones(rec, rec.log_probs(audio), expected)
+            ends.add(len(expected) - 1)
+        results, _, _ = score_phones(rec, rec.log_probs(audio), expected, ends)
         human += truth
         ours += [r.score for r in results]
         status += [r.status for r in results]
