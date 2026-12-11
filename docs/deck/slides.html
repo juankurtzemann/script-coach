@@ -68,6 +68,14 @@
   .status span { display: inline-flex; align-items: center; gap: 8px; background: var(--sc-paper); border-radius: 999px; padding: 6px 14px; font-size: 18px; font-weight: 600; color: var(--sc-ink-2); }
   .status span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sc-faint); }
   .status span.live::before { background: var(--sc-sun); box-shadow: 0 0 0 4px rgba(255, 204, 0, .25); }
+  .bar { margin-bottom: 26px; }
+  .bar .bl { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; font-weight: 600; color: var(--sc-ink-2); margin-bottom: 10px; }
+  .bar .bl b { font-size: 30px; color: var(--sc-ink-2); letter-spacing: -.02em; }
+  .bar .track { height: 22px; border-radius: 999px; background: var(--sc-soft); overflow: hidden; }
+  .bar .track i { display: block; height: 100%; border-radius: 999px; background: var(--sc-soft-2); }
+  .bar.us .bl, .bar.us .bl b { color: var(--sc-ink); }
+  .bar.us .track i { background: var(--sc-orb); }
+  .gain { display: inline-block; margin: 4px 0 0; background: var(--sc-clear-bg); color: var(--sc-clear); border-radius: 999px; padding: 8px 18px; font-size: 21px; font-weight: 700; }
 </style>
 </head>
 <body class="sc-body">
@@ -151,11 +159,21 @@
 <!-- 6 · measured -->
 <section class="slide">
   <div class="top"><span class="sc-wordmark">script coach</span><span class="num">measured against human experts</span></div>
-  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; margin-top:-30px">
-    <div class="stat-hero xl" id="headline">3 of 4</div>
-    <h1 style="font-size:54px; margin-top:26px; max-width:none">real mistakes caught, checked against 5 experts.</h1>
-    <p class="hint">speechocean762 test set: 300 sentences, each scored by 5 experts.</p>
+  <div class="row" style="flex:1; align-items:center; gap:64px; margin-top:-24px">
+    <div style="width:560px">
+      <div class="stat-hero xl" id="headline">86%</div>
+      <h1 style="font-size:50px; margin-top:20px; margin-bottom:8px">of clear mistakes caught.</h1>
+      <p class="sub">when all 5 human experts agree it's wrong.</p>
+      <p class="sub" style="margin-top:22px; color:var(--sc-ink)">3 in 4 of all mistakes.</p>
+    </div>
+    <div class="grow">
+      <p class="label" style="margin-bottom:22px">clear mistakes caught</p>
+      <div class="bar"><div class="bl"><span>generic speech model</span><b>71%</b></div><div class="track"><i style="width:71%"></i></div></div>
+      <div class="bar us"><div class="bl"><span>trained on non-native speakers</span><b>86%</b></div><div class="track"><i style="width:86%"></i></div></div>
+      <p class="gain">+15 points from training</p>
+    </div>
   </div>
+  <div class="foot"><span>tested on 300 real sentences from non-native speakers · 5,974 sounds · each scored by 5 human experts</span><span></span></div>
 </section>
 
 <!-- 7 · why us -->
