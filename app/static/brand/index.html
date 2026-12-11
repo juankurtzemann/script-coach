@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>script coach · brand</title>
+  <link rel="icon" href="/static/brand/mark.svg">
+  <link rel="stylesheet" href="/static/brand/brand.css">
+  <style>
+    .board { max-width: 1080px; margin: 0 auto; padding: 0 28px 120px; }
+    .sec { padding-top: 120px; }
+    .sec-head { margin-bottom: 40px; max-width: 560px; }
+    .sec-head .sc-hint { margin-top: 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .grid { display: grid; gap: 12px; }
+    .g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .g4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .cap { font-size: 13px; font-weight: 600; color: var(--sc-muted); }
+    .mono { font-family: var(--sc-mono); font-size: 13px; color: var(--sc-muted); }
+
+    /* hero */
+    .hero { min-height: calc(100vh - 90px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; }
+    .hero .sc-orb { --size: 200px; margin-bottom: 56px; }
+    .hero .sc-h1 { margin-bottom: 16px; }
+    .hero .sc-lead { color: var(--sc-ink-2); font-weight: 500; margin-bottom: 36px; }
+
+    /* color */
+    .ratio { display: flex; height: 56px; border-radius: 20px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 0 0 1px var(--sc-line) inset; }
+    .ratio div { display: flex; align-items: center; padding: 0 16px; font-size: 13px; font-weight: 700; }
+    .sw { border-radius: 20px; overflow: hidden; background: var(--sc-soft); }
+    .sw .c { height: 92px; box-shadow: 0 -1px 0 var(--sc-line) inset; }
+    .sw .m { padding: 14px 16px 16px; }
+    .sw b { display: block; font-size: 15px; }
+    .sw p { margin: 4px 0 0; font-size: 13px; color: var(--sc-ink-2); line-height: 1.35; }
+    .group-label { margin: 36px 0 12px; }
+
+    /* type */
+    .spec { display: grid; grid-template-columns: 150px 1fr; gap: 8px 28px; align-items: baseline; }
+    .spec > div:nth-child(odd) { padding-top: 6px; }
+    .spec > div:nth-child(even) { padding: 14px 0; border-bottom: 1px solid var(--sc-line); }
+
+    /* space + shape */
+    .bars { display: grid; gap: 10px; }
+    .bar { display: grid; grid-template-columns: 70px 1fr; gap: 16px; align-items: center; }
+    .bar span { height: 14px; background: var(--sc-sun); border-radius: 4px; }
+    .radii .tile { height: 110px; background: var(--sc-soft); display: grid; place-items: end start; padding: 14px; }
+
+    /* orb states */
+    .stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .stage > div { background: var(--sc-paper); border: 1px solid var(--sc-line); border-radius: 28px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+    .stage .sc-orb { --size: 120px; }
+
+    /* screens */
+    .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .frame { border: 1px solid var(--sc-line); border-radius: 28px; overflow: hidden; height: 300px; position: relative; background: #fff; }
+    .frame .inner { width: 760px; height: 720px; transform: scale(.42); transform-origin: top left; position: absolute; left: 50%; margin-left: -160px; top: 0; }
+    .frame .inner .sc-screen { min-height: 720px; padding-bottom: 0; }
+    .frame-cap { margin-top: 12px; }
+    .anat { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+
+    /* voice */
+    .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 20px; overflow: hidden; background: var(--sc-soft); }
+    .voice > div { padding: 16px 20px; border-bottom: 1px solid var(--sc-paper); font-size: 15px; }
+    .voice .h { font-size: 13px; font-weight: 700; color: var(--sc-muted); }
+    .voice .yes { font-weight: 600; }
+    .voice .no { color: var(--sc-muted); text-decoration: line-through; text-decoration-color: rgba(217, 48, 54, .5); }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .rules .sc-card b { display: block; font-size: 17px; margin-bottom: 4px; }
+    .rules .sc-card p { margin: 0; font-size: 14px; color: var(--sc-ink-2); }
+
+    code { font-family: var(--sc-mono); font-size: 14px; background: var(--sc-soft); padding: 2px 8px; border-radius: 8px; }
+    @media (max-width: 640px) { .spec { grid-template-columns: 1fr; } .voice { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="sc-body">
+  <header class="sc-topbar">
+    <span class="sc-wordmark">script coach</span>
+    <span class="sc-pill">brand v1</span>
+  </header>
+
+  <div class="board">
+    <!-- hero -->
+    <section class="hero sc-enter">
+      <button class="sc-orb" id="hero-orb" aria-label="the orb"></button>
+      <h1 class="sc-h1">script coach</h1>
+      <p class="sc-lead">a calm voice coach for the words you're about to say.</p>
+      <div class="row" style="justify-content:center">
+        <span class="sc-chip">white first</span>
+        <span class="sc-chip">one thing per screen</span>
+        <span class="sc-chip is-on">yellow is your voice</span>
+      </div>
+    </section>
+
+    <!-- 01 color -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">01 · color</p>
+        <h2 class="sc-h2">mostly white. one warm voice.</h2>
+        <p class="sc-hint">yellow means "your voice" or "the next step". red, amber and green only ever describe a sound.</p>
+      </div>
+      <div class="ratio">
+        <div style="flex:90;background:#fff">paper 90%</div>
+        <div style="flex:8;background:var(--sc-soft);color:var(--sc-ink-2)">ink + soft 8%</div>
+        <div style="flex:2.6;background:var(--sc-sun);justify-content:center">2%</div>
+      </div>
+      <p class="cap">rough share of any screen</p>
+
+      <p class="cap group-label">neutrals</p>
+      <div class="grid g4">
+        <div class="sw"><div class="c" style="background:var(--sc-paper)"></div><div class="m"><b>paper</b><span class="mono">#ffffff</span><p>the background, always</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-ink)"></div><div class="m"><b>ink</b><span class="mono">#12131f</span><p>text, icons, "recording" state</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-muted)"></div><div class="m"><b>muted</b><span class="mono">#6f7480</span><p>labels and hints</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-soft)"></div><div class="m"><b>soft</b><span class="mono">#f4f4f3</span><p>inputs, chips, cards, round buttons</p></div></div>
+      </div>
+
+      <p class="cap group-label">brand</p>
+      <div class="grid g4">
+        <div class="sw"><div class="c" style="background:var(--sc-orb)"></div><div class="m"><b>orb</b><span class="mono">#ffe680 → #ffb800</span><p>the voice. one per screen</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-sun)"></div><div class="m"><b>sun</b><span class="mono">#ffcc00</span><p>the one main button</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-sun-deep)"></div><div class="m"><b>sun deep</b><span class="mono">#ffb800</span><p>hover and press</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-sun-light)"></div><div class="m"><b>sun light</b><span class="mono">#ffe680</span><p>orb highlight only</p></div></div>
+      </div>
+
+      <p class="cap group-label">sound status · feedback only</p>
+      <div class="grid g3">
+        <div class="sw"><div class="c" style="background:var(--sc-fix-bg);display:grid;place-items:center"><span class="sc-ph is-fix">θ</span></div><div class="m"><b style="color:var(--sc-fix)">fix</b><span class="mono">#d93036 on #ffecec</span><p>wrong, missing or unclear sound</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-polish-bg);display:grid;place-items:center"><span class="sc-ph is-polish">ɪ</span></div><div class="m"><b style="color:var(--sc-polish)">polish</b><span class="mono">#b45f00 on #fff3d6</span><p>accent, still understandable</p></div></div>
+        <div class="sw"><div class="c" style="background:var(--sc-clear-bg);display:grid;place-items:center"><span class="sc-ph is-clear">ŋ</span></div><div class="m"><b style="color:var(--sc-clear)">clear</b><span class="mono">#0b7a3c on #e6f7ed</span><p>after a fix. fine words stay plain ink</p></div></div>
+      </div>
+    </section>
+
+    <!-- 02 type -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">02 · type</p>
+        <h2 class="sc-h2">dm sans, lowercase, tight.</h2>
+        <p class="sc-hint">geometric and friendly, like calmi. dm mono only for sounds (ipa). user text keeps its own case.</p>
+      </div>
+      <div class="spec">
+        <div class="cap">hero · 64–112 / 700</div><div class="sc-hero">think</div>
+        <div class="cap">h1 · 40–64 / 700</div><div class="sc-h1" style="margin:0">what are you about to say?</div>
+        <div class="cap">read · 24–32 / 600</div><div class="sc-read">I think this app can help three thousand students.</div>
+        <div class="cap">h2 · 30 / 700</div><div class="sc-h2">2 words to fix</div>
+        <div class="cap">lead · 22 / 600</div><div class="sc-lead">you said <span class="sc-ipa">/t/</span>, not <span class="sc-ipa">/θ/</span></div>
+        <div class="cap">body · 17 / 500</div><div style="font-size:17px">tongue between your teeth, then blow air.</div>
+        <div class="cap">hint · 15 / 500</div><div class="sc-hint">tap the circle and read it out loud</div>
+        <div class="cap">label · 13 / 600</div><div class="sc-status" style="margin:0">step 2 of 3 · your turn</div>
+        <div class="cap">ipa · dm mono 22</div><div><span class="sc-ph">θ</span> <span class="sc-ph">ɪ</span> <span class="sc-ph">ŋ</span> <span class="sc-ph">k</span></div>
+      </div>
+    </section>
+
+    <!-- 03 space + shape -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">03 · space and shape</p>
+        <h2 class="sc-h2">air first. round everything.</h2>
+        <p class="sc-hint">4-pt grid. 48+ between groups, 24 inside a group. text never wider than 640. content sits in the vertical center.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px">
+        <div class="bars">
+          <div class="bar"><span class="mono" style="height:auto;background:none">4</span><span style="width:4px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">8</span><span style="width:8px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">12</span><span style="width:12px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">16</span><span style="width:16px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">24</span><span style="width:24px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">32</span><span style="width:32px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">48</span><span style="width:48px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">64</span><span style="width:64px"></span></div>
+          <div class="bar"><span class="mono" style="height:auto;background:none">96</span><span style="width:96px"></span></div>
+        </div>
+        <div class="grid radii" style="grid-template-columns:repeat(2,1fr)">
+          <div class="tile" style="border-radius:12px"><span class="cap">12 · sound chip</span></div>
+          <div class="tile" style="border-radius:20px"><span class="cap">20 · card</span></div>
+          <div class="tile" style="border-radius:28px"><span class="cap">28 · input, frame</span></div>
+          <div class="tile" style="border-radius:999px;place-items:center"><span class="cap">pill · buttons</span></div>
+        </div>
+      </div>
+      <p class="sc-hint" style="margin-top:28px">no gray shadows, no borders on cards. depth comes from soft fills and the yellow glow under yellow things.</p>
+    </section>
+
+    <!-- 04 orb -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">04 · the orb</p>
+        <h2 class="sc-h2">the voice you can see.</h2>
+        <p class="sc-hint">the logo and the main interface are the same circle. it breathes when idle, follows your mic while you talk, and swirls while it checks.</p>
+      </div>
+      <div class="stage">
+        <div><button class="sc-orb" aria-label="idle"></button><span class="cap">idle · your turn</span></div>
+        <div><button class="sc-orb is-live" id="live-orb" aria-label="listening"></button><span class="cap">.is-live · listening…</span></div>
+        <div><button class="sc-orb is-thinking" aria-label="thinking"></button><span class="cap">.is-thinking · checking each sound</span></div>
+      </div>
+      <div class="row" style="margin-top:28px;gap:28px">
+        <span class="sc-wordmark">script coach</span>
+        <img src="/static/brand/mark.svg" width="48" height="48" alt="mark">
+        <span class="cap">wordmark + mark · favicon: <code>/static/brand/mark.svg</code></span>
+      </div>
+    </section>
+
+    <!-- 05 components -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">05 · components</p>
+        <h2 class="sc-h2">few parts, used the same way.</h2>
+      </div>
+
+      <p class="cap group-label">buttons · one yellow per screen, one gray next to it at most</p>
+      <div class="row">
+        <button class="sc-btn">fix "think"</button>
+        <button class="sc-btn sc-ghost">read again</button>
+        <span class="sc-pill"><svg class="sc-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>on-device</span>
+        <button class="sc-chip is-on">pitch</button>
+        <button class="sc-chip">interview</button>
+        <button class="sc-chip">class</button>
+      </div>
+
+      <p class="cap group-label">round controls · secondary, main, recording</p>
+      <div class="row" style="gap:28px;align-items:flex-start">
+        <span class="sc-ctl-label"><button class="sc-ctl"><svg class="sc-icon" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>hear it</span>
+        <span class="sc-ctl-label"><button class="sc-ctl sc-main"><svg class="sc-icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>try it</span>
+        <span class="sc-ctl-label"><button class="sc-ctl sc-main is-on"><svg class="sc-icon" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5" fill="currentColor" stroke="none"/></svg></button>stop</span>
+        <span class="sc-ctl-label"><button class="sc-ctl"><svg class="sc-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>yours</span>
+      </div>
+
+      <p class="cap group-label">input</p>
+      <div class="sc-field" style="max-width:640px"><textarea rows="2" placeholder="paste your pitch, an interview answer or your class talk"></textarea></div>
+
+      <p class="cap group-label">feedback · only problem words get color</p>
+      <div class="row" style="gap:40px;align-items:center">
+        <div class="sc-score">86</div>
+        <div class="sc-score is-clear">97</div>
+        <p class="sc-read" style="max-width:520px;line-height:1.7">I <span class="sc-word is-fix">think</span> this app can help <span class="sc-word is-clear">three</span> thousand <span class="sc-word is-polish">students</span> speak with confidence.</p>
+      </div>
+      <div class="row" style="margin-top:24px">
+        <span class="sc-ph is-polish">+e</span><span class="sc-ph">s</span><span class="sc-ph">t</span><span class="sc-ph">u</span><span class="sc-ph">d</span><span class="sc-ph">n̩</span><span class="sc-ph">t</span><span class="sc-ph">s</span>
+        <span style="width:24px"></span>
+        <span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot is-clear"></span><span class="cap">tries</span>
+        <span style="width:24px"></span>
+        <span class="sc-toast">allow the microphone to practice</span>
+      </div>
+    </section>
+
+    <!-- 06 screens -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">06 · one screen, one thing</p>
+        <h2 class="sc-h2">label, one big thing, one action.</h2>
+        <p class="sc-hint">every screen has at most 3 layers. if something needs a paragraph, it goes in a sheet behind a pill, not on the screen.</p>
+      </div>
+      <div class="frames">
+        <div>
+          <div class="frame"><div class="inner"><div class="sc-screen">
+            <p class="sc-status">step 1 of 3</p>
+            <h1 class="sc-h1">what are you<br>about to say?</h1>
+            <div class="sc-field" style="width:100%;text-align:left"><textarea rows="2">I think this app can help three thousand students speak with confidence.</textarea></div>
+            <div class="row" style="margin:18px 0 40px;justify-content:center"><span class="sc-chip is-on">pitch</span><span class="sc-chip">interview</span><span class="sc-chip">class</span></div>
+            <button class="sc-btn">next</button>
+          </div></div></div>
+          <p class="cap frame-cap">write</p>
+        </div>
+        <div>
+          <div class="frame"><div class="inner"><div class="sc-screen">
+            <p class="sc-status">listening…</p>
+            <p class="sc-read" style="margin-bottom:40px">I think this app can help three thousand students speak with confidence.</p>
+            <button class="sc-orb is-live" style="margin-bottom:56px"></button>
+            <div class="row" style="gap:26px"><span class="sc-ctl"></span><span class="sc-ctl sc-main is-on"></span><span class="sc-ctl"></span></div>
+          </div></div></div>
+          <p class="cap frame-cap">read</p>
+        </div>
+        <div>
+          <div class="frame"><div class="inner"><div class="sc-screen">
+            <p class="sc-status">fix · 1 of 2</p>
+            <div class="sc-hero" style="margin-bottom:20px">think</div>
+            <div class="row" style="justify-content:center;margin-bottom:26px"><span class="sc-ph is-fix">θ</span><span class="sc-ph">ɪ</span><span class="sc-ph">ŋ</span><span class="sc-ph">k</span></div>
+            <p class="sc-lead" style="margin-bottom:6px">you said <span class="sc-ipa">/t/</span>, not <span class="sc-ipa">/θ/</span></p>
+            <p class="sc-hint" style="margin-bottom:36px">tongue between your teeth, then blow air.</p>
+            <div class="row" style="gap:26px"><span class="sc-ctl"></span><span class="sc-ctl sc-main"></span><span class="sc-ctl"></span></div>
+          </div></div></div>
+          <p class="cap frame-cap">fix one word</p>
+        </div>
+      </div>
+      <div class="anat">
+        <span class="sc-chip">status · 13 muted</span>
+        <span class="sc-chip">hero · one thing</span>
+        <span class="sc-chip">action · one yellow</span>
+      </div>
+    </section>
+
+    <!-- 07 voice -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">07 · voice</p>
+        <h2 class="sc-h2">a calm friend, not a robot.</h2>
+        <p class="sc-hint">short, lowercase, specific. say what happened and what to do. nothing else.</p>
+      </div>
+      <div class="voice">
+        <div class="h">say</div><div class="h">not</div>
+        <div class="yes">your turn</div><div class="no">Click the button below to start recording your voice! 🎙️</div>
+        <div class="yes">you said /t/, not /θ/</div><div class="no">Our AI detected a mispronunciation of the phoneme /θ/.</div>
+        <div class="yes">nailed it</div><div class="no">✅ Amazing job! You've successfully mastered this word!</div>
+        <div class="yes">stays on your laptop</div><div class="no">🔒 Enterprise-grade privacy. Your voice never leaves your device.</div>
+        <div class="yes">3 of 4 real mistakes caught</div><div class="no">Cutting-edge, AI-powered accuracy you can trust.</div>
+        <div class="yes">2 words to fix</div><div class="no">Great effort! Here are some areas for improvement.</div>
+      </div>
+      <div class="rules">
+        <div class="sc-card"><b>lowercase</b><p>all ui copy. the user's own script keeps its case.</p></div>
+        <div class="sc-card"><b>8 words max</b><p>per line of ui copy. one hint per screen, at most.</p></div>
+        <div class="sc-card"><b>no emojis, no "!"</b><p>icons are line svgs. calm beats excited.</p></div>
+        <div class="sc-card"><b>digits</b><p>"2 words", "3 of 4". numbers are the proof.</p></div>
+        <div class="sc-card"><b>no ai words</b><p>no "ai-powered", "seamless", "unlock", "elevate", "journey".</p></div>
+        <div class="sc-card"><b>jargon hides</b><p>ipa and "phoneme" appear only on the fix screen.</p></div>
+      </div>
+    </section>
+
+    <!-- use -->
+    <section class="sec">
+      <div class="sec-head">
+        <p class="sc-status">use it</p>
+        <h2 class="sc-h2">one link, then the rules.</h2>
+      </div>
+      <p style="font-size:17px;margin:0 0 10px"><code>&lt;link rel="stylesheet" href="/static/brand/brand.css"&gt;</code> and <code>&lt;body class="sc-body"&gt;</code></p>
+      <p class="sc-hint">tokens are <code>--sc-*</code>, components are <code>.sc-*</code>. rules in <code>docs/BRAND.md</code>.</p>
+    </section>
+  </div>
+
+  <script>
+    // demo only: fake a voice level so the "listening" orbs move like they would with a mic
+    const live = document.querySelectorAll(".sc-orb.is-live");
+    let t = 0;
+    (function tick() {
+      t += 0.06;
+      const lvl = Math.max(0, Math.sin(t * 2.1) * 0.5 + Math.sin(t * 5.3) * 0.3 + Math.random() * 0.2) * 0.8;
+      live.forEach((o) => o.style.setProperty("--lvl", lvl.toFixed(3)));
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
