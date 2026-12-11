@@ -1,0 +1,3 @@
+speechocean_340.wav, speechocean_342.wav: two recordings from speechocean762
+(Zhang et al., 2021, https://huggingface.co/datasets/mispeech/speechocean762), Apache-2.0.
+synthetic_accent.wav: macOS text-to-speech (voice Samantha), made for this project.

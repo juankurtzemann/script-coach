@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>script coach · practice the exact words you're about to say</title>
+  <meta name="description" content="Paste your own script, read it out loud, and every sound turns green, amber or red. Runs on your laptop: your voice never leaves it.">
+  <meta property="og:title" content="script coach">
+  <meta property="og:description" content="Paste your own script, read it out loud, and every sound turns green, amber or red. Your voice never leaves your laptop.">
+  <link rel="icon" href="brand/mark.svg">
+  <link rel="stylesheet" href="brand/brand.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sc-body">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+  </svg>
+
+  <header class="sc-topbar top">
+    <a class="sc-wordmark" href="#">script coach</a>
+    <nav class="nav">
+      <a href="#try">try a sample</a>
+      <a href="#how">how it works</a>
+      <a href="#run">run it</a>
+      <span class="sc-pill on-device"><svg class="sc-icon"><use href="#i-lock"/></svg>on-device</span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- hero -->
+    <section class="hero">
+      <p class="sc-status">built solo at NY HACKS | TETR · 11 dec 2026</p>
+      <h1 class="sc-h1">practice the exact words<br>you're about to say.</h1>
+      <p class="sc-lead lead">paste <b>your own</b> script (a class talk, an interview answer, a pitch), read it out loud,
+        and every sound turns <span class="sc-word is-clear">green</span>, <span class="sc-word is-polish">amber</span> or <span class="sc-word is-fix">red</span>.
+        then fix the red words one by one.</p>
+      <div class="row-btns">
+        <a class="sc-btn" href="https://github.com/juankurtzemann/script-coach" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-gh"/></svg>view on github</a>
+        <a class="sc-btn sc-ghost" href="#run">run it on your laptop</a>
+      </div>
+      <div class="media hidden" id="media">
+        <video id="launch-video" class="video hidden" controls playsinline preload="metadata"></video>
+        <a class="deck-link hidden" id="deck-link" href="ScriptCoach_deck.pdf" target="_blank" rel="noopener"><svg class="sc-icon"><use href="#i-doc"/></svg>pitch deck (pdf)</a>
+      </div>
+    </section>
+
+    <!-- try a sample -->
+    <section class="block" id="try">
+      <p class="sc-status">try a sample</p>
+      <h2 class="sc-h2">what script coach heard</h2>
+      <p class="sc-hint sub">this page can't record you: your voice never leaves your laptop. so here are real responses
+        from the app's <span class="sc-ipa">/api/assess</span>, saved as files. nothing below is mocked.</p>
+
+      <div class="chips" id="sample-chips" role="tablist"></div>
+
+      <div class="sample" id="sample">
+        <p class="label" id="sample-label"></p>
+        <p class="sc-hint note" id="sample-note"></p>
+        <div class="sample-top">
+          <div class="sc-score score" id="score"><span id="score-num">–</span></div>
+          <div class="sample-meta">
+            <h3 class="sc-h2 verdict" id="verdict"></h3>
+            <p class="sc-hint" id="sounds-line"></p>
+            <button class="sc-btn sc-ghost play" id="play-all"><svg class="sc-icon"><use href="#i-play"/></svg>hear the recording</button>
+          </div>
+        </div>
+
+        <p class="sc-read sentence" id="sentence"></p>
+        <p class="sc-hint tap">tap any word to see its sounds</p>
+
+        <div class="word-card" id="word-card">
+          <div class="wc-head">
+            <p class="wc-word" id="wc-word"></p>
+            <button class="sc-ctl" id="play-word" aria-label="hear this word"><svg class="sc-icon"><use href="#i-speaker"/></svg></button>
+          </div>
+          <div class="ipa" id="wc-ipa"></div>
+          <ul class="wc-lines" id="wc-lines"></ul>
+          <p class="sc-hint wc-tip" id="wc-tip"></p>
+        </div>
+
+        <div class="pattern hidden" id="pattern">
+          <p class="sc-status">the pattern behind the errors</p>
+          <ul id="pattern-list"></ul>
+          <p class="fine">we name patterns; we never guess nationality.</p>
+        </div>
+
+        <div class="next hidden" id="next">
+          <p class="sc-status">practice next: 3 catalog sentences for these sounds</p>
+          <div class="next-list" id="next-list"></div>
+        </div>
+      </div>
+      <p class="fine credit" id="credit"></p>
+    </section>
+
+    <!-- how it works -->
+    <section class="block" id="how">
+      <p class="sc-status">how it works</p>
+      <h2 class="sc-h2">three steps, every sound checked</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>paste your script</b><span>any english text. no script yet? pick one of 38 sentences in 7 student situations: class, interview, networking, office hours, group project, life in new york, pitch.</span></div></li>
+        <li><span class="n">2</span><div><b>read it out loud</b><span>a phoneme recognizer trained on non-native speakers (wav2vec2) hears each sound and compares it with the dictionary: green = clear, amber = accent but understandable, red = wrong sound.</span></div></li>
+        <li><span class="n">3</span><div><b>fix it word by word</b><span>duolingo style: one red word per screen, hear it, try it, until it's green. then the pattern behind your errors and 3 sentences that train exactly those sounds.</span></div></li>
+      </ol>
+
+      <div class="proof">
+        <p class="sc-status">measured against 5 human experts</p>
+        <p class="sc-hint sub">300 sentences (5,974 sounds) from the speechocean762 test set, read by non-native speakers, where 5 experts scored every sound. we tuned only on the train set.</p>
+        <div class="stats">
+          <div class="stat"><div class="n">75%</div><div class="l">of the errors experts flag, we catch</div></div>
+          <div class="stat"><div class="n">86%</div><div class="l">of the errors all 5 experts agree on</div></div>
+          <div class="stat"><div class="n">24%</div><div class="l">of our red marks are errors experts confirm: <b>4.8× chance</b> (base rate 4.9%)</div></div>
+        </div>
+        <div class="limits">
+          <p class="sc-status">honest limits</p>
+          <ul>
+            <li>still too many red marks: only about 1 in 4 is an error the experts confirm. part of that is by design (we also flag sounds experts call accented), part is recognizer noise.</li>
+            <li>it doesn't score intonation, word stress or rhythm yet.</li>
+            <li>not tested on spanish speakers yet: the benchmark speakers are mostly mandarin speakers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- run it -->
+    <section class="block" id="run">
+      <p class="sc-status">run it on your laptop</p>
+      <h2 class="sc-h2">your voice never leaves your laptop.</h2>
+      <ul class="privacy">
+        <li>the phoneme model, the dictionary and the web server all run <b>locally</b>.</li>
+        <li>audio is processed in memory and is <b>never stored or sent anywhere</b>. no account, no api key.</li>
+        <li>internet is needed only once, to download the model (~1.2 GB) on the first run.</li>
+      </ul>
+
+      <div class="run">
+        <p class="run-h"><b>macos, one click</b></p>
+        <pre><code>git clone https://github.com/juankurtzemann/script-coach.git
+cd script-coach
+./start.command</code></pre>
+        <p class="sc-hint">or double-click <span class="sc-ipa">start.command</span> in finder. the first run installs everything (2–3 min), then opens
+          <span class="sc-ipa">http://localhost:8765</span>. allow microphone access in the browser (chrome recommended).</p>
+
+        <p class="run-h"><b>manual</b></p>
+        <pre><code>uv venv --python 3.13 .venv            # or: python3 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m uvicorn app.server:app --port 8765</code></pre>
+        <p class="sc-hint">then open <span class="sc-ipa">http://localhost:8765</span>.</p>
+      </div>
+      <p class="sc-hint why-local">why isn't the whole app on this website? the recognizer weighs over 1 GB, and the point is that your voice stays with you.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><a class="sc-wordmark small" href="#">script coach</a></p>
+    <p class="fine">built solo at NY HACKS | TETR, new york, 11 dec 2026 · theme: make students' lives easier ·
+      <a href="https://github.com/juankurtzemann/script-coach" target="_blank" rel="noopener">github</a></p>
+    <p class="fine">credits: speechocean762 (Zhang et al., 2021, Apache-2.0) · phoneme model mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme (Apache-2.0), built on wav2vec2 XLSR-53 (Meta AI) and L2-ARCTIC · CMU Pronouncing Dictionary · g2p_en (Apache-2.0).</p>
+  </footer>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
