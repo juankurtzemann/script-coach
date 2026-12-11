@@ -22,7 +22,7 @@ function go(name) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.dataset.screen === name));
   state.screen = name;
   $("#back").classList.toggle("hidden", name === "write");
-  if (name !== "practice") hideFeedback();
+  if (name !== "practice") { hideFeedback(); window.ScriptCoachArticulation?.close?.(); }
   window.scrollTo({ top: 0 });
 }
 
@@ -350,6 +350,7 @@ function startPractice() {
 
 function showWord() {
   hideFeedback();
+  window.ScriptCoachArticulation?.close?.();
   const item = current();
   state.fails = 0;
   state.take = null;
